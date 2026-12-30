@@ -228,7 +228,75 @@ DECK# provides sufficient multidimensional semantic space to build rich oracle s
 
 Count the cards each faction can actually draw. Hearts have no primary ○ and diamonds hold three of the four fully open cards.
 
-## 8. Designer checklist
+## 8. Emergent properties of the deck
+
+Give a player the 3♦ and the A♠. Both can extend a passage that enters from the north. The ace ends the passage. The three opens three more ways out, but it also carries a ○. If that calls for a complication, which card would you play?
+
+The following experiments separate three decisions a designer can make. Where may a card go? How much choice does the player have? When does a symbol take effect? Each experiment used 100,000 shuffles of the 52 ordinary cards, drawing without replacement and refilling the hand after each play. A passage requires both touching edges to be open.
+
+### 8.1 Can you get there from here?
+
+Fill a 4 × 4 grid from the top left, one row at a time. Choose the play that joins the most neighbours already in place. The table gives mean counts. Start includes the starting card and every card reachable from it. Largest counts the biggest connected region anywhere on the map.
+
+| Hand | Rotation | Links | Start | Largest |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 0° | 6.95 | 2.31 | 4.79 |
+| 1 | 180° | 8.46 | 3.24 | 5.68 |
+| 5 | 0° | 11.01 | 5.71 | 8.33 |
+| 5 | 180° | 10.99 | 5.33 | 8.17 |
+
+With five cards and fixed north, fewer than one map in a hundred connected all sixteen locations. That suits a game about rebuilding roads. If every room must be accessible, change the placement rule.
+
+### 8.2 Build outwards
+
+Start with one random card. Pick an exposed exit, then place a matching card in the empty space beyond it. Other touching sides may be closed. Stop at sixteen cards or when no legal move remains. No discards. The percentage is the share of trials reaching sixteen, including the first card.
+
+A random move picks among legal combinations of exit, card and orientation. The alternative favours the new card with the most openings towards empty spaces. Break ties at random.
+
+| Hand | Choice | Rotation | Reaches 16 |
+| --- | ---: | ---: | ---: |
+| 1 | Random | 0° | 12.20% |
+| 1 | Random | 180° | 31.36% |
+| 5 | Random | 0° | 73.80% |
+| 5 | Random | 180° | 69.70% |
+| 5 | Random | If stuck | 77.66% |
+| 5 | Most exits | 0° | 90.70% |
+| 5 | Most exits | 180° | 95.38% |
+
+Allowing half turns changes which moves enter the draw. Random play can therefore do worse with more options. A player can still ignore the extra moves. Try allowing rotation only when no unrotated play works.
+
+### 8.3 How many cards in hand?
+
+Keep half turns and favour exits into empty spaces. How often does the map reach eight cards? How often does it reach sixteen?
+
+| Cards in hand | At least 8 | All 16 |
+| --- | ---: | ---: |
+| 2 | 76.24% | 62.00% |
+| 3 | 89.22% | 79.37% |
+| 4 | 95.48% | 89.66% |
+| 5 | 98.28% | 95.38% |
+
+Try three cards first. If play stalls before the first meaningful decision, add a fourth. Record why the last move failed. An empty frontier and a hand that matches no exit call for different remedies. A redraw can help only in the second case.
+
+### 8.4 Who controls the events?
+
+Set the map aside. Play twelve cards from a hand of five. Each primary ○ triggers an event when played. Six of the seven circles have at least three open sides. Compare choosing at random with always playing the most or least open card.
+
+| Play | Mean events | No event |
+| --- | ---: | ---: |
+| Random | 1.61 | 13.89% |
+| Most openings | 1.92 | 8.45% |
+| Fewest openings | 0.86 | 37.60% |
+
+After twelve plays and twelve refills, every strategy has seen the same seventeen cards from a given shuffle. What changes is which five stay in hand. Trigger events on play to let players defer them, or on draw to take that choice away.
+
+### 8.5 Reading the results
+
+The figures describe these procedures. They do not predict how people will play. The approximate 95% margin from sampling alone is at most 0.31 percentage points per proportion. A permutation test of primary glyph against number of openings gave p = 0.130. This does not establish independence. Count the combinations your game actually uses.
+
+[Simulation code, methods and results](https://github.com/zeruhur/decksharp/tree/main/analysis) · DECK# 0.8.0 · seed 20261230.
+
+## 9. Designer checklist
 
 Every game built on DECK# requires the designer to explicitly specify the following elements. This checklist extends section 11 of the specification with design-oriented questions.
 
@@ -262,6 +330,8 @@ Every game built on DECK# requires the designer to explicitly specify the follow
 - [ ] How many information dimensions must the player decode to read a card? Is this load sustainable?
 - [ ] Is balanced glyph distribution an asset for the game or does it create a problem to manage?
 - [ ] If the game uses a deck subset (by suit, color, or rank), has glyph distribution in that subset been verified?
+- [ ] Can play stall with no exits? What happens if only the hand is blocked?
+- [ ] Do events trigger when drawn or when played?
 
 ---
 

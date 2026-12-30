@@ -228,7 +228,75 @@ DECK# offre sufficiente spazio semantico multidimensionale per costruire sistemi
 
 Conta le carte che ogni fazione può effettivamente pescare. I cuori non hanno ○ primari e i quadri comprendono tre delle quattro carte completamente aperte.
 
-## 8. Checklist del designer
+## 8. Proprietà emergenti del mazzo
+
+Hai in mano il 3♦ e l’A♠. Entrambi possono prolungare un passaggio che entra da nord. L’asso lo chiude. Il tre apre altre tre strade, ma porta anche un ○. Se quel cerchio fa scattare una complicazione, quale carta giochi?
+
+Le prove che seguono isolano tre decisioni di chi progetta il gioco. Dove si può piazzare una carta? Quanta scelta ha chi gioca? Quando si attiva un simbolo? Per ogni prova il simulatore ha mescolato 100.000 volte le 52 carte ordinarie, pescando senza reinserimento e reintegrando la mano dopo ogni giocata. Un passaggio richiede che entrambi i lati a contatto siano aperti.
+
+### 8.1 Fin dove si arriva?
+
+Riempi una griglia 4 × 4 per righe, partendo dall’alto a sinistra. Scegli la mossa che crea più collegamenti con le carte già in gioco. La tabella riporta le medie. La colonna Ingresso conta la carta iniziale e tutte quelle raggiungibili da lì. La colonna Massima conta le carte della più grande area connessa, ovunque si trovi.
+
+| Mano | Rotazione | Passaggi | Ingresso | Massima |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 0° | 6,95 | 2,31 | 4,79 |
+| 1 | 180° | 8,46 | 3,24 | 5,68 |
+| 5 | 0° | 11,01 | 5,71 | 8,33 |
+| 5 | 180° | 10,99 | 5,33 | 8,17 |
+
+Con cinque carte e nord fisso, meno di una mappa su cento collegava tutti e sedici i luoghi. Funziona per un gioco in cui si ricostruiscono strade. Se ogni stanza deve essere raggiungibile, cambia la regola di piazzamento.
+
+### 8.2 Espandere la mappa
+
+Parti da una carta casuale. Scegli un’uscita libera e piazza nella casella adiacente una carta con l’apertura corrispondente. Gli altri lati a contatto possono essere chiusi. Fermati a sedici carte o quando esaurisci le mosse legali. Non puoi scartare. La percentuale indica quante prove raggiungono sedici carte, inclusa quella iniziale.
+
+La scelta casuale sorteggia una combinazione valida di uscita, carta e orientamento. L’alternativa privilegia la carta che offre più aperture verso caselle vuote. Risolvi le parità a sorte.
+
+| Mano | Scelta | Rotazione | Arriva a 16 |
+| --- | ---: | ---: | ---: |
+| 1 | Casuale | 0° | 12,20% |
+| 1 | Casuale | 180° | 31,36% |
+| 5 | Casuale | 0° | 73,80% |
+| 5 | Casuale | 180° | 69,70% |
+| 5 | Casuale | Se bloccati | 77,66% |
+| 5 | Più uscite | 0° | 90,70% |
+| 5 | Più uscite | 180° | 95,38% |
+
+Permettere il mezzo giro cambia le mosse che entrano nel sorteggio. Per questo la scelta casuale può dare risultati peggiori quando aumentano le opzioni. Chi gioca può comunque ignorare le mosse aggiuntive. Prova a consentire la rotazione solo quando nessuna carta si incastra nel verso originale.
+
+### 8.3 Quante carte in mano?
+
+Mantieni il mezzo giro e privilegia le aperture verso spazi liberi. Quante mappe arrivano a otto carte? Quante a sedici?
+
+| Carte in mano | Almeno 8 | Tutte e 16 |
+| --- | ---: | ---: |
+| 2 | 76,24% | 62,00% |
+| 3 | 89,22% | 79,37% |
+| 4 | 95,48% | 89,66% |
+| 5 | 98,28% | 95,38% |
+
+Prova a partire da tre carte. Se la partita si blocca prima della prima scelta significativa, aggiungine una quarta. Annota il motivo dell’arresto. Una mappa senza uscite e una mano senza carte compatibili richiedono rimedi diversi. Ripescare aiuta solo nel secondo caso.
+
+### 8.4 Chi controlla gli eventi?
+
+Metti da parte la mappa. Gioca dodici carte da una mano di cinque. Ogni ○ primario attiva un evento quando giochi la carta. Sei dei sette cerchi hanno almeno tre lati aperti. Confronta la scelta casuale con quella della carta più aperta o più chiusa.
+
+| Scelta | Eventi medi | Nessun evento |
+| --- | ---: | ---: |
+| Casuale | 1,61 | 13,89% |
+| Più aperture | 1,92 | 8,45% |
+| Meno aperture | 0,86 | 37,60% |
+
+Dopo dodici giocate e dodici reintegri, a parità di ordine del mazzo, ogni strategia ha visto le stesse diciassette carte. Cambiano le cinque rimaste in mano. Attiva gli eventi alla giocata per consentire di rimandarli, alla pesca per togliere questa possibilità.
+
+### 8.5 Come leggere i risultati
+
+Le cifre descrivono queste procedure. Non prevedono il comportamento delle persone al tavolo. Per ogni percentuale il margine di errore dovuto al campionamento è al massimo di circa 0,31 punti percentuali al 95%. Un test di permutazione tra glifo primario e numero di aperture ha dato p = 0,130. Questo dato non dimostra l’indipendenza. Conta le combinazioni che il tuo gioco usa davvero.
+
+[Simulatore, metodo e risultati](https://github.com/zeruhur/decksharp/tree/main/analysis) · DECK# 0.8.0 · seed 20261230.
+
+## 9. Checklist del designer
 
 Ogni gioco costruito su DECK# richiede che il designer specifichi esplicitamente i seguenti elementi. Questa checklist estende la sezione 11 della specifica con domande orientate al design.
 
@@ -262,6 +330,8 @@ Ogni gioco costruito su DECK# richiede che il designer specifichi esplicitamente
 - [ ] Quante dimensioni informative deve decodificare il giocatore per leggere una carta? Questo carico è sostenibile?
 - [ ] La distribuzione bilanciata dei glifi è un asset per il gioco o crea un problema da gestire?
 - [ ] Se il gioco usa un sottoinsieme del mazzo (per seme, colore o valore), la distribuzione dei glifi in quel sottoinsieme è stata verificata?
+- [ ] Cosa succede se la mappa esaurisce le uscite? E se è bloccata solo la mano?
+- [ ] Gli eventi si attivano alla pesca o alla giocata?
 
 ---
 

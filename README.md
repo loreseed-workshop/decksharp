@@ -17,3 +17,7 @@ Edit only decksharp_matrix.csv (UTF-8, five unquoted fields, one card per line).
 The old generator and spreadsheet in legacy/ are historical records. They differ from this matrix and must not be used to manufacture compatible decks.
 
 For rendered PDF checks install Pillow and pypdfium2 and run `python3 print/verify.py` after building. This checks every wall, orientation dot, glyph position and colour, and compares duplex pages with the separate files.
+
+## Design experiments
+
+Chapter 8 of the design guides uses the [Monte Carlo simulator and results](analysis/README.md). Run `node analysis/monte.js 100000 20261230` to reproduce the tables independently of the site build.
