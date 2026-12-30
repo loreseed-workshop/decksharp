@@ -193,7 +193,7 @@
   #set par(justify: false)
   $if(cover-logo)$
   #v(12em)
-  #image("$cover-logo$", width: 0.75in)
+  #image($cover-logo-path$, width: 0.75in)
   #v(1.5em)
   $else$
   #v(14em)
