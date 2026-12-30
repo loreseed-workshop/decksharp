@@ -1,92 +1,59 @@
 ---
-pagetitle: "DECK# — Layered Card Annotation System"
-description: "An open-source standardized annotation system for regular playing cards"
+pagetitle: "An open system for playing cards"
+lang: en
+description: "Turn a standard deck into a game design kit with two markers. Explore all 54 cards or print your own deck."
 page-layout: full
-format:
-  html:
-    toc: false
+toc: false
 format-links: false
+filters:
+  - assets/matrix.lua
 ---
 
-::: {.text-center .py-5}
-![](docs/assets/logo.svg){width="120px" fig-alt="DECK# Logo" fig-align="center"}
-
-# [DECK#]{style="color: var(--bs-body-color); font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 4rem;"}
-
-**A layered annotation protocol for standard playing card decks**
-*Un protocollo di annotazione stratificata per mazzi di carte standard*
-
-`version 0.7.0 · draft · CC BY 4.0`
-
-[Download Print Deck (PDF)](decksharp_nandeck.pdf){.btn .btn-outline-primary .mt-3}
-:::
-
----
-
-::: {.grid .gap-4 .py-4}
-
-::: {.g-col-12 .g-col-md-6}
-::: {.card .p-4 .h-100 .shadow-sm}
-### English
-
-A standardized open-source system for annotating a standard 52+2 deck with two permanent markers, enabling complex board games from materials available anywhere.
-
-[Specification](docs/en/decksharp_specs.html){.btn .btn-primary .mt-2 .me-2}
-[Annotation Guide](docs/en/decksharp_annotation_guide.html){.btn .btn-outline-secondary .mt-2 .me-2}
-[Design Guide](docs/en/decksharp_design_guide.html){.btn .btn-outline-secondary .mt-2 .me-2}
-[Design Notes](docs/en/decksharp_notes.html){.btn .btn-outline-secondary .mt-2}
-:::
-:::
-
-::: {.g-col-12 .g-col-md-6}
-::: {.card .p-4 .h-100 .shadow-sm}
-### Italiano
-
-Un sistema open source standardizzato per annotare un mazzo standard 52+2 con due pennarelli permanenti, per costruire giochi da tavolo complessi con materiali reperibili ovunque.
-
-[Specifiche](docs/it/decksharp_specs.html){.btn .btn-primary .mt-2 .me-2}
-[Guida all'Annotazione](docs/it/decksharp_guida_annotazione.html){.btn .btn-outline-secondary .mt-2 .me-2}
-[Guida al Design](docs/it/decksharp_guida_design.html){.btn .btn-outline-secondary .mt-2 .me-2}
-[Note di Design](docs/it/decksharp_notes.html){.btn .btn-outline-secondary .mt-2}
-:::
-:::
-
-:::
-
----
-
-## What is DECK#?
-
-DECK# is a layered annotation protocol for a standard playing card deck (52 + 2 Jokers). Its purpose is to allow anyone to build and play complex board games using materials available anywhere, at minimal cost: a standard French-suited deck and two permanent markers.
-
-Inspired by **Piecepack** (James Kyle, 2000), DECK# is an open system that defines a shared graphic vocabulary — 7 geometric glyphs, spatial zones, and connectivity markers — without prescribing game mechanics or semantics. Games built on DECK# assign their own meanings to this vocabulary.
-
-DECK# is **language-agnostic**: the entire graphic vocabulary consists of geometric glyphs and Arabic numerals. No text is necessary or permitted in annotations.
-
-::: {.grid .gap-3 .mt-3}
-
-::: {.g-col-12 .g-col-md-4}
-::: {.card .p-3 .shadow-sm}
-**7 primary glyphs**
-`—  •  +  ×  △  ○  □`
-Fixed vocabulary, open semantics.
-:::
-:::
-
-::: {.g-col-12 .g-col-md-4}
-::: {.card .p-3 .shadow-sm}
-**2 markers only**
-Black and red permanent ink.
-Color is derived, never a free choice.
-:::
-:::
-
-::: {.g-col-12 .g-col-md-4}
-::: {.card .p-3 .shadow-sm}
-**Two profiles**
-Base (hand-held cards) and
-Extended (grid/tactical tiles).
-:::
-:::
-
-:::
+```{=html}
+<div class="ds" lang="en">
+<div class="ds-top"><span>v0.7.0 &nbsp; / &nbsp; Draft</span>
+<a lang="it" href="italiano.html">Italiano ↗</a></div>
+<div class="ds-hero">
+<div class="ds-copy">
+<h1>DECK<span>#</span></h1>
+<h2>One deck. Two markers.<br>Your rules.</h2>
+<p>Add seven simple symbols and a few lines to ordinary playing cards. Play them from your hand or lay them down to build a map. You decide what the symbols mean.</p>
+<div class="ds-actions"><a href="decksharp_nandeck.pdf">↓ &nbsp; Print the deck · PDF</a>
+<a href="docs/en/decksharp_annotation_guide.html">Mark it by hand →</a></div>
+<small>52 + 2 Jokers · Black and red ink · 15–20 min</small>
+</div>
+<section class="ds-table" aria-label="Card viewer">
+<div class="ds-controls" hidden>
+<button id="prev-card" aria-label="Previous card">←</button>
+<select id="choose-card" aria-label="Choose a card"></select>
+<button id="next-card" aria-label="Next card">→</button>
+</div>
+<div id="ds-face" aria-hidden="true"></div>
+<div id="ds-caption" aria-live="polite">The five of hearts has three open edges. The black line on the left marks a wall.</div>
+<div class="ds-tip">A black line marks a wall. The bottom-right dot shows which way is up.</div>
+<script id="ds-data" type="application/json">DECK_MATRIX</script>
+<script src="assets/deck.js" defer></script>
+</section>
+</div>
+<h2 class="ds-heading">Using DECK#</h2>
+<div class="ds-links">
+<a href="docs/en/decksharp_annotation_guide.html">
+<small>01 &nbsp; / &nbsp; Annotation guide</small>
+<strong>Mark your deck ↗</strong>
+<span>Work through the cards in batches, one marker at a time.</span></a>
+<a href="docs/en/decksharp_specs.html">
+<small>02 &nbsp; / &nbsp; Specification</small>
+<strong>Check a symbol ↗</strong>
+<span>Look up the seven glyphs, card zones and full matrix in §13.</span></a>
+<a href="docs/en/decksharp_design_guide.html">
+<small>03 &nbsp; / &nbsp; Design guide</small>
+<strong>Invent a game ↗</strong>
+<span>Decide what each mark means in your game and when a card becomes a tile.</span></a>
+<a href="docs/en/decksharp_notes.html">
+<small>04 &nbsp; / &nbsp; Design notes</small>
+<strong>Explore the choices ↗</strong>
+<span>Trace the decisions behind the current draft.</span></a>
+</div>
+<p class="ds-end">Inspired by Piecepack, DECK# gives game designers a shared set of components. Mark the deck once and reuse it across games. <a href="docs/about.html">About the project →</a></p>
+</div>
+```

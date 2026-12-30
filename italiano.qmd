@@ -1,0 +1,59 @@
+---
+pagetitle: "Un sistema aperto per le carte da gioco"
+lang: it
+description: "Trasforma un mazzo di carte in un kit per creare giochi con due pennarelli. Esplora le 54 carte o stampa il mazzo."
+page-layout: full
+toc: false
+format-links: false
+filters:
+  - assets/matrix.lua
+---
+
+```{=html}
+<div class="ds" lang="it">
+<div class="ds-top"><span>v0.7.0 &nbsp; / &nbsp; Bozza</span>
+<a lang="en" href="index.html">English ↗</a></div>
+<div class="ds-hero">
+<div class="ds-copy">
+<h1>DECK<span>#</span></h1>
+<h2>Un mazzo. Due pennarelli.<br>Le tue regole.</h2>
+<p>Bastano sette simboli e poche linee su comuni carte da gioco. Puoi giocarle dalla mano o disporle sul tavolo per costruire una mappa. Sei tu a dare un significato ai simboli.</p>
+<div class="ds-actions"><a href="decksharp_nandeck.pdf">↓ &nbsp; Stampa il mazzo · PDF</a>
+<a href="docs/it/decksharp_guida_annotazione.html">Annotalo a mano →</a></div>
+<small>52 + 2 jolly · Nero e rosso · 15–20 min</small>
+</div>
+<section class="ds-table" aria-label="Esplora le carte">
+<div class="ds-controls" hidden>
+<button id="prev-card" aria-label="Carta precedente">←</button>
+<select id="choose-card" aria-label="Scegli una carta"></select>
+<button id="next-card" aria-label="Carta successiva">→</button>
+</div>
+<div id="ds-face" aria-hidden="true"></div>
+<div id="ds-caption" aria-live="polite">Il cinque di cuori ha tre lati aperti. La linea nera a sinistra indica un muro.</div>
+<div class="ds-tip">La linea nera indica un muro. Il punto in basso a destra fissa l’orientamento.</div>
+<script id="ds-data" type="application/json">DECK_MATRIX</script>
+<script src="assets/deck.js" defer></script>
+</section>
+</div>
+<h2 class="ds-heading">Usare DECK#</h2>
+<div class="ds-links">
+<a href="docs/it/decksharp_guida_annotazione.html">
+<small>01 &nbsp; / &nbsp; Guida all’annotazione</small>
+<strong>Annota il mazzo ↗</strong>
+<span>Procedi per gruppi di carte, un pennarello alla volta.</span></a>
+<a href="docs/it/decksharp_specs.html">
+<small>02 &nbsp; / &nbsp; Specifiche</small>
+<strong>Verifica un simbolo ↗</strong>
+<span>Consulta i sette glifi, le zone della carta e la matrice completa al §13.</span></a>
+<a href="docs/it/decksharp_guida_design.html">
+<small>03 &nbsp; / &nbsp; Guida al design</small>
+<strong>Progetta un gioco ↗</strong>
+<span>Decidi cosa significa ogni segno nel tuo gioco e quando una carta diventa una tessera.</span></a>
+<a href="docs/it/decksharp_notes.html">
+<small>04 &nbsp; / &nbsp; Note di design</small>
+<strong>Esplora le scelte ↗</strong>
+<span>Ripercorri le decisioni che hanno portato alla bozza attuale.</span></a>
+</div>
+<p class="ds-end">Ispirato a Piecepack, DECK# offre a chi progetta giochi un insieme condiviso di componenti. Annota il mazzo una volta e riutilizzalo per giochi diversi. <a href="docs/about.html">Il progetto (EN) →</a></p>
+</div>
+```
