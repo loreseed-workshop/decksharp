@@ -3,7 +3,7 @@ title: "Specifiche DECK#"
 subtitle: "Sistema di annotazione stratificata per mazzo di carte standard"
 author: Roberto Bisceglie
 date: last-modified
-version: 1.0
+version: "0.8.0"
 lang: it
 cover-logo: ../assets/logo.svg
 format:
@@ -27,7 +27,7 @@ format:
     toc: false
 ---
 
-version: 0.7.0 · status: draft
+version: 0.8.0 · status: draft
 
 ## 1. Natura e scope del sistema
 
@@ -41,7 +41,7 @@ DECK# **non è** un mazzo universale. Non prescrive giochi, meccaniche, semantic
 
 Il mazzo standard porta con sé tre assi informativi preesistenti che DECK# riconosce come **attivi e intoccabili**. L'annotazione aggiunge informazioni che la carta non possiede; non sostituisce quelle che già ha.
 
-DECK# è agnostico alla lingua. L'intero vocabolario grafico è composto da glifi geometrici e cifre arabiche. Nessun testo è necessario o ammesso nelle annotazioni.
+DECK# è agnostico alla lingua. L'intero vocabolario grafico è composto da glifi geometrici. Nessun testo è necessario o ammesso nelle annotazioni.
 
 ### Fuori scope
 
@@ -66,10 +66,10 @@ I seguenti elementi sono esplicitamente fuori scope e delegati ai singoli giochi
 
 - **Accessibilità materiale:** l'unico requisito fisico è un mazzo di carte francesi standard e due pennarelli permanenti (nero e rosso). Materiali disponibili ovunque, senza componenti proprietari o dedicati.
 - **Additivo, non distruttivo:** le annotazioni aggiungono informazioni strutturali senza sovrascrivere il substrato ereditato.
-- **Agnostico alla lingua:** nessun testo o lettera. Solo glifi geometrici e cifre arabiche.
+- **Agnostico alla lingua:** nessun testo o lettera. Solo glifi geometrici.
 - **Vincolo cromatico:** solo pennarello nero e rosso.
 - **Uso duale:** le carte sono valide sia come informazione nascosta in mano sia come componenti fisici sul tavolo.
-- **Dorso riservato ai marcatori di quadrante:** il dorso delle 52 carte regolari riceve esclusivamente i marcatori di quadrante — identici su tutte le carte, quindi privi di informazione differenziale. Nessun'altra annotazione sul dorso. L'uniformità preserva l'anonimità delle carte coperte.
+- **Dorso:** usa gli stessi marcatori di quadrante su tutte le 54 carte, Jolly inclusi. Prima di giocare verifica che nessuna carta sia riconoscibile.
 - **Artefatto completo:** il mazzo DECK# è annotato integralmente prima di qualsiasi sessione di gioco. L'annotazione strutturale è permanente e fissa. Gli stati variabili si tracciano con token fisici, non con annotazioni.
 
 ## 3. Il substrato ereditato
@@ -88,7 +88,7 @@ Questi assi sono immutabili. Ogni gioco decide come mapparli a concetti di gioco
 
 - Le figure (J, Q, K) formano una sottoclasse del valore ordinale. Alcuni giochi potranno trattarle come categoria separata.
 - Il Jolly non appartiene a nessuno dei tre assi. È strutturalmente fuori sistema per definizione. Vedi sezione 7.
-- Il dorso della carta è una superficie esclusa dall'annotazione. Vedi Principio 5 (sezione 2).
+- Per gli unici segni ammessi sul dorso vedi §6.4.
 
 ## 4. Il vocabolario grafico
 
@@ -103,7 +103,7 @@ Questi assi sono immutabili. Ogni gioco decide come mapparli a concetti di gioco
 
 | Glifo | Tratti | Semantiche naturali (non prescritte) |
 |---|---|---|
-| -  punto | 1 | presenza, attivazione, marcatore |
+| • punto | 1 | presenza, attivazione, marcatore |
 | — linea | 1 | bordo, separazione, soglia |
 | + croce | 2 | connessione, incrocio, unione |
 | × diagonale | 2 | negazione, blocco, esclusione |
@@ -122,11 +122,7 @@ I glifi del primario e del modificatore sono tracciati nel colore **contrastante
 
 Questa regola garantisce separazione visiva netta tra annotazione e substrato su tutte le carte. Il colore del glifo è interamente derivabile dal seme — non aggiunge informazione differenziale ma massimizza la leggibilità.
 
-### 4.4 Glifi numerici
-
-Le cifre 0–9 (arabiche) possono essere usate nelle zone annotabili come quantità, livelli, contatori. Si combinano con il colore seguendo la stessa logica dei glifi primari.
-
-### 4.5 Conflitti visivi da evitare
+### 4.4 Conflitti visivi da evitare
 
 | Seme | Forma riservata |
 |---|---|
@@ -159,7 +155,7 @@ Il quadrato □ e il cerchio ○ non confliggono con nessun seme. Il triangolo �
 
 **Bordi fisici:** i marcatori di connettività occupano il margine bianco esterno della carta (~3–4 mm) — fisicamente separati dalle zone interne.
 
-**Regola del posizionamento simmetrico:** ogni glifo compare in due posizioni speculari — zona primaria e zona speculare. Garantisce leggibilità a ventaglio indipendentemente dall'orientamento della carta in mano.
+**Rotazione.** Copia S in N e NE in SW, ruotando ogni copia di 180°. La carta si legge da entrambi i versi. Un ventaglio stretto può nascondere entrambi i glifi. Allarga la mano per leggerli.
 
 **Nota su NW:** angolo parzialmente occupato dall'indice pre-stampato. Nessuna annotazione DECK# in questa zona.
 
@@ -171,7 +167,7 @@ Le carte standard hanno simmetria verticale: si leggono uguale capovolte. Non ap
 
 ### 6.2 La convenzione del polo nord
 
-Il polo nord di una carta è il lato con l'indice in posizione canonica (NW in alto a sinistra). Pratica consigliata per sessioni con elementi spaziali: tracciare un punto piccolo nell'angolo SE prima dell'inizio — angolo libero dalla stampa, asimmetrico rispetto all'indice NW.
+Su ogni recto, inclusi i Jolly, traccia un punto nero vicino all’angolo inferiore destro (SE). Tienilo separato dai muri e dagli indici stampati. Con il punto in basso a destra, il bordo superiore è il nord.
 
 ### 6.3 Marcatori di bordo
 
@@ -179,13 +175,12 @@ Il polo nord di una carta è il lato con l'indice in posizione canonica (NW in a
 |---|---|
 | Linea spessa a tutto bordo | Muro: passaggio chiuso |
 | Bordo non marcato | Aperto: connesso, attraversabile |
-| Punto -  a metà bordo | Soglia: stato intermedio, definito dal gioco |
 
 Accostando le carte sul tavolo, i bordi a contatto si leggono come interfaccia tra due spazi.
 
 ### 6.4 Marcatori di quadrante
 
-I marcatori di quadrante si trovano sul **dorso** delle 52 carte regolari. Sono identici su tutte le carte — non rivelano alcuna informazione differenziale quando la carta è coperta.
+Usa marcatori di quadrante identici sui 54 dorsi. Se il fondo è troppo scuro o i segni sono distinguibili, inserisci dorsi stampati identici in bustine uguali.
 
 Sono disponibili due varianti; la scelta è lasciata a chi annota il mazzo:
 
@@ -207,9 +202,9 @@ Sono disponibili due varianti; la scelta è lasciata a chi annota il mazzo:
 
 Entrambe le varianti sono tracciate in nero. I Jolly ricevono i marcatori di quadrante sul dorso — identici a quelli delle 52 carte regolari — ma non ricevono alcuna annotazione sul recto oltre al punto SE.
 
-### 6.5 Direzione interna
+### 6.5 Orientamento del triangolo
 
-Il triangolo △ in una zona angolare indica direzione. L'orientamento dell'apice rispetto al polo nord definisce il vettore.
+Orienta il vertice a nord nella zona originale (S o NE) e a sud nella copia ruotata. Un gioco può attribuirgli un significato direzionale. In tal caso si legge l’originale.
 
 ## 7. I Jolly
 
@@ -226,7 +221,6 @@ Usi possibili (non prescritti): wildcard meccanica, carta evento, tracciatore di
 Gioco di carte puro, gestione della mano, narrativa, scenari solitario.
 
 **Componenti:** 1 mazzo annotato (52 + 2) · 1 pennarello nero permanente fine · 1 pennarello rosso permanente fine.
-Tempo di annotazione stimato: 15–20 minuti.
 
 ### Profilo Esteso
 
@@ -307,7 +301,7 @@ La matrice definisce le annotazioni strutturali fisse di tutte le 54 carte. Ogni
 Tutte le 52 carte regolari ricevono inoltre: punto SE (polo nord) e marcatori di quadrante.  
 I Jolly ricevono il punto SE sul recto e i marcatori di quadrante sul dorso.
 
-La distribuzione è un artefatto di design authored, ortogonale a valore/seme/colore per costruzione deliberata. Il colore dei glifi non è incluso come colonna — è interamente derivato dal seme secondo la regola contrastante (sezione 4.3): glifi neri su ♥/♦, glifi rossi su ♣/♠.
+La tabella è generata da `decksharp_matrix.csv`. Le frequenze dei glifi sono bilanciate sul mazzo completo. Sottoinsiemi e combinazioni possono essere sbilanciati. Usa glifi neri su ♥/♦ e rossi su ♣/♠.
 
 | Valore | Seme | Connettività | Primario | Modificatore |
 |---|---|---|---|---|
@@ -372,4 +366,4 @@ DECK#
 
 © 2026 Roberto Bisceglie
 
-This work is licensed under Creative Commons Attribution-ShareAlike 4.0 International. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/4.0/
+Opera distribuita con licenza [Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.it).

@@ -3,7 +3,7 @@ title: "Guida all'Annotazione DECK#"
 subtitle: "Come preparare fisicamente il tuo mazzo DECK#"
 author: Roberto Bisceglie
 date: last-modified
-version: 1.0
+version: "0.8.0"
 lang: it
 cover-logo: ../assets/logo.svg
 format:
@@ -28,7 +28,7 @@ format:
 ---
 
 
-version: 0.1.0 · status: draft
+version: 0.8.0 · status: draft
 
 ---
 
@@ -39,7 +39,9 @@ version: 0.1.0 · status: draft
 - Un pennarello permanente rosso a punta fine
 - La matrice di annotazione (sezione 13 della specifica, o il file `decksharp_matrix.csv`)
 
-Tempo stimato: 15–20 minuti.
+Prova prima il 5♥ su un inserto di carta. Traccia un muro solo a sinistra. Aggiungi due quadrati neri in S e N e un triangolo nero in NE con la punta in alto. Ruota il triangolo di 180° in SW. Aggiungi il punto SE. Controlla gli indici e apri a ventaglio cinque carte prima di annotare il mazzo.
+
+Per l’edizione A4 stampa al 100%, fronte e retro sul lato lungo. Misura la linea da 50 mm sul primo foglio e controlla l’allineamento in controluce. Taglia seguendo i crocini esterni. Se usi i file separati, stampa sei copie del foglio dei dorsi.
 
 ---
 
@@ -100,7 +102,7 @@ I marcatori di quadrante sono identici su tutte le carte e indicano al giocatore
       |
 ```
 
-Lascia asciugare l'inchiostro prima di girare le carte.
+Lascia asciugare. Mescola a faccia in giù. Se riconosci una carta, inserisci dorsi stampati identici in bustine uguali per tutte le 54 carte.
 
 ---
 
@@ -120,7 +122,7 @@ Lascia qualche secondo di asciugatura tra una carta e l'altra prima di sovrappor
 
 **Strumento:** pennarello nero.
 
-Traccia un piccolo punto `•` nell'angolo estremo in basso a destra di ogni carta — la zona **SE** del recto. Questo punto rompe la simmetria verticale delle carte standard e indica il polo nord: il lato con l'indice pre-stampato in alto a sinistra (NW).
+Traccia un punto nero vicino all’angolo in basso a destra (SE), separato dall’indice e dai muri. Con il punto in basso a destra il nord è in alto.
 
 Il punto va su tutte le 52 carte regolari e sui 2 Jolly.
 
@@ -135,7 +137,7 @@ Consulta la matrice di annotazione. Per ogni carta, annota:
 - **Glifo primario** nella zona **S** (bordo medio inferiore, interno alla carta) e il suo speculare capovolto in zona **N** (bordo medio superiore).
 - **Glifo modificatore** nell'angolo **NE** (angolo superiore destro) e il suo speculare capovolto in zona **SW** (angolo inferiore sinistro).
 
-Le posizioni speculari (N e SW) servono a rendere la carta leggibile a ventaglio, indipendentemente dall'orientamento in mano.
+Orienta i triangoli verso l’alto in S e NE, verso il basso in N e SW. Se le carte coprono i simboli, allarga il ventaglio.
 
 Il vocabolario DECK# comprende sette glifi:
 
@@ -187,5 +189,5 @@ DECK#
 
 © 2026 Roberto Bisceglie
 
-This work is licensed under Creative Commons Attribution-ShareAlike 4.0 International. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/4.0/
+Opera distribuita con licenza [Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.it).
 

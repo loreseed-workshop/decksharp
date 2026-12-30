@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "night-shift",
+    "en": "Night-Shift",
+    "it": "Turno-di-notte",
+    "players": "1",
+    "profile": "Base"
+  },
+  {
+    "slug": "thin-red-line",
+    "en": "Thin-Red-Line",
+    "it": "Linea-rossa",
+    "players": "2",
+    "profile": "Extended"
+  },
+  {
+    "slug": "things-we-left",
+    "en": "Things-Left-Behind",
+    "it": "Le-cose-lasciate",
+    "players": "1–4",
+    "profile": "Base"
+  },
+  {
+    "slug": "contraband",
+    "en": "Contraband",
+    "it": "Contrabbando",
+    "players": "2–4",
+    "profile": "Base"
+  },
+  {
+    "slug": "sevenfold",
+    "en": "Sevenfold",
+    "it": "Sette-segni",
+    "players": "2–4",
+    "profile": "Base"
+  },
+  {
+    "slug": "silent-running",
+    "en": "Silent-Running",
+    "it": "Rotta-silenziosa",
+    "players": "1–2",
+    "profile": "Extended"
+  }
+]

@@ -1,0 +1,75 @@
+{
+  "id": "05",
+  "players": "2–4",
+  "profile": "Base",
+  "it": {
+    "title": "Sette segni",
+    "pages": [
+      {
+        "intro": "La prima carta di ogni presa decide quale segno batte il seme. Ogni volta che apri, scegli anche l’arma che gli altri possono usare contro di te.",
+        "left": [
+          "#01   Distribuzione",
+          "Togli i Jolly. Mescola le 52 carte e distribuiscine *dodici coperte a testa*. Lascia le altre da parte senza guardarle. Ognuno gioca per sé. Apre chi è alla sinistra del mazziere.",
+          "Leggi le carte col punto in basso a destra. Il *primario* è al centro del bordo inferiore. Il *modificatore* è nell’angolo superiore destro. Conta la forma dei segni, indipendentemente dal colore.",
+          "#02   Apertura",
+          "Gioca una carta scoperta a scelta. Il suo seme è il seme richiesto. Il suo *modificatore* indica la briscola per questa presa. Annuncia entrambi.",
+          "A turno, in senso orario, gli altri giocano una carta. Se hai il seme richiesto, *devi rispondere al seme*, anche se hai una briscola di un altro seme. Altrimenti puoi giocare qualsiasi carta.",
+          "Ogni carta col *primario* uguale alla briscola annunciata è una briscola, compresa la carta di apertura."
+        ],
+        "right": [
+          "#03   Chi prende?",
+          "Se ci sono briscole, prende la briscola più alta. Altrimenti prende la carta più alta del seme richiesto. Gli altri modificatori non cambiano la briscola.",
+          "L’asso è basso. Seguono 2–10, J, Q, K. A parità di valore tra briscole vince quella giocata per prima.",
+          "#04   La collezione",
+          "Chi prende sceglie una carta qualsiasi della presa e la mette scoperta davanti a sé. Scarta le altre coperte in una pila comune. La carta scelta resta visibile e non torna in mano.",
+          "Ordina le carte vinte per glifo primario, lasciando visibili anche i doppioni. Ogni carta davanti a te rappresenta una presa. Scegliere una carta diversa da quella che ti ha fatto vincere può completare la collezione.",
+          "Chi ha preso apre la presa successiva. Dopo dodici prese le mani sono vuote."
+        ],
+        "cards": [
+          6,
+          9,
+          39
+        ],
+        "caption": "UNA PRESA A TRE",
+        "example": "Il 7♥ apre a cuori e dichiara —. Il 10♥ risponde al seme. Chi gioca per terzo non ha cuori e cala l’A♠. Il suo primario — batte il dieci. Il vincitore ha già una linea nella collezione e tiene il 7♥ per aggiungere il +.",
+        "end": "05   Contare i punti",
+        "close": "Segna *1 punto per presa* e *1 punto per ogni primario diverso* nella tua collezione. Se hai tutti e sette i segni aggiungi altri *3 punti*. Cinque prese con quattro segni diversi valgono nove. Vince il totale più alto. A parità vince chi ha più segni diversi, poi la vittoria è condivisa."
+      }
+    ]
+  },
+  "en": {
+    "title": "Sevenfold",
+    "pages": [
+      {
+        "intro": "The first card in each trick decides which sign beats the suit. Whenever you lead, you also choose the weapon the other players can turn against you.",
+        "left": [
+          "#01   Deal",
+          "Remove the Jokers. Shuffle the 52 cards and deal *twelve face down to each player*. Set the rest aside unseen. Play individually. The player to the dealer’s left leads.",
+          "Read each card with the dot at bottom right. The *primary* is in the middle of the bottom edge. The *modifier* is at top right. Compare shapes regardless of ink colour.",
+          "#02   Lead",
+          "Play any card from your hand face up. Its suit is the led suit. Its *modifier* names the trump glyph for this trick alone. Announce both.",
+          "Going clockwise, everyone else plays one card. You *must follow suit* if you can, even if you hold a trump in another suit. Otherwise play any card.",
+          "Every card whose *primary* matches the announced glyph is a trump, including the lead card itself if it matches."
+        ],
+        "right": [
+          "#03   Take the trick",
+          "If anyone played a trump, the highest trump wins. Otherwise the highest card of the led suit wins. Later modifiers have no effect.",
+          "Aces are low, followed by 2–10, J, Q, K. If trumps tie in rank, the first one played wins.",
+          "#04   The collection",
+          "The winner chooses any one card from the trick to keep face up in front of them. Discard the others face down in a common pile. A kept card stays visible and never goes back into a hand.",
+          "Group your winnings by primary glyph, keeping duplicates visible. Each card in front of you represents one trick. Sometimes the card you beat is the one you need to complete your collection.",
+          "The winner leads the next trick. After twelve tricks, all hands are empty."
+        ],
+        "cards": [
+          6,
+          9,
+          39
+        ],
+        "caption": "THREE AT THE TABLE",
+        "example": "The 7♥ leads hearts and names — as trump. The 10♥ follows suit. The third player has no hearts and plays the A♠. Its primary — beats the ten. The winner already has a line in their collection and keeps the 7♥ for its +.",
+        "end": "05   Score",
+        "close": "Score *1 point per trick* and *1 per distinct primary* in your collection. Add *3 more points* if you have all seven. Five tricks with four different signs score nine. Highest total wins. Break ties in favour of more distinct signs, then share the win."
+      }
+    ]
+  }
+}
