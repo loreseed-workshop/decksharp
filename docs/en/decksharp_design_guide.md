@@ -1,9 +1,9 @@
 ---
 title: "DECK# Game Design Guide"
-subtitle: "Companion to DECK# specification v0.7.0"
+subtitle: "Companion to DECK# specification v0.8.0"
 author: Roberto Bisceglie
 date: last-modified
-version: 1.0
+version: "0.8.0"
 lang: en
 cover-logo: ../assets/logo.svg
 format:
@@ -28,7 +28,7 @@ format:
 ---
 
 
-version: 0.1.0 · status: draft
+version: 0.8.0 · status: draft
 
 ## 1. Nature of this document
 
@@ -36,48 +36,42 @@ This guide does not prescribe how to build a game on DECK#. It shows what the sy
 
 DECK# is a substrate. The designer is the author. This document is an orientation tool, not a constraint.
 
-## 2. The mathematics of the deck
+## 2. Reading the matrix
 
-Before assigning any meaning, it is worth understanding the structure you inherit. The annotated DECK# deck carries properties that are not obvious but have deep implications for design.
+### 2.1 Frequencies and combinations
 
-### 2.1 Glyph balance
+In each column •, — and + occur eight times each, the other four glyphs seven times each. There are 32 distinct ordered pairs. The most frequent, • with △, appears four times. Of the 49 possible pairs, 17 never appear. Check your trigger before assigning it a cost.
 
-The seven primary glyphs (—, •, +, ×, △, ○, □) each appear 7 or 8 times across the 52 standard cards. The same holds for modifiers.
+### 2.2 Open edges by suit
 
-Practical implication: **whatever semantics you assign to a glyph, that semantics will be uniformly distributed throughout the deck**. If the circle ○ means "event card," there will be 7–8 events in the deck — neither too rare nor dominant. Balance is a system guarantee, not a designer responsibility.
+Each direction is open on 28 of the 52 ordinary cards. All 15 nonempty patterns occur. The columns count cards with one to four open edges.
 
-This also holds for primary+modifier pairs: there are 32 distinct pairs across 52 cards. Variety is high; no combination dominates.
+| Suit | 1 | 2 | 3 | 4 |
+|---|---:|---:|---:|---:|
+| ♥ | 4 | 7 | 2 | 0 |
+| ♦ | 3 | 5 | 2 | 3 |
+| ♣ | 3 | 3 | 7 | 0 |
+| ♠ | 6 | 1 | 5 | 1 |
+| **Total** | **16** | **16** | **16** | **4** |
 
-### 2.2 Connectivity structure
+### 2.3 Mean open edges per rank
 
-Open edges per card are distributed across three precise tiers:
-
-| Open edges | Number of cards |
-|||
-| 1 | 16 |
-| 2 | 16 |
-| 3 | 16 |
-| 4 (all) | 4 |
-
-An almost musical symmetry: three tiers of 16, plus four cards with maximum connectivity. If you are building a game with spatial elements, this distribution is your topological palette: one third of the deck creates dead ends, one third corridors, one third intersections, and four cards are nodes.
-
-### 2.3 The texture of ordinal rank
-
-Connectivity is not distributed perfectly uniformly relative to card rank — and this is not a flaw; it is a texture that games can exploit.
-
-| Rank range | Average open edges |
-|||
-| A, J (low) | 1.25 – 1.50 |
-| 2, 5, 6 (low-mid) | 1.50 |
-| 3, 7, 10 (high-mid) | 2.25 – 2.50 |
-| 8, K (high) | 3.00 |
+| Rank | Mean |
+|---|---:|
+| A | 1.25 |
+| 2, 5, 6, J | 1.50 |
+| 4, 7 | 2.25 |
+| 3, 9, 10 | 2.50 |
 | Q | 2.75 |
+| 8, K | 3.00 |
 
-If you map ordinal rank to "rank" or "power," high cards tend to be more spatially connected as well. This can be an interesting resonance — or a tension to deliberately break. Both are valid design choices, but they must be conscious choices.
+### 2.4 When a card leaves the deck
 
-### 2.4 What is not guaranteed
+Suppose a primary ○ triggers an event. Six of its seven cards have at least three openings. None are hearts. If you deliberately place 3♦ and Q♦ on the map before shuffling, the chance of an event on the first draw falls from 7/52 to 5/50. Both cards also have four exits. The map and the event economy compete for the same cards.
 
-Connectivity is orthogonal to suit and color by deliberate construction — no suit dominates another dimension of annotation. Ordinal rank, however, exhibits the texture described above. Keeping this in mind avoids surprises during playtesting.
+Test a choice between spending 3♦ to resolve a challenge and placing it to connect rooms. First play with fixed north, then allow half turns. Record stranded cards and reachable rooms in both trials. On a rectangular grid a quarter turn changes the footprint. Decide how to handle that before allowing it.
+
+Start with two cues per decision. Try hands of three, five, seven and nine in both directions. Count how often players have to rearrange cards or consult the key. Introduce another cue only if it changes a choice.
 
 ## 3. The three inherited axes
 
@@ -206,7 +200,7 @@ These are not templates. They are recurring configurations that emerge from how 
 
 DECK# adds: two semantic levels per card (primary + modifier), plus the three inherited axes. Games with drafting, combo, or emergent narrative mechanics are possible without ever placing a card in tile mode.
 
-**Productive tension:** glyph balance guarantees distribution equity. A card game that exploits this will have fewer "broken deck" problems than a custom system.
+Try scoring a pair instead of a single glyph. Check how often that pair can occur.
 
 ### 7.2 Tactical grid and dungeon crawler
 
@@ -232,7 +226,7 @@ DECK# provides sufficient multidimensional semantic space to build rich oracle s
 
 **Base or Extended Profile.** Players with different roles, resources, or capabilities. DECK# supports asymmetry through axis mapping: color (red/black) is the most natural axis for differentiating factions. Suit can add a second level of intra-faction differentiation.
 
-**Caution:** in an asymmetric game, balanced glyph distribution is a fair resource for all players. If a player has access only to a subset of the deck (by suit or color), glyph distribution in that subset is no longer guaranteed equal. It is worth verifying partial distributions during design.
+Count the cards each faction can actually draw. Hearts have no primary ○ and diamonds hold three of the four fully open cards.
 
 ## 8. Designer checklist
 

@@ -3,7 +3,7 @@ title: "DECK# Specification"
 subtitle: "Layered annotation system for standard playing card deck"
 author: Roberto Bisceglie
 date: last-modified
-version: 1.0
+version: "0.8.0"
 lang: en
 cover-logo: ../assets/logo.svg
 format:
@@ -27,7 +27,7 @@ format:
     toc: false
 ---
 
-version: 0.7.0 · status: draft
+version: 0.8.0 · status: draft
 
 ## 1. Nature and scope of the system
 
@@ -41,7 +41,7 @@ DECK# **is not** a universal deck. It does not prescribe games, mechanics, gamep
 
 The standard deck carries three pre-existing information axes that DECK# recognizes as **active and untouchable**. Annotation adds information the card does not already have; it does not replace what is already there.
 
-DECK# is language-agnostic. The entire graphic vocabulary consists of geometric glyphs and Arabic numerals. No text is necessary or permitted in annotations.
+DECK# is language-agnostic. The entire graphic vocabulary consists of geometric glyphs. No text is necessary or permitted in annotations.
 
 ### Out of scope
 
@@ -66,10 +66,10 @@ The following elements are explicitly out of scope and delegated to individual g
 
 - **Material accessibility:** the only physical requirement is a standard French-suited deck and two permanent markers (black and red). Materials available anywhere, with no proprietary or dedicated components.
 - **Additive, non-destructive:** annotations add structural information without overwriting the inherited substrate.
-- **Language-agnostic:** no text or letters. Only geometric glyphs and Arabic numerals.
+- **Language-agnostic:** no text or letters. Only geometric glyphs.
 - **Color constraint:** only black and red markers.
 - **Dual use:** cards are valid both as hidden information held in hand and as physical components laid on the table.
-- **Back reserved for quadrant markers:** the back of the 52 standard cards receives only quadrant markers — identical on all cards, therefore carrying no differential information. No other annotations on the back. Uniformity preserves the anonymity of face-down cards.
+- **Back:** use the same quadrant marks on all 54 cards, including Jokers. Check for identifying marks before play.
 - **Complete artifact:** the DECK# deck is fully annotated before any play session. Structural annotation is permanent and fixed. Variable states are tracked with physical tokens, not annotations.
 
 ## 3. The inherited substrate
@@ -88,7 +88,7 @@ These axes are immutable. Each game decides how to map them to game concepts; th
 
 - Face cards (J, Q, K) form a subclass of the ordinal rank. Some games may treat them as a separate category.
 - The Joker belongs to none of the three axes. It is structurally outside the system by definition. See section 7.
-- The card back is a surface excluded from annotation. See Principle 5 (section 2).
+- For the only permitted back marks see §6.4.
 
 ## 4. The graphic vocabulary
 
@@ -122,11 +122,7 @@ Primary and modifier glyphs are drawn in the **contrasting** color relative to t
 
 This rule ensures clear visual separation between annotation and substrate on all cards. The glyph color is entirely derivable from suit — it adds no differential information but maximizes legibility.
 
-### 4.4 Numeric glyphs
-
-Digits 0–9 (Arabic) may be used in annotatable zones as quantities, levels, or counters. They combine with color following the same logic as primary glyphs.
-
-### 4.5 Visual conflicts to avoid
+### 4.4 Visual conflicts to avoid
 
 | Suit | Reserved shape |
 |---|---|
@@ -159,7 +155,7 @@ The square □ and circle ○ do not conflict with any suit. The triangle △ is
 
 **Physical edges:** connectivity markers occupy the external white margin of the card (~3–4 mm) — physically separate from the internal zones.
 
-**Symmetrical placement rule:** each glyph appears in two mirror positions — primary zone and mirror zone. This ensures fan readability regardless of card orientation in hand.
+**Rotation.** Copy S to N and NE to SW, rotating each copy 180°. Either end can be read upright. A tight fan can hide both glyphs. Spread the cards to read them.
 
 **Note on NW:** corner partially occupied by the pre-printed index. No DECK# annotation in this zone.
 
@@ -171,7 +167,7 @@ Standard cards have vertical symmetry: they read the same upside down. As soon a
 
 ### 6.2 The north pole convention
 
-The north pole of a card is the side with the index in canonical position (NW at top left). Recommended practice for sessions with spatial elements: draw a small dot in the SE corner before the session begins — a corner free from printing, asymmetric with respect to the NW index.
+Mark every face, including both Jokers, with one small black dot near the lower right corner (SE). Keep it clear of walls and any printed index. With the dot at bottom right the top edge is north.
 
 ### 6.3 Edge markers
 
@@ -179,13 +175,12 @@ The north pole of a card is the side with the index in canonical position (NW at
 |---|---|
 | Thick full-edge line | Wall: passage closed |
 | Unmarked edge | Open: connected, passable |
-| Dot • at edge midpoint | Threshold: intermediate state, defined by the game |
 
 When cards are placed adjacent on the table, the edges in contact are read as the interface between two spaces.
 
 ### 6.4 Quadrant markers
 
-Quadrant markers are found on the **back** of the 52 standard cards. They are identical on all cards — they reveal no differential information when the card is face-down.
+Use identical quadrant markers on all 54 backs. If the stock is too dark or markings vary, put identical printed backs inside matching sleeves.
 
 Two variants are available; the choice is left to whoever annotates the deck:
 
@@ -207,9 +202,9 @@ Two variants are available; the choice is left to whoever annotates the deck:
 
 Both variants are drawn in black. Jokers receive quadrant markers on the back — identical to those on the 52 standard cards — but receive no annotation on the front face beyond the SE dot.
 
-### 6.5 Internal direction
+### 6.5 Triangle orientation
 
-The triangle △ in a corner zone indicates direction. The orientation of the apex relative to the north pole defines the vector.
+Draw the apex toward north in the original zone (S or NE) and toward south in its rotated copy. Only a game can assign directional meaning. If it does, read the original.
 
 ## 7. Jokers
 
@@ -226,7 +221,6 @@ Possible uses (not prescribed): mechanical wildcard, event card, global state tr
 Pure card game, hand management, narrative, solo scenarios.
 
 **Components:** 1 annotated deck (52 + 2) · 1 fine-tip black permanent marker · 1 fine-tip red permanent marker.  
-Estimated annotation time: 15–20 minutes.
 
 ### Extended Profile
 
@@ -307,7 +301,7 @@ The matrix defines the fixed structural annotations for all 54 cards. Each card 
 All 52 standard cards also receive: SE dot (north pole) and quadrant markers.  
 Jokers receive the SE dot on the front face and quadrant markers on the back.
 
-The distribution is an authored design artifact, orthogonal to rank/suit/color by deliberate construction. Glyph color is not included as a column — it is entirely derived from suit according to the contrasting rule (section 4.3): black glyphs on ♥/♦, red glyphs on ♣/♠.
+The canonical table is generated from `decksharp_matrix.csv`. Glyph frequencies are balanced across the full deck. Subsets and combinations can be uneven. Use black glyphs on ♥/♦ and red glyphs on ♣/♠.
 
 | Rank | Suit | Connectivity | Primary | Modifier |
 |---|---|---|---|---|

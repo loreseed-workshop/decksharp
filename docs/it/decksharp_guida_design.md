@@ -1,9 +1,9 @@
 ---
 title: "Guida al Design DECK#"
-subtitle: "Complemento alla specifica DECK# v0.7.0"
+subtitle: "Complemento alla specifica DECK# v0.8.0"
 author: Roberto Bisceglie
 date: last-modified
-version: 1.0
+version: "0.8.0"
 lang: it
 cover-logo: ../assets/logo.svg
 format:
@@ -28,7 +28,7 @@ format:
 ---
 
 
-version: 0.1.0 · status: draft
+version: 0.8.0 · status: draft
 
 ## 1. Natura di questo documento
 
@@ -36,48 +36,42 @@ Questa guida non prescrive come costruire un gioco su DECK#. Mostra cosa offre i
 
 DECK# è un substrato. Il designer è l'autore. Questo documento è uno strumento di orientamento, non un vincolo.
 
-## 2. La matematica del mazzo
+## 2. Leggere la matrice
 
-Prima di assegnare qualsiasi significato, vale la pena capire la struttura che si eredita. Il mazzo DECK# annotato porta con sé proprietà che non sono ovvie ma che hanno implicazioni profonde sul design.
+### 2.1 Frequenze e combinazioni
 
-### 2.1 Il bilanciamento dei glifi
+In ciascuna colonna •, — e + compaiono otto volte ciascuno, gli altri quattro glifi sette. Le coppie ordinate distinte sono 32. La più frequente, • con △, compare quattro volte. Delle 49 coppie possibili, 17 sono assenti. Prima di assegnare un costo a una combinazione, verificane la frequenza.
 
-I sette glifi primari (—, •, +, ×, △, ○, □) compaiono ciascuno 7 o 8 volte sulle 52 carte regolari. Lo stesso vale per i modificatori.
+### 2.2 Aperture per seme
 
-Implicazione pratica: **qualunque semantica tu assegni a un glifo, quella semantica sarà distribuita uniformemente nel mazzo**. Se il cerchio ○ significa "carta evento", ci saranno 7–8 eventi nel mazzo, né troppo rari né dominanti. Il bilanciamento è una garanzia di sistema, non una responsabilità del designer.
+Ogni direzione è aperta su 28 delle 52 carte ordinarie. Sono presenti tutte le 15 configurazioni con almeno un’apertura. Le colonne contano le carte con uno, due, tre o quattro lati aperti.
 
-Questo vale anche per le coppie primario+modificatore: esistono 32 coppie distinte su 52 carte. La varietà è alta; nessuna combinazione domina.
+| Seme | 1 | 2 | 3 | 4 |
+|---|---:|---:|---:|---:|
+| ♥ | 4 | 7 | 2 | 0 |
+| ♦ | 3 | 5 | 2 | 3 |
+| ♣ | 3 | 3 | 7 | 0 |
+| ♠ | 6 | 1 | 5 | 1 |
+| **Totale** | **16** | **16** | **16** | **4** |
 
-### 2.2 La struttura della connettività
+### 2.3 Media dei lati aperti per valore
 
-I bordi aperti per carta si distribuiscono in tre fasce precise:
+| Valore | Media |
+|---|---:|
+| A | 1,25 |
+| 2, 5, 6, J | 1,50 |
+| 4, 7 | 2,25 |
+| 3, 9, 10 | 2,50 |
+| Q | 2,75 |
+| 8, K | 3,00 |
 
-| Bordi aperti | Numero di carte |
-|||
-| 1 | 16 |
-| 2 | 16 |
-| 3 | 16 |
-| 4 (tutti) | 4 |
+### 2.4 Quando una carta lascia il mazzo
 
-Una simmetria quasi musicale: tre fasce da 16, più quattro carte con connettività massima. Se stai costruendo un gioco con elementi spaziali, questa distribuzione è la tua palette topologica: un terzo del mazzo crea vicoli, un terzo corridoi, un terzo incroci, quattro carte nodi.
+Supponi che un ○ primario attivi un evento. Sei delle sette carte che lo portano hanno almeno tre aperture. Nessuna è di cuori. Se piazzi il 3♦ e la Q♦ sulla mappa prima di mescolare, la probabilità di un evento alla prima pesca scende da 7/52 a 5/50. Entrambe le carte hanno quattro uscite. Mappa ed eventi attingono alle stesse risorse.
 
-### 2.3 La texture del valore ordinale
+Prova a offrire la scelta tra spendere il 3♦ per risolvere una difficoltà e piazzarlo per collegare due stanze. Gioca prima a nord fisso, poi consenti rotazioni di 180°. Conta le carte inutilizzabili e le stanze raggiungibili nei due casi. Su una griglia rettangolare un quarto di giro cambia l’ingombro della carta. Decidi come gestirlo prima di consentirlo.
 
-La connettività non è distribuita in modo perfettamente uniforme rispetto al valore della carta — e questo non è un difetto, è una texture che i giochi possono sfruttare.
-
-| Fascia di valore | Bordi aperti medi |
-|||
-| A, J (basso) | 1.25 – 1.50 |
-| 2, 5, 6 (medio-basso) | 1.50 |
-| 3, 7, 10 (medio-alto) | 2.25 – 2.50 |
-| 8, K (alto) | 3.00 |
-| Q | 2.75 |
-
-Se mappi il valore ordinale a "rango" o "potere", le carte alte tendono a essere anche più connesse spazialmente. Questo può essere una risonanza interessante — o una tensione da spezzare deliberatamente. Entrambe sono scelte di design valide, ma devono essere scelte consapevoli.
-
-### 2.4 Cosa non è garantito
-
-La connettività è ortogonale a seme e colore per costruzione deliberata — nessun seme domina un'altra dimensione dell'annotazione. Il valore ordinale, invece, presenta la texture descritta sopra. Tenerla a mente evita sorprese durante il playtesting.
+Inizia con due informazioni per decisione. Prova mani di tre, cinque, sette e nove carte aperte nei due sensi. Conta quante volte i giocatori devono riordinare le carte o consultare la legenda. Introduci un’altra informazione solo se modifica una scelta.
 
 ## 3. I tre assi ereditati
 
@@ -206,7 +200,7 @@ Questi non sono template. Sono configurazioni ricorrenti che emergono da come i 
 
 DECK# aggiunge: due livelli semantici per carta (primario + modificatore), più i tre assi ereditati. È possibile costruire giochi con meccaniche di drafting, combo, o narrativa emergente senza mai posare una carta sul tavolo in modalità tile.
 
-**Tensione produttiva:** il bilanciamento dei glifi garantisce equità di distribuzione. Un gioco di carte che sfrutta questo avrà meno problemi di "mazzo rotto" rispetto a un sistema custom.
+Prova a far segnare punti a una coppia invece che a un singolo glifo. Controlla quante volte può comparire.
 
 ### 7.2 Griglia tattica e dungeon crawler
 
@@ -232,7 +226,7 @@ DECK# offre sufficiente spazio semantico multidimensionale per costruire sistemi
 
 **Profilo Base o Esteso.** Giocatori con ruoli, risorse o capacità diverse. DECK# supporta l'asimmetria attraverso la mappatura degli assi: il colore (rosso/nero) è l'asse più naturale per differenziare fazioni. Il seme può aggiungere un secondo livello di differenziazione intra-fazione.
 
-**Attenzione:** in un gioco asimmetrico, la distribuzione bilanciata dei glifi è una risorsa equa per tutti i giocatori. Se un giocatore ha accesso solo a un sottoinsieme del mazzo (per seme o colore), la distribuzione dei glifi in quel sottoinsieme non è più garantita uguale. Vale la pena verificare le distribuzioni parziali durante la progettazione.
+Conta le carte che ogni fazione può effettivamente pescare. I cuori non hanno ○ primari e i quadri comprendono tre delle quattro carte completamente aperte.
 
 ## 8. Checklist del designer
 

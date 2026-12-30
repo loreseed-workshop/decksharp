@@ -1,6 +1,7 @@
 project:
   type: website
   output-dir: _site
+  pre-render: python3 print/build.py
   render:
     - index.qmd
     - italiano.qmd
@@ -14,6 +15,10 @@ project:
     - docs/it/decksharp_guida_design.md
     - docs/it/decksharp_notes.md
   resources:
+    - Decksharp-A4.pdf
+    - Decksharp-Faces.pdf
+    - Decksharp-Back.pdf
+    - decksharp_matrix.csv
     - decksharp_nandeck.pdf
     - assets/deck.js
     - assets/decksharp.png

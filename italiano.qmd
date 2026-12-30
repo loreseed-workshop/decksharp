@@ -11,16 +11,17 @@ filters:
 
 ```{=html}
 <div class="ds" lang="it">
-<div class="ds-top"><span>v0.7.0 &nbsp; / &nbsp; Bozza</span>
+<div class="ds-top"><span>v0.8.0 &nbsp; / &nbsp; Bozza</span>
 <a lang="en" href="index.html">English ↗</a></div>
 <div class="ds-hero">
 <div class="ds-copy">
 <h1>DECK<span>#</span></h1>
 <h2>Un mazzo. Due pennarelli.<br>Le tue regole.</h2>
 <p>Bastano sette simboli e poche linee su comuni carte da gioco. Puoi giocarle dalla mano o disporle sul tavolo per costruire una mappa. Sei tu a dare un significato ai simboli.</p>
-<div class="ds-actions"><a href="decksharp_nandeck.pdf">↓ &nbsp; Stampa il mazzo · PDF</a>
+<div class="ds-actions"><a href="Decksharp-A4.pdf">↓ &nbsp; Stampa il mazzo · PDF A4</a>
 <a href="docs/it/decksharp_guida_annotazione.html">Annotalo a mano →</a></div>
-<small>52 + 2 jolly · Nero e rosso · 15–20 min</small>
+<small>A4 · 100% · Fronte e retro sul lato lungo · 6 fogli</small>
+<p class="ds-files"><a href="Decksharp-Faces.pdf">Solo fronti</a> · <a href="Decksharp-Back.pdf">Dorsi × 6</a> · <a href="decksharp_matrix.csv" download>Matrice CSV</a></p>
 </div>
 <section class="ds-table" aria-label="Esplora le carte">
 <div class="ds-controls" hidden>

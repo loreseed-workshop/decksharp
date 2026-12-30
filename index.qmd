@@ -11,16 +11,17 @@ filters:
 
 ```{=html}
 <div class="ds" lang="en">
-<div class="ds-top"><span>v0.7.0 &nbsp; / &nbsp; Draft</span>
+<div class="ds-top"><span>v0.8.0 &nbsp; / &nbsp; Draft</span>
 <a lang="it" href="italiano.html">Italiano ↗</a></div>
 <div class="ds-hero">
 <div class="ds-copy">
 <h1>DECK<span>#</span></h1>
 <h2>One deck. Two markers.<br>Your rules.</h2>
 <p>Add seven simple symbols and a few lines to ordinary playing cards. Play them from your hand or lay them down to build a map. You decide what the symbols mean.</p>
-<div class="ds-actions"><a href="decksharp_nandeck.pdf">↓ &nbsp; Print the deck · PDF</a>
+<div class="ds-actions"><a href="Decksharp-A4.pdf">↓ &nbsp; Print the deck · A4 PDF</a>
 <a href="docs/en/decksharp_annotation_guide.html">Mark it by hand →</a></div>
-<small>52 + 2 Jokers · Black and red ink · 15–20 min</small>
+<small>A4 · 100% · Duplex on the long edge · 6 sheets</small>
+<p class="ds-files"><a href="Decksharp-Faces.pdf">Faces only</a> · <a href="Decksharp-Back.pdf">Backs × 6</a> · <a href="decksharp_matrix.csv" download>Matrix CSV</a></p>
 </div>
 <section class="ds-table" aria-label="Card viewer">
 <div class="ds-controls" hidden>

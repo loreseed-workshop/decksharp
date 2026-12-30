@@ -19,3 +19,6 @@ Thumbs.db
 *.swp
 
 **/*.quarto_ipynb
+
+/Decksharp-*.pdf
+/decksharp_nandeck.pdf
