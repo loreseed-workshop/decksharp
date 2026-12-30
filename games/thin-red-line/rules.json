@@ -1,0 +1,133 @@
+{
+  "id": "02",
+  "players": "2",
+  "profile": "Extended",
+  "it": {
+    "title": "Linea rossa",
+    "pages": [
+      {
+        "intro": "L’ultima linea del tram attraversa la città da nord a sud. Due reparti avanzano dalle rimesse opposte per prendere le fermate prima dell’arrivo del convoglio.",
+        "left": [
+          "#01   La linea del tram",
+          "Usate un mazzo DECK# senza Jolly, due dadi a sei facce e dodici segnalini in quattro gruppi di tre. Ogni giocatore prende due gruppi distinguibili. I sei pezzi sono equivalenti.",
+          "Costruite una griglia di *quattro colonne e tre righe*. Lasciate vuote le due colonne esterne. Nelle due centrali posate queste carte col punto in basso a destra, guardando da sud.",
+          "*Nord*   3♦ e Q♦",
+          "*Centro*   6♥ e 10♠",
+          "*Sud*   8♦ e K♠",
+          "Scegliete un lato a testa, nord o sud. Le due carte di casa sono rimesse. Le due centrali sono fermate. Le caselle esterne della riga centrale possono diventare altre fermate durante la partita.",
+          "#02   Le squadre",
+          "Immaginate ogni carta divisa nei quattro quadranti del dorso. Su ogni rimessa posate tre dei vostri pezzi. Lasciate libero un quadrante a scelta. Un quadrante ospita un solo pezzo."
+        ],
+        "right": [
+          "#03   Otto round",
+          "Mescolate le 46 carte rimaste. Distribuitene dodici coperte a ciascuno come mazzo personale. Mettete via le altre. Pescate quattro carte a testa. Sorteggiate chi inizia il primo round. Alternate il primo giocatore a ogni round.",
+          "Ciascuno svolge un turno per round. Nel tuo turno gioca una carta dalla mano come *terreno* o *ordine*. Poi pesca una carta dal tuo mazzo. Quando entrambi i mazzi personali sono vuoti la partita termina, anche se avete carte in mano.",
+          "#04   Terreno",
+          "Posa la carta scoperta in una casella esterna vuota, eventualmente ruotata di 180°. Almeno un lato deve collegarsi a un vicino senza muri da entrambe le parti. Gli altri contatti possono essere bloccati. Le carte posate restano fisse.",
+          "Puoi costruire ovunque. Dopo la posa muovi un tuo pezzo di massimo *due passi*. Non puoi sparare in questo turno. Se non puoi costruire, puoi sempre dare un ordine."
+        ],
+        "cards": [
+          14,
+          15,
+          4
+        ],
+        "caption": "APRIRE UN FIANCO",
+        "example": "Il 2♦ apre a nord ed est. Posalo a sinistra del 3♦. L’est incontra l’ovest aperto della rimessa. Per estendere il fianco verso sud ti sarebbe servito un lato sud aperto. Il 5♥ offre sia est sia sud, ma spenderlo come terreno ti priva di un ordine.",
+        "end": "05   Un passo",
+        "close": "Sposta un pezzo in un quadrante vuoto ortogonalmente adiacente. Dentro una carta tutti i passaggi sono liberi. Tra due carte passa nel quadrante di fronte sulla stessa fila o colonna, solo se entrambi i bordi sono aperti. Non puoi attraversare pezzi o caselle senza carta."
+      },
+      {
+        "intro": "Il caposquadra alza il pugno. Dalla banchina opposta arriva il rumore di un tram. Hai ancora il tempo di mandare qualcuno sul binario.",
+        "left": [
+          "#06   Ordini",
+          "Mostra la carta ordine e scartala dopo l’azione. Scegli un pezzo. Il valore fornisce *due passi* con A–6, *tre* con 7–10, *quattro* con J, Q, K. Puoi rinunciare a qualsiasi passo.",
+          "Un ordine rosso permette un tiro prima o dopo il movimento. Un ordine nero permette invece di dividere i passi tra due pezzi, completando il primo prima di muovere il secondo, *oppure* di muovere e poi sparare con un solo pezzo.",
+          "#07   Linea di tiro",
+          "Puoi mirare al primo pezzo nemico lungo una fila o colonna di quadranti, entro tre passi. Ogni pezzo interrompe la visuale. Valgono gli stessi muri del movimento. Se il primario della carta bersaglio è *○ o □*, offre riparo anche a distanza uno.",
+          "Se il primario dell’ordine coincide col modificatore della carta da cui spari, aggiungi 1 al tiro. Leggi il primario al centro del bordo corto. Il colore del glifo non conta."
+        ],
+        "right": [
+          "#08   Risolvere il tiro",
+          "Lancia due dadi e somma. Colpisci con *8 o più*, oppure *10 o più* contro un bersaglio al riparo. Un tiro fallito chiude l’azione di fuoco.",
+          "Rimuovi il pezzo colpito. Il proprietario lo rimette subito in un quadrante libero di una propria rimessa. Se entrambe sono piene, tiene il pezzo fuori. Prima di ogni suo turno rimette in campo quanti pezzi può, a scelta. I pezzi rientrati possono agire subito.",
+          "#09   Terreno e segnali",
+          "Le due fermate iniziali hanno primari diversi ma nessuna offre riparo. Nelle ali, prima di aprire un nuovo percorso, controlla il primario per il riparo e il modificatore per il bonus al tiro. Leggi il modificatore in alto a destra con il punto in basso a destra, anche su carte ruotate.",
+          "Un giocatore senza pezzi disponibili gioca e scarta comunque un ordine e pesca normalmente."
+        ],
+        "cards": [
+          5,
+          0,
+          15
+        ],
+        "caption": "TIRO DALLA FERMATA",
+        "example": "Un pezzo sul 6♥ usa l’A♥ come ordine. Il primario dell’asso è —, ma il modificatore del 6♥ è •. Nessun bonus. Il bersaglio sul 3♦ è al riparo grazie al ○. Un totale di 9 manca. Con un ordine rosso dal primario •, lo stesso tiro arriva a 10.",
+        "end": "10   All’arrivo del tram",
+        "close": "Dopo l’ottavo round, controlli una carta se vi hai più pezzi dell’avversario. Ogni fermata controllata nella riga centrale vale *2 punti*, ogni altra carta controllata fuori dalla tua riga di casa vale *1 punto*. Vince chi totalizza di più. A parità prevale chi ha più pezzi nella riga centrale, poi è pareggio."
+      }
+    ]
+  },
+  "en": {
+    "title": "Thin Red Line",
+    "pages": [
+      {
+        "intro": "The last tram line runs north to south. Two detachments push out from opposite depots to seize the stops before the convoy arrives.",
+        "left": [
+          "#01   The tram line",
+          "Use a DECK# deck without Jokers, two six-sided dice and twelve tokens in four sets of three. Give each player two recognisable sets. All six pieces have the same abilities.",
+          "Lay out *four columns and three rows*. Leave both outer columns empty. In the two central columns place these cards, dots at bottom right as seen from the south.",
+          "*North*   3♦ and Q♦",
+          "*Centre*   6♥ and 10♠",
+          "*South*   8♦ and K♠",
+          "Take opposite sides, north and south. The two starting cards in your home row are your depots. The two middle cards are stops. The outer spaces of the middle row can become additional stops during play.",
+          "#02   Deployment",
+          "Imagine each face divided into the four quadrants marked on its back. Put three of your pieces on each of your depots. Leave any one quadrant free on each. Each quadrant holds one piece."
+        ],
+        "right": [
+          "#03   Eight rounds",
+          "Shuffle the remaining 46 cards. Deal each player a personal deck of twelve face down. Put the rest away. Draw four each. Randomly choose who goes first in round one. Alternate first player each round.",
+          "Take one turn each per round. On your turn play one card from your hand as *terrain* or an *order*. Then draw one from your personal deck. When both decks run out, stop even though you still hold cards.",
+          "#04   Terrain",
+          "Place the card face up in an empty outer space. You may turn it 180°. At least one edge must connect to a neighbour with both edges open. Other contacts may be blocked. Placed cards stay put.",
+          "Build anywhere legal. After placing terrain move one of your pieces up to *two steps*. You cannot fire this turn. If you cannot build, you can always issue an order."
+        ],
+        "cards": [
+          14,
+          15,
+          4
+        ],
+        "caption": "OPEN A FLANK",
+        "example": "The 2♦ opens north and east. Place it left of the 3♦. Its east meets the depot’s open west edge. To extend this flank south you would need a south exit. The 5♥ has both east and south exits, but using it as terrain costs you an order.",
+        "end": "05   One step",
+        "close": "Move to an empty orthogonally adjacent quadrant. All internal boundaries are open. Cross between cards to the facing quadrant in the same row or column only if both edges are open. You cannot pass through pieces or spaces without cards."
+      },
+      {
+        "intro": "The squad leader raises a fist. From the far platform comes the sound of tram wheels. You still have time to send someone across the tracks.",
+        "left": [
+          "#06   Orders",
+          "Reveal your order and discard it after the action. Select one piece. A–6 gives *two steps*, 7–10 gives *three*, J, Q, K give *four*. You may forgo any steps.",
+          "A red order allows one shot before or after moving. A black order lets you split movement between two pieces, finishing the first before moving the second, *or* move and then fire with a single piece.",
+          "#07   Line of fire",
+          "Target the first enemy in a straight row or column of quadrants within three steps. Any piece blocks sight. Walls work as for movement. A target on a card with primary *○ or □* has cover even at range one.",
+          "If the order’s primary matches the modifier of the card you fire from, add 1 to the roll. Read the primary at the middle of the short edge. Ignore ink colour."
+        ],
+        "right": [
+          "#08   Resolve fire",
+          "Roll two dice and add them together. Hit on *8 or more*, or *10 or more* against cover. A miss ends the shot.",
+          "Remove the hit piece. Its owner immediately redeploys it in any empty quadrant of either friendly depot. If both are full, keep the piece off the board. Before each of their turns the owner returns as many such pieces as possible to free depot spaces. They may act immediately.",
+          "#09   Terrain and signals",
+          "The starting stops have different primaries but neither offers cover. Before opening a flank, check the primary for cover and the modifier for a firing bonus. Read the modifier at top right with the dot at bottom right, even on rotated cards.",
+          "A player with no pieces available still plays and discards an order and draws normally."
+        ],
+        "cards": [
+          5,
+          0,
+          15
+        ],
+        "caption": "FIRE FROM THE STOP",
+        "example": "A piece on the 6♥ plays the A♥ as an order. Its primary is —, but the 6♥ modifier is •. No bonus. The target on the 3♦ has cover from its ○. A roll of 9 misses. A red order with primary • would bring the same roll to 10.",
+        "end": "10   When the tram arrives",
+        "close": "After round eight, control each card on which you outnumber the opponent. Each controlled stop in the middle row scores *2 points*. Each other controlled card outside your home row scores *1 point*. Highest total wins. Break ties by most pieces in the middle row, then share a draw."
+      }
+    ]
+  }
+}

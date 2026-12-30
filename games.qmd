@@ -1,0 +1,75 @@
+---
+pagetitle: "Games"
+description: "Play six free games with the same DECK# deck. Solo puzzles, storytelling, bluffing, tricks and tactical play."
+lang: en
+page-layout: full
+toc: false
+format-links: false
+---
+
+```{=html}
+<div class="ds ds-catalog" lang="en">
+<div class="ds-top"><span>DECK# &nbsp; / &nbsp; Playtest 0.1</span><a lang="it" href="giochi.html">Italiano ↗</a></div>
+<h1>Games<span>.</span></h1>
+<p>Six games share one deck. The four Base games need only the cards. For the two Extended games, add ordinary dice and tokens.</p>
+<div class="ds-actions"><a href="Decksharp-Games-EN.zip">All six games + deck · ZIP ↓</a><a href="Decksharp-A4.pdf">Print the deck · PDF ↓</a></div>
+<p class="ds-files">Print A4 at 100%. For the deck use long-edge duplex. <a href="docs/en/decksharp_annotation_guide.html">Mark a deck by hand →</a></p>
+<div class="ds-shelf">
+<article id="night-shift" class="ds-game">
+<small>01 &nbsp; / &nbsp; Grid puzzle</small>
+<h2>Night Shift</h2>
+<div class="ds-meta">1 player · Base · Deck only</div>
+<p>Restore power to four shelters. Every cable costs you a card you could have put on the map.</p>
+<div class="ds-actions"><a href="Night-Shift.pdf">Rules ↓ &nbsp; 1 page · PDF</a>
+<a href="Turno-di-notte.pdf" lang="it">Italiano ↓</a></div>
+<details><summary>Design note</summary><p>A cable can match by colour or by glyph. Try keeping a four-way junction for the map instead of spending it as a cable. Notice when a shortage of exits makes that impossible.</p></details>
+</article>
+<article id="thin-red-line" class="ds-game">
+<small>02 &nbsp; / &nbsp; Tactical duel</small>
+<h2>Thin Red Line</h2>
+<div class="ds-meta">2 players · Extended · Deck, 2d6, 12 tokens</div>
+<p>Hold the tram line through eight rounds. Spend your best order on a squad or lay it down to open a flank.</p>
+<div class="ds-actions"><a href="Thin-Red-Line.pdf">Rules ↓ &nbsp; 2 pages · PDF</a>
+<a href="Linea-rossa.pdf" lang="it">Italiano ↓</a></div>
+<details><summary>Design note</summary><p>Building a flank changes what both players can reach. Its modifier can help the opponent fire from the very position you opened. Compare the value of a move now with that of a route later.</p></details>
+</article>
+<article id="things-we-left" class="ds-game">
+<small>03 &nbsp; / &nbsp; Shared storytelling</small>
+<h2>The Things We Left Behind</h2>
+<div class="ds-meta">1–4 players · Base · Deck only</div>
+<p>Return to nine rooms after an evacuation. Follow the objects and the people they connect to discover why you left.</p>
+<div class="ds-actions"><a href="Things-Left-Behind.pdf">Rules ↓ &nbsp; 1 page · PDF</a>
+<a href="Le-cose-lasciate.pdf" lang="it">Italiano ↓</a></div>
+<details><summary>Design note</summary><p>Two glyphs give two voices a turn. A wall lets a memory stand alone. An opening asks you to reuse a detail already on the table. Leave the reason for the evacuation undecided until the final room.</p></details>
+</article>
+<article id="contraband" class="ds-game">
+<small>04 &nbsp; / &nbsp; Bluff &amp; deduction</small>
+<h2>Contraband</h2>
+<div class="ds-meta">2–4 players · Base · Deck only</div>
+<p>Declare a cargo, then decide which detail of a rival’s declaration is worth checking before the harbour closes.</p>
+<div class="ds-actions"><a href="Contraband.pdf">Rules ↓ &nbsp; 1 page · PDF</a>
+<a href="Contrabbando.pdf" lang="it">Italiano ↓</a></div>
+<details><summary>Design note</summary><p>The officer must usually choose which field to check. A true seal can protect a false declaration about the suit. Watch how the permit’s modifier changes what feels safe to say.</p></details>
+</article>
+<article id="sevenfold" class="ds-game">
+<small>05 &nbsp; / &nbsp; Trick-taking</small>
+<h2>Sevenfold</h2>
+<div class="ds-meta">2–4 players · Base · Deck only</div>
+<p>Follow suit, but watch the corner of the lead card. It names the trump for this trick alone.</p>
+<div class="ds-actions"><a href="Sevenfold.pdf">Rules ↓ &nbsp; 1 page · PDF</a>
+<a href="Sette-segni.pdf" lang="it">Italiano ↓</a></div>
+<details><summary>Design note</summary><p>The modifier sets a short-lived trump, while the primary can win a trick and score in your collection. Try keeping a card you just beat instead of the winner.</p></details>
+</article>
+<article id="silent-running" class="ds-game">
+<small>06 &nbsp; / &nbsp; Cooperative exploration</small>
+<h2>Silent Running</h2>
+<div class="ds-meta">1–2 players · Extended · Deck, 4d6, 5 tokens</div>
+<p>Find two flight recorders and get back to the airlock. Every unfamiliar hatch risks waking the patrol.</p>
+<div class="ds-actions"><a href="Silent-Running.pdf">Rules ↓ &nbsp; 2 pages · PDF</a>
+<a href="Rotta-silenziosa.pdf" lang="it">Italiano ↓</a></div>
+<details><summary>Design note</summary><p>The back gives you a position before you know the walls. A scan costs an action but lets you orient the room. Try the same approach in the dark and see how much oxygen a blocked hatch costs.</p></details>
+</article>
+</div>
+<p class="ds-end">Designing your own game? <a href="docs/en/decksharp_design_guide.html">Read the design guide →</a></p>
+</div>
+```

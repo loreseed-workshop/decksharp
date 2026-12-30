@@ -37,10 +37,10 @@ filters:
 </section>
 </div>
 <aside class="ds-play">
-<small>Solitario &nbsp; / &nbsp; Playtest 0.1</small>
-<h2>Turno di notte</h2>
-<p>Dopo il blackout quattro rifugi aspettano la corrente. Hai tre carte in mano. Quale userai per il cavo?</p>
-<a href="Turno-di-notte.pdf">Scarica il gioco · PDF A4 ↓</a>
+<small>01 — 06 &nbsp; / &nbsp; Playtest 0.1</small>
+<h2>Sei giochi per un mazzo</h2>
+<p>Parti dal blackout di Turno di notte, racconta una storia in compagnia o sfida il tavolo a Sette segni.</p>
+<div class="ds-actions"><a href="giochi.html">Esplora i sei giochi →</a><a href="Turno-di-notte.pdf">Turno di notte · PDF ↓</a></div>
 </aside>
 <h2 class="ds-heading">Usare DECK#</h2>
 <div class="ds-links">

@@ -5,6 +5,8 @@ project:
   render:
     - index.qmd
     - italiano.qmd
+    - games.qmd
+    - giochi.qmd
     - docs/about.qmd
     - docs/en/decksharp_specs.md
     - docs/en/decksharp_annotation_guide.md
@@ -15,6 +17,18 @@ project:
     - docs/it/decksharp_guida_design.md
     - docs/it/decksharp_notes.md
   resources:
+    - Thin-Red-Line.pdf
+    - Linea-rossa.pdf
+    - Things-Left-Behind.pdf
+    - Le-cose-lasciate.pdf
+    - Contraband.pdf
+    - Contrabbando.pdf
+    - Sevenfold.pdf
+    - Sette-segni.pdf
+    - Silent-Running.pdf
+    - Rotta-silenziosa.pdf
+    - Decksharp-Games-EN.zip
+    - Decksharp-Games-IT.zip
     - Night-Shift.pdf
     - Turno-di-notte.pdf
     - Decksharp-A4.pdf
@@ -42,6 +56,8 @@ website:
     left:
       - text: "Home"
         href: index.html
+      - text: "Games"
+        href: games.html
       - text: "English"
         menu:
           - text: "Specification"
@@ -56,6 +72,8 @@ website:
         menu:
           - text: "DECK# in italiano"
             href: italiano.html
+          - text: "Giochi"
+            href: giochi.html
           - text: "Specifiche"
             href: docs/it/decksharp_specs.html
           - text: "Guida all'Annotazione"

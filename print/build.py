@@ -1,5 +1,7 @@
 """Run from the repository root. No external Python dependencies."""
 import argparse
+import json
+from zipfile import ZipFile, ZIP_DEFLATED
 import csv
 from collections import Counter
 from pathlib import Path
@@ -51,8 +53,15 @@ if not args.check:
     for mode, name in [("duplex","Decksharp-A4"),("faces","Decksharp-Faces"),("back","Decksharp-Back")]:
         subprocess.run(cmd + ["compile","--root",".","--ignore-system-fonts","--input","mode="+mode,
                               "print/deck.typ",name+".pdf"], check=True)
-    for lang, name in [("en","Night-Shift"), ("it","Turno-di-notte")]:
-        subprocess.run(cmd + ["compile","--root",".","--ignore-system-fonts","--input","lang="+lang,
-                              "games/night-shift/game.typ",name+".pdf"], check=True)
+    games = json.loads(Path("games/catalog.json").read_text(encoding="utf-8"))
+    for game in games:
+        for lang in ("en", "it"):
+            subprocess.run(cmd + ["compile","--root",".","--ignore-system-fonts","--input","lang="+lang,
+                                  "games/"+game["slug"]+"/game.typ",game[lang]+".pdf"], check=True)
+    for lang in ("en", "it"):
+        with ZipFile("Decksharp-Games-"+lang.upper()+".zip", "w", ZIP_DEFLATED) as bundle:
+            bundle.write("Decksharp-A4.pdf")
+            for game in games:
+                bundle.write(game[lang]+".pdf")
     # Keep inbound links to the old download working.
     shutil.copyfile("Decksharp-A4.pdf", "decksharp_nandeck.pdf")

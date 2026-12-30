@@ -37,10 +37,10 @@ filters:
 </section>
 </div>
 <aside class="ds-play">
-<small>Solo &nbsp; / &nbsp; Playtest 0.1</small>
-<h2>Night Shift</h2>
-<p>Four shelters have gone dark. You have three cards in hand. Which one will you spend on the cable?</p>
-<a href="Night-Shift.pdf">Download the game · PDF A4 ↓</a>
+<small>01 — 06 &nbsp; / &nbsp; Playtest 0.1</small>
+<h2>Six games for one deck</h2>
+<p>Start with a blackout in Night Shift, tell a story together or challenge the table to a game of Sevenfold.</p>
+<div class="ds-actions"><a href="games.html">Explore all six games →</a><a href="Night-Shift.pdf">Night Shift · PDF ↓</a></div>
 </aside>
 <h2 class="ds-heading">Using DECK#</h2>
 <div class="ds-links">
