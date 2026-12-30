@@ -26,7 +26,7 @@ DECK# is released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/
 
 ## Source
 
-Full source is available on [GitHub](https://github.com/zeruhur/decksharp).
+Full source is available on [GitHub](https://github.com/loreseed-workshop/decksharp).
 
 ## Version
 
