@@ -51,5 +51,8 @@ if not args.check:
     for mode, name in [("duplex","Decksharp-A4"),("faces","Decksharp-Faces"),("back","Decksharp-Back")]:
         subprocess.run(cmd + ["compile","--root",".","--ignore-system-fonts","--input","mode="+mode,
                               "print/deck.typ",name+".pdf"], check=True)
+    for lang, name in [("en","Night-Shift"), ("it","Turno-di-notte")]:
+        subprocess.run(cmd + ["compile","--root",".","--ignore-system-fonts","--input","lang="+lang,
+                              "games/night-shift/game.typ",name+".pdf"], check=True)
     # Keep inbound links to the old download working.
     shutil.copyfile("Decksharp-A4.pdf", "decksharp_nandeck.pdf")

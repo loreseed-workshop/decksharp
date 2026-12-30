@@ -36,6 +36,12 @@ filters:
 <script src="assets/deck.js" defer></script>
 </section>
 </div>
+<aside class="ds-play">
+<small>Solitario &nbsp; / &nbsp; Playtest 0.1</small>
+<h2>Turno di notte</h2>
+<p>Dopo il blackout quattro rifugi aspettano la corrente. Hai tre carte in mano. Quale userai per il cavo?</p>
+<a href="Turno-di-notte.pdf">Scarica il gioco · PDF A4 ↓</a>
+</aside>
 <h2 class="ds-heading">Usare DECK#</h2>
 <div class="ds-links">
 <a href="docs/it/decksharp_guida_annotazione.html">

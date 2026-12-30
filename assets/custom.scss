@@ -167,3 +167,12 @@ main p, main li { line-height: 1.65; }
 }
 
 .ds .ds-files { font:600 .85rem/1.6 Montserrat,Arial,sans-serif; margin:.6rem 0 0; }
+
+.ds .ds-play {
+  border-top: 2px solid var(--ink);
+  padding: 1.6rem 0 2rem;
+  small { color:var(--red); text-transform:uppercase; }
+  h2 { margin-top:.4rem; }
+  p { max-width:65ch; margin:.8rem 0; }
+  a { font-weight:700; }
+}

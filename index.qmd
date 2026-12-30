@@ -36,6 +36,12 @@ filters:
 <script src="assets/deck.js" defer></script>
 </section>
 </div>
+<aside class="ds-play">
+<small>Solo &nbsp; / &nbsp; Playtest 0.1</small>
+<h2>Night Shift</h2>
+<p>Four shelters have gone dark. You have three cards in hand. Which one will you spend on the cable?</p>
+<a href="Night-Shift.pdf">Download the game · PDF A4 ↓</a>
+</aside>
 <h2 class="ds-heading">Using DECK#</h2>
 <div class="ds-links">
 <a href="docs/en/decksharp_annotation_guide.html">
