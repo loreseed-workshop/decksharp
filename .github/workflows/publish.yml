@@ -21,17 +21,27 @@ jobs:
 
       - name: Install fonts required by Typst template (Montserrat + Lora)
         run: |
-          mkdir -p ~/.local/share/fonts
-          BASE="https://github.com/google/fonts/raw/main/ofl"
-          for s in Regular Bold SemiBold Medium Black Italic BoldItalic; do
-            wget -q "$BASE/montserrat/static/Montserrat-$s.ttf" \
-              -O ~/.local/share/fonts/Montserrat-$s.ttf || true
+          set -euo pipefail
+          python3 -m pip install 'fonttools==4.59.0'
+          dest="$HOME/.local/share/fonts"
+          mkdir -p "$dest"
+          base="https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl"
+          for family in Lora Montserrat; do
+            for style in "" "-Italic"; do
+              source="$RUNNER_TEMP/$family$style.ttf"
+              curl -fsSL --retry 3 "$base/${family,,}/$family$style%5Bwght%5D.ttf" -o "$source"
+              weights=(400 700)
+              if [[ "$family$style" == Montserrat ]]; then weights+=(500 600 900); fi
+              for weight in "${weights[@]}"; do
+                python3 -m fontTools.varLib.instancer "$source" "wght=$weight" \
+                  --update-name-table -o "$dest/$family$style-$weight.ttf"
+              done
+            done
           done
-          for s in Regular Bold Italic BoldItalic; do
-            wget -q "$BASE/lora/static/Lora-$s.ttf" \
-              -O ~/.local/share/fonts/Lora-$s.ttf || true
+          fc-cache -f
+          for family in Montserrat Lora; do
+            fc-match -f '%{family}\n' "$family" | grep -F "$family"
           done
-          fc-cache -fv
 
       - name: Render site
         run: quarto render
