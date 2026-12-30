@@ -2,22 +2,25 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Roberto Bisceglie">
-<meta name="dcterms.date" content="2026-07-01">
+<meta name="dcterms.date" content="2026-12-30">
 
 <title>DECK# Game Design Guide – DECK#</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -38,18 +41,19 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../docs/assets/logo.svg" rel="icon" type="image/svg+xml">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-421f92b7efeafb8936a62dbbb3c9442a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-1afb3e959ab81541f25277dd6a6313c8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-421f92b7efeafb8936a62dbbb3c9442a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-3912cff4292e0279916a8aa7e1c6234d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-0dad887ad2ba88be73516e85ac76d93a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-3912cff4292e0279916a8aa7e1c6234d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -82,9 +86,19 @@ ul.task-list li input[type="checkbox"] {
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&amp;family=Montserrat:wght@400;600;700;900&amp;display=swap" rel="stylesheet">
 
 
+<meta property="og:title" content="DECK# Game Design Guide – DECK#">
+<meta property="og:description" content="Companion to DECK# specification v0.8.0">
+<meta property="og:image" content="https://zeruhur.github.io/decksharp/assets/decksharp.png">
+<meta property="og:site_name" content="DECK#">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta name="twitter:title" content="DECK# Game Design Guide – DECK#">
+<meta name="twitter:description" content="Companion to DECK# specification v0.8.0">
+<meta name="twitter:image" content="https://zeruhur.github.io/decksharp/assets/decksharp.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -107,6 +121,7 @@ ul.task-list li input[type="checkbox"] {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -136,13 +151,19 @@ ul.task-list li input[type="checkbox"] {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -236,6 +257,7 @@ ul.task-list li input[type="checkbox"] {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -250,15 +272,18 @@ ul.task-list li input[type="checkbox"] {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../docs/assets/logo.svg" alt="" class="navbar-logo light-content">
+    <img src="../../docs/assets/logo.svg" alt="" class="navbar-logo dark-content">
+    </a>
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">DECK#</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -266,6 +291,10 @@ ul.task-list li input[type="checkbox"] {
   <li class="nav-item">
     <a class="nav-link" href="../../index.html"> 
 <span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../games.html"> 
+<span class="menu-text">Games</span></a>
   </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-english" role="link" data-bs-toggle="dropdown" aria-expanded="false">
@@ -295,6 +324,14 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">Italiano</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-italiano">    
+        <li>
+    <a class="dropdown-item" href="../../italiano.html">
+ <span class="dropdown-text">DECK# in italiano</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../giochi.html">
+ <span class="dropdown-text">Giochi</span></a>
+  </li>  
         <li>
     <a class="dropdown-item" href="../../docs/it/decksharp_specs.html">
  <span class="dropdown-text">Specifiche</span></a>
@@ -327,8 +364,9 @@ ul.task-list li input[type="checkbox"] {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -337,17 +375,17 @@ ul.task-list li input[type="checkbox"] {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
   <li><a href="#nature-of-this-document" id="toc-nature-of-this-document" class="nav-link active" data-scroll-target="#nature-of-this-document">1. Nature of this document</a></li>
-  <li><a href="#the-mathematics-of-the-deck" id="toc-the-mathematics-of-the-deck" class="nav-link" data-scroll-target="#the-mathematics-of-the-deck">2. The mathematics of the deck</a>
+  <li><a href="#reading-the-matrix" id="toc-reading-the-matrix" class="nav-link" data-scroll-target="#reading-the-matrix">2. Reading the matrix</a>
   <ul class="collapse">
-  <li><a href="#glyph-balance" id="toc-glyph-balance" class="nav-link" data-scroll-target="#glyph-balance">2.1 Glyph balance</a></li>
-  <li><a href="#connectivity-structure" id="toc-connectivity-structure" class="nav-link" data-scroll-target="#connectivity-structure">2.2 Connectivity structure</a></li>
-  <li><a href="#the-texture-of-ordinal-rank" id="toc-the-texture-of-ordinal-rank" class="nav-link" data-scroll-target="#the-texture-of-ordinal-rank">2.3 The texture of ordinal rank</a></li>
-  <li><a href="#what-is-not-guaranteed" id="toc-what-is-not-guaranteed" class="nav-link" data-scroll-target="#what-is-not-guaranteed">2.4 What is not guaranteed</a></li>
+  <li><a href="#frequencies-and-combinations" id="toc-frequencies-and-combinations" class="nav-link" data-scroll-target="#frequencies-and-combinations">2.1 Frequencies and combinations</a></li>
+  <li><a href="#open-edges-by-suit" id="toc-open-edges-by-suit" class="nav-link" data-scroll-target="#open-edges-by-suit">2.2 Open edges by suit</a></li>
+  <li><a href="#mean-open-edges-per-rank" id="toc-mean-open-edges-per-rank" class="nav-link" data-scroll-target="#mean-open-edges-per-rank">2.3 Mean open edges per rank</a></li>
+  <li><a href="#when-a-card-leaves-the-deck" id="toc-when-a-card-leaves-the-deck" class="nav-link" data-scroll-target="#when-a-card-leaves-the-deck">2.4 When a card leaves the deck</a></li>
   </ul></li>
   <li><a href="#the-three-inherited-axes" id="toc-the-three-inherited-axes" class="nav-link" data-scroll-target="#the-three-inherited-axes">3. The three inherited axes</a>
   <ul class="collapse">
@@ -380,7 +418,15 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#solo-and-cooperative-game" id="toc-solo-and-cooperative-game" class="nav-link" data-scroll-target="#solo-and-cooperative-game">7.3 Solo and cooperative game</a></li>
   <li><a href="#asymmetric-multiplayer" id="toc-asymmetric-multiplayer" class="nav-link" data-scroll-target="#asymmetric-multiplayer">7.4 Asymmetric multiplayer</a></li>
   </ul></li>
-  <li><a href="#designer-checklist" id="toc-designer-checklist" class="nav-link" data-scroll-target="#designer-checklist">8. Designer checklist</a>
+  <li><a href="#emergent-properties-of-the-deck" id="toc-emergent-properties-of-the-deck" class="nav-link" data-scroll-target="#emergent-properties-of-the-deck">8. Emergent properties of the deck</a>
+  <ul class="collapse">
+  <li><a href="#can-you-get-there-from-here" id="toc-can-you-get-there-from-here" class="nav-link" data-scroll-target="#can-you-get-there-from-here">8.1 Can you get there from here?</a></li>
+  <li><a href="#build-outwards" id="toc-build-outwards" class="nav-link" data-scroll-target="#build-outwards">8.2 Build outwards</a></li>
+  <li><a href="#how-many-cards-in-hand" id="toc-how-many-cards-in-hand" class="nav-link" data-scroll-target="#how-many-cards-in-hand">8.3 How many cards in hand?</a></li>
+  <li><a href="#who-controls-the-events" id="toc-who-controls-the-events" class="nav-link" data-scroll-target="#who-controls-the-events">8.4 Who controls the events?</a></li>
+  <li><a href="#reading-the-results" id="toc-reading-the-results" class="nav-link" data-scroll-target="#reading-the-results">8.5 Reading the results</a></li>
+  </ul></li>
+  <li><a href="#designer-checklist" id="toc-designer-checklist" class="nav-link" data-scroll-target="#designer-checklist">9. Designer checklist</a>
   <ul class="collapse">
   <li><a href="#inherited-axes" id="toc-inherited-axes" class="nav-link" data-scroll-target="#inherited-axes">Inherited axes</a></li>
   <li><a href="#graphic-vocabulary" id="toc-graphic-vocabulary" class="nav-link" data-scroll-target="#graphic-vocabulary">Graphic vocabulary</a></li>
@@ -389,16 +435,16 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#playability" id="toc-playability" class="nav-link" data-scroll-target="#playability">Playability</a></li>
   </ul></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/zeruhur/decksharp/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="decksharp_design_guide.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="decksharp_design_guide.odt"><i class="bi bi-file"></i>OpenOffice</a></li><li><a href="decksharp_design_guide.epub"><i class="bi bi-file"></i>ePub</a></li><li><a href="decksharp_design_guide-gfm.md"><i class="bi bi-file-code"></i>Github (GFM)</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/zeruhur/decksharp/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="decksharp_design_guide.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="decksharp_design_guide.docx"><i class="bi bi-file-word"></i>MS Word</a></li><li><a href="decksharp_design_guide.odt"><i class="bi bi-file"></i>OpenOffice</a></li><li><a href="decksharp_design_guide.epub"><i class="bi bi-file"></i>ePub</a></li><li><a href="decksharp_design_guide-gfm.md"><i class="bi bi-file-code"></i>Github (GFM)</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">DECK# Game Design Guide</h1>
-<p class="subtitle lead">Companion to DECK# specification v0.7.0</p>
+<p class="subtitle lead">Companion to DECK# specification v0.8.0</p>
 </div>
 
 
@@ -415,7 +461,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">July 1, 2026</p>
+      <p class="date">December 30, 2026</p>
     </div>
   </div>
   
@@ -427,38 +473,112 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>version: 0.1.0 · status: draft</p>
+<p>version: 0.8.0 · status: draft</p>
 <section id="nature-of-this-document" class="level2">
 <h2 class="anchored" data-anchor-id="nature-of-this-document">1. Nature of this document</h2>
 <p>This guide does not prescribe how to build a game on DECK#. It shows what the system offers — its mathematical properties, its productive tensions, its spaces of possibility — so the designer can recognize and deliberately exploit them.</p>
 <p>DECK# is a substrate. The designer is the author. This document is an orientation tool, not a constraint.</p>
 </section>
-<section id="the-mathematics-of-the-deck" class="level2">
-<h2 class="anchored" data-anchor-id="the-mathematics-of-the-deck">2. The mathematics of the deck</h2>
-<p>Before assigning any meaning, it is worth understanding the structure you inherit. The annotated DECK# deck carries properties that are not obvious but have deep implications for design.</p>
-<section id="glyph-balance" class="level3">
-<h3 class="anchored" data-anchor-id="glyph-balance">2.1 Glyph balance</h3>
-<p>The seven primary glyphs (—, •, +, ×, △, ○, □) each appear 7 or 8 times across the 52 standard cards. The same holds for modifiers.</p>
-<p>Practical implication: <strong>whatever semantics you assign to a glyph, that semantics will be uniformly distributed throughout the deck</strong>. If the circle ○ means “event card,” there will be 7–8 events in the deck — neither too rare nor dominant. Balance is a system guarantee, not a designer responsibility.</p>
-<p>This also holds for primary+modifier pairs: there are 32 distinct pairs across 52 cards. Variety is high; no combination dominates.</p>
+<section id="reading-the-matrix" class="level2">
+<h2 class="anchored" data-anchor-id="reading-the-matrix">2. Reading the matrix</h2>
+<section id="frequencies-and-combinations" class="level3">
+<h3 class="anchored" data-anchor-id="frequencies-and-combinations">2.1 Frequencies and combinations</h3>
+<p>In each column •, — and + occur eight times each, the other four glyphs seven times each. There are 32 distinct ordered pairs. The most frequent, • with △, appears four times. Of the 49 possible pairs, 17 never appear. Check your trigger before assigning it a cost.</p>
 </section>
-<section id="connectivity-structure" class="level3">
-<h3 class="anchored" data-anchor-id="connectivity-structure">2.2 Connectivity structure</h3>
-<p>Open edges per card are distributed across three precise tiers:</p>
-<div class="line-block">Open edges | Number of cards |</div>
-<p>||| | 1 | 16 | | 2 | 16 | | 3 | 16 | | 4 (all) | 4 |</p>
-<p>An almost musical symmetry: three tiers of 16, plus four cards with maximum connectivity. If you are building a game with spatial elements, this distribution is your topological palette: one third of the deck creates dead ends, one third corridors, one third intersections, and four cards are nodes.</p>
+<section id="open-edges-by-suit" class="level3">
+<h3 class="anchored" data-anchor-id="open-edges-by-suit">2.2 Open edges by suit</h3>
+<p>Each direction is open on 28 of the 52 ordinary cards. All 15 nonempty patterns occur. The columns count cards with one to four open edges.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Suit</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>♥</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>♦</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td>♣</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>♠</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>16</strong></td>
+<td style="text-align: right;"><strong>16</strong></td>
+<td style="text-align: right;"><strong>16</strong></td>
+<td style="text-align: right;"><strong>4</strong></td>
+</tr>
+</tbody>
+</table>
 </section>
-<section id="the-texture-of-ordinal-rank" class="level3">
-<h3 class="anchored" data-anchor-id="the-texture-of-ordinal-rank">2.3 The texture of ordinal rank</h3>
-<p>Connectivity is not distributed perfectly uniformly relative to card rank — and this is not a flaw; it is a texture that games can exploit.</p>
-<div class="line-block">Rank range | Average open edges |</div>
-<p>||| | A, J (low) | 1.25 – 1.50 | | 2, 5, 6 (low-mid) | 1.50 | | 3, 7, 10 (high-mid) | 2.25 – 2.50 | | 8, K (high) | 3.00 | | Q | 2.75 |</p>
-<p>If you map ordinal rank to “rank” or “power,” high cards tend to be more spatially connected as well. This can be an interesting resonance — or a tension to deliberately break. Both are valid design choices, but they must be conscious choices.</p>
+<section id="mean-open-edges-per-rank" class="level3">
+<h3 class="anchored" data-anchor-id="mean-open-edges-per-rank">2.3 Mean open edges per rank</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Rank</th>
+<th style="text-align: right;">Mean</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td style="text-align: right;">1.25</td>
+</tr>
+<tr class="even">
+<td>2, 5, 6, J</td>
+<td style="text-align: right;">1.50</td>
+</tr>
+<tr class="odd">
+<td>4, 7</td>
+<td style="text-align: right;">2.25</td>
+</tr>
+<tr class="even">
+<td>3, 9, 10</td>
+<td style="text-align: right;">2.50</td>
+</tr>
+<tr class="odd">
+<td>Q</td>
+<td style="text-align: right;">2.75</td>
+</tr>
+<tr class="even">
+<td>8, K</td>
+<td style="text-align: right;">3.00</td>
+</tr>
+</tbody>
+</table>
 </section>
-<section id="what-is-not-guaranteed" class="level3">
-<h3 class="anchored" data-anchor-id="what-is-not-guaranteed">2.4 What is not guaranteed</h3>
-<p>Connectivity is orthogonal to suit and color by deliberate construction — no suit dominates another dimension of annotation. Ordinal rank, however, exhibits the texture described above. Keeping this in mind avoids surprises during playtesting.</p>
+<section id="when-a-card-leaves-the-deck" class="level3">
+<h3 class="anchored" data-anchor-id="when-a-card-leaves-the-deck">2.4 When a card leaves the deck</h3>
+<p>Suppose a primary ○ triggers an event. Six of its seven cards have at least three openings. None are hearts. If you deliberately place 3♦ and Q♦ on the map before shuffling, the chance of an event on the first draw falls from 7/52 to 5/50. Both cards also have four exits. The map and the event economy compete for the same cards.</p>
+<p>Test a choice between spending 3♦ to resolve a challenge and placing it to connect rooms. First play with fixed north, then allow half turns. Record stranded cards and reachable rooms in both trials. On a rectangular grid a quarter turn changes the footprint. Decide how to handle that before allowing it.</p>
+<p>Start with two cues per decision. Try hands of three, five, seven and nine in both directions. Count how often players have to rearrange cards or consult the key. Introduce another cue only if it changes a choice.</p>
 </section>
 </section>
 <section id="the-three-inherited-axes" class="level2">
@@ -571,7 +691,7 @@ ul.task-list li input[type="checkbox"] {
 <h3 class="anchored" data-anchor-id="pure-card-game">7.1 Pure card game</h3>
 <p><strong>Base Profile.</strong> Cards stay in hand or are played as an action (not placed as a grid). The spatial system is inactive or marginal. The core of the game is hand management and resolution of played cards.</p>
 <p>DECK# adds: two semantic levels per card (primary + modifier), plus the three inherited axes. Games with drafting, combo, or emergent narrative mechanics are possible without ever placing a card in tile mode.</p>
-<p><strong>Productive tension:</strong> glyph balance guarantees distribution equity. A card game that exploits this will have fewer “broken deck” problems than a custom system.</p>
+<p>Try scoring a pair instead of a single glyph. Check how often that pair can occur.</p>
 </section>
 <section id="tactical-grid-and-dungeon-crawler" class="level3">
 <h3 class="anchored" data-anchor-id="tactical-grid-and-dungeon-crawler">7.2 Tactical grid and dungeon crawler</h3>
@@ -593,11 +713,194 @@ ul.task-list li input[type="checkbox"] {
 <section id="asymmetric-multiplayer" class="level3">
 <h3 class="anchored" data-anchor-id="asymmetric-multiplayer">7.4 Asymmetric multiplayer</h3>
 <p><strong>Base or Extended Profile.</strong> Players with different roles, resources, or capabilities. DECK# supports asymmetry through axis mapping: color (red/black) is the most natural axis for differentiating factions. Suit can add a second level of intra-faction differentiation.</p>
-<p><strong>Caution:</strong> in an asymmetric game, balanced glyph distribution is a fair resource for all players. If a player has access only to a subset of the deck (by suit or color), glyph distribution in that subset is no longer guaranteed equal. It is worth verifying partial distributions during design.</p>
+<p>Count the cards each faction can actually draw. Hearts have no primary ○ and diamonds hold three of the four fully open cards.</p>
+</section>
+</section>
+<section id="emergent-properties-of-the-deck" class="level2">
+<h2 class="anchored" data-anchor-id="emergent-properties-of-the-deck">8. Emergent properties of the deck</h2>
+<p>Give a player the 3♦ and the A♠. Both can extend a passage that enters from the north. The ace ends the passage. The three opens three more ways out, but it also carries a ○. If that calls for a complication, which card would you play?</p>
+<p>The following experiments separate three decisions a designer can make. Where may a card go? How much choice does the player have? When does a symbol take effect? Each experiment used 100,000 shuffles of the 52 ordinary cards, drawing without replacement and refilling the hand after each play. A passage requires both touching edges to be open.</p>
+<section id="can-you-get-there-from-here" class="level3">
+<h3 class="anchored" data-anchor-id="can-you-get-there-from-here">8.1 Can you get there from here?</h3>
+<p>Fill a 4 × 4 grid from the top left, one row at a time. Choose the play that joins the most neighbours already in place. The table gives mean counts. Start includes the starting card and every card reachable from it. Largest counts the biggest connected region anywhere on the map.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Hand</th>
+<th style="text-align: right;">Rotation</th>
+<th style="text-align: right;">Links</th>
+<th style="text-align: right;">Start</th>
+<th style="text-align: right;">Largest</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td style="text-align: right;">0°</td>
+<td style="text-align: right;">6.95</td>
+<td style="text-align: right;">2.31</td>
+<td style="text-align: right;">4.79</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td style="text-align: right;">180°</td>
+<td style="text-align: right;">8.46</td>
+<td style="text-align: right;">3.24</td>
+<td style="text-align: right;">5.68</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td style="text-align: right;">0°</td>
+<td style="text-align: right;">11.01</td>
+<td style="text-align: right;">5.71</td>
+<td style="text-align: right;">8.33</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td style="text-align: right;">180°</td>
+<td style="text-align: right;">10.99</td>
+<td style="text-align: right;">5.33</td>
+<td style="text-align: right;">8.17</td>
+</tr>
+</tbody>
+</table>
+<p>With five cards and fixed north, fewer than one map in a hundred connected all sixteen locations. That suits a game about rebuilding roads. If every room must be accessible, change the placement rule.</p>
+</section>
+<section id="build-outwards" class="level3">
+<h3 class="anchored" data-anchor-id="build-outwards">8.2 Build outwards</h3>
+<p>Start with one random card. Pick an exposed exit, then place a matching card in the empty space beyond it. Other touching sides may be closed. Stop at sixteen cards or when no legal move remains. No discards. The percentage is the share of trials reaching sixteen, including the first card.</p>
+<p>A random move picks among legal combinations of exit, card and orientation. The alternative favours the new card with the most openings towards empty spaces. Break ties at random.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Hand</th>
+<th style="text-align: right;">Choice</th>
+<th style="text-align: right;">Rotation</th>
+<th style="text-align: right;">Reaches 16</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td style="text-align: right;">Random</td>
+<td style="text-align: right;">0°</td>
+<td style="text-align: right;">12.20%</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td style="text-align: right;">Random</td>
+<td style="text-align: right;">180°</td>
+<td style="text-align: right;">31.36%</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td style="text-align: right;">Random</td>
+<td style="text-align: right;">0°</td>
+<td style="text-align: right;">73.80%</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td style="text-align: right;">Random</td>
+<td style="text-align: right;">180°</td>
+<td style="text-align: right;">69.70%</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td style="text-align: right;">Random</td>
+<td style="text-align: right;">If stuck</td>
+<td style="text-align: right;">77.66%</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td style="text-align: right;">Most exits</td>
+<td style="text-align: right;">0°</td>
+<td style="text-align: right;">90.70%</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td style="text-align: right;">Most exits</td>
+<td style="text-align: right;">180°</td>
+<td style="text-align: right;">95.38%</td>
+</tr>
+</tbody>
+</table>
+<p>Allowing half turns changes which moves enter the draw. Random play can therefore do worse with more options. A player can still ignore the extra moves. Try allowing rotation only when no unrotated play works.</p>
+</section>
+<section id="how-many-cards-in-hand" class="level3">
+<h3 class="anchored" data-anchor-id="how-many-cards-in-hand">8.3 How many cards in hand?</h3>
+<p>Keep half turns and favour exits into empty spaces. How often does the map reach eight cards? How often does it reach sixteen?</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Cards in hand</th>
+<th style="text-align: right;">At least 8</th>
+<th style="text-align: right;">All 16</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2</td>
+<td style="text-align: right;">76.24%</td>
+<td style="text-align: right;">62.00%</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td style="text-align: right;">89.22%</td>
+<td style="text-align: right;">79.37%</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td style="text-align: right;">95.48%</td>
+<td style="text-align: right;">89.66%</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td style="text-align: right;">98.28%</td>
+<td style="text-align: right;">95.38%</td>
+</tr>
+</tbody>
+</table>
+<p>Try three cards first. If play stalls before the first meaningful decision, add a fourth. Record why the last move failed. An empty frontier and a hand that matches no exit call for different remedies. A redraw can help only in the second case.</p>
+</section>
+<section id="who-controls-the-events" class="level3">
+<h3 class="anchored" data-anchor-id="who-controls-the-events">8.4 Who controls the events?</h3>
+<p>Set the map aside. Play twelve cards from a hand of five. Each primary ○ triggers an event when played. Six of the seven circles have at least three open sides. Compare choosing at random with always playing the most or least open card.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Play</th>
+<th style="text-align: right;">Mean events</th>
+<th style="text-align: right;">No event</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Random</td>
+<td style="text-align: right;">1.61</td>
+<td style="text-align: right;">13.89%</td>
+</tr>
+<tr class="even">
+<td>Most openings</td>
+<td style="text-align: right;">1.92</td>
+<td style="text-align: right;">8.45%</td>
+</tr>
+<tr class="odd">
+<td>Fewest openings</td>
+<td style="text-align: right;">0.86</td>
+<td style="text-align: right;">37.60%</td>
+</tr>
+</tbody>
+</table>
+<p>After twelve plays and twelve refills, every strategy has seen the same seventeen cards from a given shuffle. What changes is which five stay in hand. Trigger events on play to let players defer them, or on draw to take that choice away.</p>
+</section>
+<section id="reading-the-results" class="level3">
+<h3 class="anchored" data-anchor-id="reading-the-results">8.5 Reading the results</h3>
+<p>The figures describe these procedures. They do not predict how people will play. The approximate 95% margin from sampling alone is at most 0.31 percentage points per proportion. A permutation test of primary glyph against number of openings gave p = 0.130. This does not establish independence. Count the combinations your game actually uses.</p>
+<p><a href="https://github.com/zeruhur/decksharp/tree/main/analysis">Simulation code, methods and results</a> · DECK# 0.8.0 · seed 20261230.</p>
 </section>
 </section>
 <section id="designer-checklist" class="level2">
-<h2 class="anchored" data-anchor-id="designer-checklist">8. Designer checklist</h2>
+<h2 class="anchored" data-anchor-id="designer-checklist">9. Designer checklist</h2>
 <p>Every game built on DECK# requires the designer to explicitly specify the following elements. This checklist extends section 11 of the specification with design-oriented questions.</p>
 <section id="inherited-axes" class="level3">
 <h3 class="anchored" data-anchor-id="inherited-axes">Inherited axes</h3>
@@ -638,11 +941,13 @@ ul.task-list li input[type="checkbox"] {
 <li><label><input type="checkbox">How many information dimensions must the player decode to read a card? Is this load sustainable?</label></li>
 <li><label><input type="checkbox">Is balanced glyph distribution an asset for the game or does it create a problem to manage?</label></li>
 <li><label><input type="checkbox">If the game uses a deck subset (by suit, color, or rank), has glyph distribution in that subset been verified?</label></li>
+<li><label><input type="checkbox">Can play stall with no exits? What happens if only the hand is blocked?</label></li>
+<li><label><input type="checkbox">Do events trigger when drawn or when played?</label></li>
 </ul>
 <hr>
 <p>DECK#</p>
 <p>© 2026 Roberto Bisceglie</p>
-<p>This work is licensed under Creative Commons Attribution-ShareAlike 4.0 International. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/4.0/</p>
+<p>Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>.</p>
 
 
 </section>
@@ -650,36 +955,73 @@ ul.task-list li input[type="checkbox"] {
 
 </main> <!-- /main -->
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-  var sidebar = document.getElementById("quarto-margin-sidebar");
-  var formats = document.querySelector(".quarto-alternate-formats");
-  if (sidebar && formats) {
-    sidebar.insertBefore(formats, sidebar.firstChild);
-  }
-
-  // Rename "Typst" label to "PDF"
-  document.querySelectorAll(".quarto-alternate-formats a").forEach(function (a) {
-    a.childNodes.forEach(function (node) {
-      if (node.nodeType === Node.TEXT_NODE && node.textContent.trim() === "Typst") {
-        node.textContent = "PDF";
-      }
-    });
+document.addEventListener("DOMContentLoaded", () => {
+  const formats = document.querySelector(".quarto-alternate-formats");
+  const title = document.querySelector("main #title-block-header");
+  if (!formats || !title) return;
+  const it = document.documentElement.lang.startsWith("it");
+  const bar = document.createElement("nav");
+  bar.className = "ds-download";
+  bar.setAttribute("aria-label", it ? "Scarica" : "Downloads");
+  formats.querySelectorAll("a[href]").forEach(link => {
+    const ext = link.pathname.split(".").pop().toUpperCase();
+    link.textContent = ext === "MD" ? "Markdown" : ext;
+    bar.append(link);
   });
+  if (bar.childElementCount) {
+    title.after(bar);
+    formats.remove();
+  }
 });
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -758,7 +1100,8 @@ document.addEventListener("DOMContentLoaded", function () {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -767,8 +1110,69 @@ document.addEventListener("DOMContentLoaded", function () {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -782,6 +1186,7 @@ document.addEventListener("DOMContentLoaded", function () {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -944,44 +1349,54 @@ document.addEventListener("DOMContentLoaded", function () {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1079,6 +1494,9 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <footer class="footer">

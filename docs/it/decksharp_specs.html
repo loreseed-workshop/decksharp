@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="it" xml:lang="it"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -13,10 +13,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -37,18 +40,19 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../docs/assets/logo.svg" rel="icon" type="image/svg+xml">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-421f92b7efeafb8936a62dbbb3c9442a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-1afb3e959ab81541f25277dd6a6313c8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-421f92b7efeafb8936a62dbbb3c9442a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-3912cff4292e0279916a8aa7e1c6234d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-0dad887ad2ba88be73516e85ac76d93a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-3912cff4292e0279916a8aa7e1c6234d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -81,9 +85,19 @@ ul.task-list li input[type="checkbox"] {
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&amp;family=Montserrat:wght@400;600;700;900&amp;display=swap" rel="stylesheet">
 
 
+<meta property="og:title" content="Specifiche DECK# – DECK#">
+<meta property="og:description" content="Sistema di annotazione stratificata per mazzo di carte standard">
+<meta property="og:image" content="https://zeruhur.github.io/decksharp/assets/decksharp.png">
+<meta property="og:site_name" content="DECK#">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta name="twitter:title" content="Specifiche DECK# – DECK#">
+<meta name="twitter:description" content="Sistema di annotazione stratificata per mazzo di carte standard">
+<meta name="twitter:image" content="https://zeruhur.github.io/decksharp/assets/decksharp.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Vai al contenuto principale</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -106,6 +120,7 @@ ul.task-list li input[type="checkbox"] {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -135,13 +150,19 @@ ul.task-list li input[type="checkbox"] {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -235,6 +256,7 @@ ul.task-list li input[type="checkbox"] {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -249,15 +271,18 @@ ul.task-list li input[type="checkbox"] {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Sito web">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../docs/assets/logo.svg" alt="" class="navbar-logo light-content">
+    <img src="../../docs/assets/logo.svg" alt="" class="navbar-logo dark-content">
+    </a>
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">DECK#</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Ricerca"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Attiva/disattiva la navigazione" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Attiva/disattiva la navigazione" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -265,6 +290,10 @@ ul.task-list li input[type="checkbox"] {
   <li class="nav-item">
     <a class="nav-link" href="../../index.html"> 
 <span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../games.html"> 
+<span class="menu-text">Games</span></a>
   </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-english" role="link" data-bs-toggle="dropdown" aria-expanded="false">
@@ -294,6 +323,14 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">Italiano</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-italiano">    
+        <li>
+    <a class="dropdown-item" href="../../italiano.html">
+ <span class="dropdown-text">DECK# in italiano</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../giochi.html">
+ <span class="dropdown-text">Giochi</span></a>
+  </li>  
         <li>
     <a class="dropdown-item" href="../../docs/it/decksharp_specs.html">
  <span class="dropdown-text">Specifiche</span></a>
@@ -326,8 +363,9 @@ ul.task-list li input[type="checkbox"] {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Attiva/disattiva la modalità oscura"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Attiva/disattiva la modalità oscura" aria-label="Attiva/disattiva la modalità oscura"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Ricerca"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -336,7 +374,7 @@ ul.task-list li input[type="checkbox"] {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">In questa pagina</h2>
    
   <ul>
@@ -355,8 +393,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#principi" id="toc-principi" class="nav-link" data-scroll-target="#principi">4.1 Principi</a></li>
   <li><a href="#glifi-primari" id="toc-glifi-primari" class="nav-link" data-scroll-target="#glifi-primari">4.2 Glifi primari</a></li>
   <li><a href="#il-colore-dei-glifi-regola-contrastante" id="toc-il-colore-dei-glifi-regola-contrastante" class="nav-link" data-scroll-target="#il-colore-dei-glifi-regola-contrastante">4.3 Il colore dei glifi — regola contrastante</a></li>
-  <li><a href="#glifi-numerici" id="toc-glifi-numerici" class="nav-link" data-scroll-target="#glifi-numerici">4.4 Glifi numerici</a></li>
-  <li><a href="#conflitti-visivi-da-evitare" id="toc-conflitti-visivi-da-evitare" class="nav-link" data-scroll-target="#conflitti-visivi-da-evitare">4.5 Conflitti visivi da evitare</a></li>
+  <li><a href="#conflitti-visivi-da-evitare" id="toc-conflitti-visivi-da-evitare" class="nav-link" data-scroll-target="#conflitti-visivi-da-evitare">4.4 Conflitti visivi da evitare</a></li>
   </ul></li>
   <li><a href="#le-zone-annotabili" id="toc-le-zone-annotabili" class="nav-link" data-scroll-target="#le-zone-annotabili">5. Le zone annotabili</a></li>
   <li><a href="#il-sistema-spaziale" id="toc-il-sistema-spaziale" class="nav-link" data-scroll-target="#il-sistema-spaziale">6. Il sistema spaziale</a>
@@ -365,7 +402,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#la-convenzione-del-polo-nord" id="toc-la-convenzione-del-polo-nord" class="nav-link" data-scroll-target="#la-convenzione-del-polo-nord">6.2 La convenzione del polo nord</a></li>
   <li><a href="#marcatori-di-bordo" id="toc-marcatori-di-bordo" class="nav-link" data-scroll-target="#marcatori-di-bordo">6.3 Marcatori di bordo</a></li>
   <li><a href="#marcatori-di-quadrante" id="toc-marcatori-di-quadrante" class="nav-link" data-scroll-target="#marcatori-di-quadrante">6.4 Marcatori di quadrante</a></li>
-  <li><a href="#direzione-interna" id="toc-direzione-interna" class="nav-link" data-scroll-target="#direzione-interna">6.5 Direzione interna</a></li>
+  <li><a href="#orientamento-del-triangolo" id="toc-orientamento-del-triangolo" class="nav-link" data-scroll-target="#orientamento-del-triangolo">6.5 Orientamento del triangolo</a></li>
   </ul></li>
   <li><a href="#i-jolly" id="toc-i-jolly" class="nav-link" data-scroll-target="#i-jolly">7. I Jolly</a></li>
   <li><a href="#profili-di-utilizzo" id="toc-profili-di-utilizzo" class="nav-link" data-scroll-target="#profili-di-utilizzo">8. Profili di utilizzo</a>
@@ -385,10 +422,10 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#licenza" id="toc-licenza" class="nav-link" data-scroll-target="#licenza">12. Licenza</a></li>
   <li><a href="#la-matrice-di-annotazione" id="toc-la-matrice-di-annotazione" class="nav-link" data-scroll-target="#la-matrice-di-annotazione">13. La matrice di annotazione</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/zeruhur/decksharp/issues/new" class="toc-action"><i class="bi bi-github"></i>Segnala un problema</a></li></ul></div><div class="quarto-alternate-formats"><h2>Altri Formati</h2><ul><li><a href="decksharp_specs.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="decksharp_specs.odt"><i class="bi bi-file"></i>OpenOffice</a></li><li><a href="decksharp_specs.epub"><i class="bi bi-file"></i>ePub</a></li><li><a href="decksharp_specs-gfm.md"><i class="bi bi-file-code"></i>Github (GFM)</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/zeruhur/decksharp/issues/new" class="toc-action"><i class="bi bi-github"></i>Segnala un problema</a></li></ul></div><div class="quarto-alternate-formats"><h2>Altri Formati</h2><ul><li><a href="decksharp_specs.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="decksharp_specs.docx"><i class="bi bi-file-word"></i>MS Word</a></li><li><a href="decksharp_specs.odt"><i class="bi bi-file"></i>OpenOffice</a></li><li><a href="decksharp_specs.epub"><i class="bi bi-file"></i>ePub</a></li><li><a href="decksharp_specs-gfm.md"><i class="bi bi-file-code"></i>Github (GFM)</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -411,7 +448,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Data di Pubblicazione</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">1 luglio 2026</p>
+      <p class="date">30 dicembre 2026</p>
     </div>
   </div>
   
@@ -423,7 +460,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>version: 0.7.0 · status: draft</p>
+<p>version: 0.8.0 · status: draft</p>
 <section id="natura-e-scope-del-sistema" class="level2">
 <h2 class="anchored" data-anchor-id="natura-e-scope-del-sistema">1. Natura e scope del sistema</h2>
 <p>DECK# è un protocollo di annotazione stratificata su un mazzo di carte standard (52 + 2 Jolly).</p>
@@ -431,7 +468,7 @@ ul.task-list li input[type="checkbox"] {
 <p>DECK# è ispirato al <strong>Piecepack</strong> — sistema di componenti aperti per giochi da tavolo ideato da James Kyle nel 2000 — di cui condivide la filosofia: un substrato standardizzato e aperto su cui la comunità costruisce giochi liberamente. Come il Piecepack, DECK# è open source.</p>
 <p>DECK# <strong>non è</strong> un mazzo universale. Non prescrive giochi, meccaniche, semantiche di gioco, né generi. È un sistema aperto: definisce un vocabolario grafico condiviso e una struttura fisica di annotazione. I giochi costruiti su DECK# usano questo vocabolario e ne assegnano i significati.</p>
 <p>Il mazzo standard porta con sé tre assi informativi preesistenti che DECK# riconosce come <strong>attivi e intoccabili</strong>. L’annotazione aggiunge informazioni che la carta non possiede; non sostituisce quelle che già ha.</p>
-<p>DECK# è agnostico alla lingua. L’intero vocabolario grafico è composto da glifi geometrici e cifre arabiche. Nessun testo è necessario o ammesso nelle annotazioni.</p>
+<p>DECK# è agnostico alla lingua. L’intero vocabolario grafico è composto da glifi geometrici. Nessun testo è necessario o ammesso nelle annotazioni.</p>
 <section id="fuori-scope" class="level3">
 <h3 class="anchored" data-anchor-id="fuori-scope">Fuori scope</h3>
 <p>I seguenti elementi sono esplicitamente fuori scope e delegati ai singoli giochi:</p>
@@ -458,10 +495,10 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><strong>Accessibilità materiale:</strong> l’unico requisito fisico è un mazzo di carte francesi standard e due pennarelli permanenti (nero e rosso). Materiali disponibili ovunque, senza componenti proprietari o dedicati.</li>
 <li><strong>Additivo, non distruttivo:</strong> le annotazioni aggiungono informazioni strutturali senza sovrascrivere il substrato ereditato.</li>
-<li><strong>Agnostico alla lingua:</strong> nessun testo o lettera. Solo glifi geometrici e cifre arabiche.</li>
+<li><strong>Agnostico alla lingua:</strong> nessun testo o lettera. Solo glifi geometrici.</li>
 <li><strong>Vincolo cromatico:</strong> solo pennarello nero e rosso.</li>
 <li><strong>Uso duale:</strong> le carte sono valide sia come informazione nascosta in mano sia come componenti fisici sul tavolo.</li>
-<li><strong>Dorso riservato ai marcatori di quadrante:</strong> il dorso delle 52 carte regolari riceve esclusivamente i marcatori di quadrante — identici su tutte le carte, quindi privi di informazione differenziale. Nessun’altra annotazione sul dorso. L’uniformità preserva l’anonimità delle carte coperte.</li>
+<li><strong>Dorso:</strong> usa gli stessi marcatori di quadrante su tutte le 54 carte, Jolly inclusi. Prima di giocare verifica che nessuna carta sia riconoscibile.</li>
 <li><strong>Artefatto completo:</strong> il mazzo DECK# è annotato integralmente prima di qualsiasi sessione di gioco. L’annotazione strutturale è permanente e fissa. Gli stati variabili si tracciano con token fisici, non con annotazioni.</li>
 </ul>
 </section>
@@ -507,7 +544,7 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li>Le figure (J, Q, K) formano una sottoclasse del valore ordinale. Alcuni giochi potranno trattarle come categoria separata.</li>
 <li>Il Jolly non appartiene a nessuno dei tre assi. È strutturalmente fuori sistema per definizione. Vedi sezione 7.</li>
-<li>Il dorso della carta è una superficie esclusa dall’annotazione. Vedi Principio 5 (sezione 2).</li>
+<li>Per gli unici segni ammessi sul dorso vedi §6.4.</li>
 </ul>
 </section>
 </section>
@@ -534,7 +571,7 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody>
 <tr class="odd">
-<td>- punto</td>
+<td>• punto</td>
 <td>1</td>
 <td>presenza, attivazione, marcatore</td>
 </tr>
@@ -581,12 +618,8 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 <p>Questa regola garantisce separazione visiva netta tra annotazione e substrato su tutte le carte. Il colore del glifo è interamente derivabile dal seme — non aggiunge informazione differenziale ma massimizza la leggibilità.</p>
 </section>
-<section id="glifi-numerici" class="level3">
-<h3 class="anchored" data-anchor-id="glifi-numerici">4.4 Glifi numerici</h3>
-<p>Le cifre 0–9 (arabiche) possono essere usate nelle zone annotabili come quantità, livelli, contatori. Si combinano con il colore seguendo la stessa logica dei glifi primari.</p>
-</section>
 <section id="conflitti-visivi-da-evitare" class="level3">
-<h3 class="anchored" data-anchor-id="conflitti-visivi-da-evitare">4.5 Conflitti visivi da evitare</h3>
+<h3 class="anchored" data-anchor-id="conflitti-visivi-da-evitare">4.4 Conflitti visivi da evitare</h3>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -675,7 +708,7 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 <p><strong>Bordi fisici:</strong> i marcatori di connettività occupano il margine bianco esterno della carta (~3–4 mm) — fisicamente separati dalle zone interne.</p>
-<p><strong>Regola del posizionamento simmetrico:</strong> ogni glifo compare in due posizioni speculari — zona primaria e zona speculare. Garantisce leggibilità a ventaglio indipendentemente dall’orientamento della carta in mano.</p>
+<p><strong>Rotazione.</strong> Copia S in N e NE in SW, ruotando ogni copia di 180°. La carta si legge da entrambi i versi. Un ventaglio stretto può nascondere entrambi i glifi. Allarga la mano per leggerli.</p>
 <p><strong>Nota su NW:</strong> angolo parzialmente occupato dall’indice pre-stampato. Nessuna annotazione DECK# in questa zona.</p>
 </section>
 <section id="il-sistema-spaziale" class="level2">
@@ -686,7 +719,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="la-convenzione-del-polo-nord" class="level3">
 <h3 class="anchored" data-anchor-id="la-convenzione-del-polo-nord">6.2 La convenzione del polo nord</h3>
-<p>Il polo nord di una carta è il lato con l’indice in posizione canonica (NW in alto a sinistra). Pratica consigliata per sessioni con elementi spaziali: tracciare un punto piccolo nell’angolo SE prima dell’inizio — angolo libero dalla stampa, asimmetrico rispetto all’indice NW.</p>
+<p>Su ogni recto, inclusi i Jolly, traccia un punto nero vicino all’angolo inferiore destro (SE). Tienilo separato dai muri e dagli indici stampati. Con il punto in basso a destra, il bordo superiore è il nord.</p>
 </section>
 <section id="marcatori-di-bordo" class="level3">
 <h3 class="anchored" data-anchor-id="marcatori-di-bordo">6.3 Marcatori di bordo</h3>
@@ -706,17 +739,13 @@ ul.task-list li input[type="checkbox"] {
 <td>Bordo non marcato</td>
 <td>Aperto: connesso, attraversabile</td>
 </tr>
-<tr class="odd">
-<td>Punto - a metà bordo</td>
-<td>Soglia: stato intermedio, definito dal gioco</td>
-</tr>
 </tbody>
 </table>
 <p>Accostando le carte sul tavolo, i bordi a contatto si leggono come interfaccia tra due spazi.</p>
 </section>
 <section id="marcatori-di-quadrante" class="level3">
 <h3 class="anchored" data-anchor-id="marcatori-di-quadrante">6.4 Marcatori di quadrante</h3>
-<p>I marcatori di quadrante si trovano sul <strong>dorso</strong> delle 52 carte regolari. Sono identici su tutte le carte — non rivelano alcuna informazione differenziale quando la carta è coperta.</p>
+<p>Usa marcatori di quadrante identici sui 54 dorsi. Se il fondo è troppo scuro o i segni sono distinguibili, inserisci dorsi stampati identici in bustine uguali.</p>
 <p>Sono disponibili due varianti; la scelta è lasciata a chi annota il mazzo:</p>
 <p><strong>Variante minima</strong> — quattro segmenti corti dal punto medio di ciascun bordo verso l’interno, senza attraversare il centro:</p>
 <pre><code>      |
@@ -728,9 +757,9 @@ ul.task-list li input[type="checkbox"] {
       |</code></pre>
 <p>Entrambe le varianti sono tracciate in nero. I Jolly ricevono i marcatori di quadrante sul dorso — identici a quelli delle 52 carte regolari — ma non ricevono alcuna annotazione sul recto oltre al punto SE.</p>
 </section>
-<section id="direzione-interna" class="level3">
-<h3 class="anchored" data-anchor-id="direzione-interna">6.5 Direzione interna</h3>
-<p>Il triangolo △ in una zona angolare indica direzione. L’orientamento dell’apice rispetto al polo nord definisce il vettore.</p>
+<section id="orientamento-del-triangolo" class="level3">
+<h3 class="anchored" data-anchor-id="orientamento-del-triangolo">6.5 Orientamento del triangolo</h3>
+<p>Orienta il vertice a nord nella zona originale (S o NE) e a sud nella copia ruotata. Un gioco può attribuirgli un significato direzionale. In tal caso si legge l’originale.</p>
 </section>
 </section>
 <section id="i-jolly" class="level2">
@@ -744,7 +773,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="profilo-base" class="level3">
 <h3 class="anchored" data-anchor-id="profilo-base">Profilo Base</h3>
 <p>Gioco di carte puro, gestione della mano, narrativa, scenari solitario.</p>
-<p><strong>Componenti:</strong> 1 mazzo annotato (52 + 2) · 1 pennarello nero permanente fine · 1 pennarello rosso permanente fine. Tempo di annotazione stimato: 15–20 minuti.</p>
+<p><strong>Componenti:</strong> 1 mazzo annotato (52 + 2) · 1 pennarello nero permanente fine · 1 pennarello rosso permanente fine.</p>
 </section>
 <section id="profilo-esteso" class="level3">
 <h3 class="anchored" data-anchor-id="profilo-esteso">Profilo Esteso</h3>
@@ -822,7 +851,7 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 <p>Tutte le 52 carte regolari ricevono inoltre: punto SE (polo nord) e marcatori di quadrante.<br>
 I Jolly ricevono il punto SE sul recto e i marcatori di quadrante sul dorso.</p>
-<p>La distribuzione è un artefatto di design authored, ortogonale a valore/seme/colore per costruzione deliberata. Il colore dei glifi non è incluso come colonna — è interamente derivato dal seme secondo la regola contrastante (sezione 4.3): glifi neri su ♥/♦, glifi rossi su ♣/♠.</p>
+<p>La tabella è generata da <code>decksharp_matrix.csv</code>. Le frequenze dei glifi sono bilanciate sul mazzo completo. Sottoinsiemi e combinazioni possono essere sbilanciati. Usa glifi neri su ♥/♦ e rossi su ♣/♠.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -1217,43 +1246,80 @@ I Jolly ricevono il punto SE sul recto e i marcatori di quadrante sul dorso.</p>
 <hr>
 <p>DECK#</p>
 <p>© 2026 Roberto Bisceglie</p>
-<p>This work is licensed under Creative Commons Attribution-ShareAlike 4.0 International. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/4.0/</p>
+<p>Opera distribuita con licenza <a href="https://creativecommons.org/licenses/by/4.0/deed.it">Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0)</a>.</p>
 
 
 </section>
 
 </main> <!-- /main -->
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-  var sidebar = document.getElementById("quarto-margin-sidebar");
-  var formats = document.querySelector(".quarto-alternate-formats");
-  if (sidebar && formats) {
-    sidebar.insertBefore(formats, sidebar.firstChild);
-  }
-
-  // Rename "Typst" label to "PDF"
-  document.querySelectorAll(".quarto-alternate-formats a").forEach(function (a) {
-    a.childNodes.forEach(function (node) {
-      if (node.nodeType === Node.TEXT_NODE && node.textContent.trim() === "Typst") {
-        node.textContent = "PDF";
-      }
-    });
+document.addEventListener("DOMContentLoaded", () => {
+  const formats = document.querySelector(".quarto-alternate-formats");
+  const title = document.querySelector("main #title-block-header");
+  if (!formats || !title) return;
+  const it = document.documentElement.lang.startsWith("it");
+  const bar = document.createElement("nav");
+  bar.className = "ds-download";
+  bar.setAttribute("aria-label", it ? "Scarica" : "Downloads");
+  formats.querySelectorAll("a[href]").forEach(link => {
+    const ext = link.pathname.split(".").pop().toUpperCase();
+    link.textContent = ext === "MD" ? "Markdown" : ext;
+    bar.append(link);
   });
+  if (bar.childElementCount) {
+    title.after(bar);
+    formats.remove();
+  }
 });
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Attiva/disattiva la modalità oscura");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Attiva/disattiva la modalità oscura");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1332,7 +1398,8 @@ document.addEventListener("DOMContentLoaded", function () {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1341,8 +1408,69 @@ document.addEventListener("DOMContentLoaded", function () {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1356,6 +1484,7 @@ document.addEventListener("DOMContentLoaded", function () {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1518,44 +1647,54 @@ document.addEventListener("DOMContentLoaded", function () {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1653,6 +1792,9 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Codice scorrevole","output":"Uscita scorrevole"};
   </script>
 </div> <!-- /content -->
 <footer class="footer">

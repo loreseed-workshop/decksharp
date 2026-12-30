@@ -1,20 +1,19 @@
 # DECK# Design Notes
 Roberto Bisceglie
-2026-07-01
+2026-12-30
 
-version: 0.7.0 · internal document
+version: 0.8.0 · internal document
 
 ------------------------------------------------------------------------
 
 ## DC-01 — System name: DECK
 
 **Decision:** the system is named DECK#. **Alternative considered:**
-Deckpack. **Rationale:** DECK# (from Greek: language, vocabulary)
-reflects the nature of the system — a shared vocabulary for
-communicating mechanical information. It is language-agnostic while
-being a non-neutral name, which is appropriate: the name is a
-meta-label, not a system component. Deckpack remains valid for potential
-physical editions or commercial derivatives.
+Deckpack. **Rationale:** DECK# reflects the nature of the system — a
+shared vocabulary for communicating mechanical information. It is
+language-agnostic while being a non-neutral name, which is appropriate:
+the name is a meta-label, not a system component. Deckpack remains valid
+for potential physical editions or commercial derivatives.
 
 ------------------------------------------------------------------------
 
@@ -80,15 +79,8 @@ all cards without requiring a color column in the matrix.
 ## DC-07 — Back: exception for quadrant markers
 
 **Original decision (v0.1–v0.5):** back excluded from annotation.
-**Updated decision (v0.6):** the back of the 52 standard cards receives
-only quadrant markers. Two variants allowed: minimal (four short
-segments at midpoints) or extended (full `+` cross). The choice is left
-to the annotator. Jokers do not receive quadrant markers on the back.
-**Rationale for exception:** quadrant markers are identical on all 52
-standard cards — they reveal no differential information. The original
-rationale (preserving anonymity for fog of war) does not apply to
-uniform markers. The benefit is eliminating the coexistence of quadrant
-markers and the primary glyph in S zone (DA-01 / DC-21, now superseded).
+**Current decision (DC-11).** All 54 backs carry the same quadrant
+marks. Moving the marks to the back keeps the primary glyph clear.
 
 ------------------------------------------------------------------------
 
@@ -97,10 +89,8 @@ markers and the primary glyph in S zone (DA-01 / DC-21, now superseded).
 **Decision:** north pole = side with index in canonical position (NW at
 top left). Dot in SE as orientation marker. **Problem:** cards have
 vertical symmetry for ergonomic reasons. With spatial elements, this
-must be explicitly broken. **Rationale:** the SE dot is the least
-invasive solution — it covers nothing, is asymmetric, requires one
-stroke. A fixed arrow would have introduced spatial semantics even for
-games without orientation.
+must be explicitly broken. One dot suffices. If the printed index
+occupies the corner, move the dot inward.
 
 ------------------------------------------------------------------------
 
@@ -109,9 +99,8 @@ games without orientation.
 **Decision:** annotations in two mirror positions — primary glyph in S
 zone with mirror in N; modifier in NE corner with mirror in SW. See
 DC-18 for specific zones. **Source:** cardpack-spec v0.2.0 (zones
-updated in DC-18). **Rationale:** standard ergonomic convention for card
-decks — indices are already duplicated and rotated for the same reason.
-Guarantees fan readability without additional rules.
+updated in DC-18). Rotation preserves the reading order. Visibility
+depends on the spread of the hand.
 
 ------------------------------------------------------------------------
 
@@ -119,11 +108,12 @@ Guarantees fan readability without additional rules.
 
 **Decision:** present on the **back** of the 52 standard cards (migrated
 from front face in v0.6, see DC-07 rev.). Two variants: minimal (four
-short segments) or extended (`+` cross). Absent on Jokers. **Source:**
-cardpack-spec v0.2.0 (universality established in DC-17; migration to
-back in DC-07 rev. v0.6). **Rationale:** on the front face, short
-segments were necessary to avoid covering pips. On the back, the
-extended variant (full cross) becomes viable without interference.
+short segments) or extended (`+` cross). Including both Jokers on the
+same terms. **Source:** cardpack-spec v0.2.0 (universality established
+in DC-17; migration to back in DC-07 rev. v0.6). **Rationale:** on the
+front face, short segments were necessary to avoid covering pips. On the
+back, the extended variant (full cross) becomes viable without
+interference.
 
 **Revision v0.7.1 (2026-05-13):** extended to Jokers on the back as
 well. See DC-11 rev. for rationale.
@@ -132,13 +122,12 @@ well. See DC-11 rev. for rationale.
 
 ## DC-11 — Jokers as uninstantiated variables
 
-**Decision:** Jokers receive only the SE dot (north pole). No primary
-glyph, no modifier, no connectivity markers, no quadrant markers.
-**Discarded alternative:** fixed asterisk in cardpack-spec v0.2.0.
-**Rationale:** the asterisk assigns Jokers a specific functional role
-before any game uses them. An open system leaves Jokers as neutral
-surfaces. Their absence from the inherited axes is already sufficient to
-distinguish them.
+**Decision:** Jokers carry only the SE dot on the face and the common
+quadrant marks on the back. **Discarded alternative:** fixed asterisk in
+cardpack-spec v0.2.0. **Rationale:** the asterisk assigns Jokers a
+specific functional role before any game uses them. An open system
+leaves Jokers as neutral surfaces. Their absence from the inherited axes
+is already sufficient to distinguish them.
 
 **Revision v0.7.1 (2026-05-13):** Jokers receive quadrant markers on the
 back. The original rationale (Joker neutrality as a blank surface)
@@ -199,18 +188,17 @@ a reading operation, not a writing one.
 (open edge patterns across 15 configurations), Primary (glyph in S
 zone), Modifier (glyph in NE corner). Positional hierarchy, not
 semantic: identical Primary + Modifier (e.g., ×/×) are legitimate
-combinations. **Rationale:** three independent dimensions create a
-combinatorial space (15 × 7 × 7 = 735 theoretical configurations) far
-richer than the 52 slots needed, guaranteeing design freedom in
-distribution.
+combinations. **Rationale:** three dimensions create a combinatorial
+space (15 × 7 × 7 = 735 theoretical configurations) far richer than the
+52 slots needed, guaranteeing design freedom in distribution.
 
 ------------------------------------------------------------------------
 
 ## DC-17 — Universal quadrant markers
 
-**Decision:** quadrant markers are present on all 52 standard cards.
-Absent on Jokers. **Discarded alternative:** variable presence as a
-matrix dimension. **Rationale:** uniform spatial capability simplifies
+**Decision:** quadrant markers are present on all 54 cards, including
+both Jokers. **Discarded alternative:** variable presence as a matrix
+dimension. **Rationale:** uniform spatial capability simplifies
 annotation and shifts capacity management to the game, which can ignore
 it, use it partially, or exploit it fully.
 
@@ -221,22 +209,16 @@ it, use it partially, or exploit it fully.
 **Decision:** primary glyph in S zone (internal, lower middle edge) with
 mirror in N; modifier in NE corner with mirror in SW. Center not
 occupied by DECK# annotations. **Discarded alternative:** primary at
-center (blocked by pips on number cards). **Rationale:** S zone is
-visible when cards are held in a fan; it is clean and separated from
-pips for all cards. NE is the second most visible corner. The center
-remains readable for pips and available as a neutral visual space.
+center (blocked by pips on number cards). Rotation preserves the reading
+order. Visibility depends on the spread of the hand.
 
 ------------------------------------------------------------------------
 
 ## DC-19 — Annotation matrix as design artifact
 
-**Decision:** the distribution of connectivity and glyphs across 52
-cards is an authored artifact, orthogonal to rank/suit/color by
-deliberate construction. No algorithmic formula connects substrate
-properties to structural annotation. **Rationale:** formula-based
-orthogonality would require using rank/suit as an index, implicitly
-re-encoding them. Design-based orthogonality is more robust: no
-systematic correlation, controlled topological variety.
+The CSV fixes all 52 assignments. Frequencies are controlled across the
+deck. Suit, rank, openings and glyphs can be correlated. See the design
+guide, §2.
 
 ------------------------------------------------------------------------
 
@@ -285,11 +267,8 @@ scope by definition. DECK#’s prerequisite is a standard French/poker
 deck (52 + 2 Jokers). Spanish, German, and tarot decks do not satisfy
 the inherited substrate of section 3.
 
-**DA-04 — CLOSED (rejected):** quadrant markers on the back would be
-useful in tile mode with a face-down card, but the back pattern varies
-from deck to deck in unpredictable ways — on decks with dense patterns
-the markers would be illegible or hidden. DC-07 (back not annotatable)
-remains valid without exceptions.
+**DA-04 — Superseded by DC-07 and DC-11.** Use identical back inserts if
+the pattern obscures the marks.
 
 ------------------------------------------------------------------------
 
@@ -297,6 +276,5 @@ DECK#
 
 © 2026 Roberto Bisceglie
 
-This work is licensed under Creative Commons Attribution-ShareAlike 4.0
-International. To view a copy of this license, visit
-https://creativecommons.org/licenses/by-sa/4.0/
+Licensed under [Creative Commons Attribution 4.0 International (CC BY
+4.0)](https://creativecommons.org/licenses/by/4.0/).

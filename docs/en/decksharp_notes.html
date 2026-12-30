@@ -2,22 +2,25 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Roberto Bisceglie">
-<meta name="dcterms.date" content="2026-07-01">
+<meta name="dcterms.date" content="2026-12-30">
 
 <title>DECK# Design Notes – DECK#</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -38,18 +41,19 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../docs/assets/logo.svg" rel="icon" type="image/svg+xml">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-421f92b7efeafb8936a62dbbb3c9442a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-1afb3e959ab81541f25277dd6a6313c8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-421f92b7efeafb8936a62dbbb3c9442a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-3912cff4292e0279916a8aa7e1c6234d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-0dad887ad2ba88be73516e85ac76d93a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-3912cff4292e0279916a8aa7e1c6234d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -82,9 +86,19 @@ ul.task-list li input[type="checkbox"] {
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&amp;family=Montserrat:wght@400;600;700;900&amp;display=swap" rel="stylesheet">
 
 
+<meta property="og:title" content="DECK# Design Notes – DECK#">
+<meta property="og:description" content="Design Decision Log">
+<meta property="og:image" content="https://zeruhur.github.io/decksharp/assets/decksharp.png">
+<meta property="og:site_name" content="DECK#">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta name="twitter:title" content="DECK# Design Notes – DECK#">
+<meta name="twitter:description" content="Design Decision Log">
+<meta name="twitter:image" content="https://zeruhur.github.io/decksharp/assets/decksharp.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -107,6 +121,7 @@ ul.task-list li input[type="checkbox"] {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -136,13 +151,19 @@ ul.task-list li input[type="checkbox"] {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -236,6 +257,7 @@ ul.task-list li input[type="checkbox"] {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -250,15 +272,18 @@ ul.task-list li input[type="checkbox"] {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../docs/assets/logo.svg" alt="" class="navbar-logo light-content">
+    <img src="../../docs/assets/logo.svg" alt="" class="navbar-logo dark-content">
+    </a>
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">DECK#</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -266,6 +291,10 @@ ul.task-list li input[type="checkbox"] {
   <li class="nav-item">
     <a class="nav-link" href="../../index.html"> 
 <span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../games.html"> 
+<span class="menu-text">Games</span></a>
   </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-english" role="link" data-bs-toggle="dropdown" aria-expanded="false">
@@ -295,6 +324,14 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">Italiano</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-italiano">    
+        <li>
+    <a class="dropdown-item" href="../../italiano.html">
+ <span class="dropdown-text">DECK# in italiano</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../giochi.html">
+ <span class="dropdown-text">Giochi</span></a>
+  </li>  
         <li>
     <a class="dropdown-item" href="../../docs/it/decksharp_specs.html">
  <span class="dropdown-text">Specifiche</span></a>
@@ -327,8 +364,9 @@ ul.task-list li input[type="checkbox"] {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -337,7 +375,7 @@ ul.task-list li input[type="checkbox"] {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -365,10 +403,10 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#dc-21-coexistence-of-quadrant-marker-and-primary-glyph-in-s-zone" id="toc-dc-21-coexistence-of-quadrant-marker-and-primary-glyph-in-s-zone" class="nav-link" data-scroll-target="#dc-21-coexistence-of-quadrant-marker-and-primary-glyph-in-s-zone">DC-21 — Coexistence of quadrant marker and primary glyph in S zone</a></li>
   <li><a href="#open-decisions" id="toc-open-decisions" class="nav-link" data-scroll-target="#open-decisions">Open decisions</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/zeruhur/decksharp/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="decksharp_notes.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="decksharp_notes.odt"><i class="bi bi-file"></i>OpenOffice</a></li><li><a href="decksharp_notes.epub"><i class="bi bi-file"></i>ePub</a></li><li><a href="decksharp_notes-gfm.md"><i class="bi bi-file-code"></i>Github (GFM)</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/zeruhur/decksharp/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="decksharp_notes.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="decksharp_notes.docx"><i class="bi bi-file-word"></i>MS Word</a></li><li><a href="decksharp_notes.odt"><i class="bi bi-file"></i>OpenOffice</a></li><li><a href="decksharp_notes.epub"><i class="bi bi-file"></i>ePub</a></li><li><a href="decksharp_notes-gfm.md"><i class="bi bi-file-code"></i>Github (GFM)</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -391,7 +429,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">July 1, 2026</p>
+      <p class="date">December 30, 2026</p>
     </div>
   </div>
   
@@ -403,11 +441,11 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>version: 0.7.0 · internal document</p>
+<p>version: 0.8.0 · internal document</p>
 <hr>
 <section id="dc-01-system-name-deck" class="level2">
 <h2 class="anchored" data-anchor-id="dc-01-system-name-deck">DC-01 — System name: DECK</h2>
-<p><strong>Decision:</strong> the system is named DECK#. <strong>Alternative considered:</strong> Deckpack. <strong>Rationale:</strong> DECK# (from Greek: language, vocabulary) reflects the nature of the system — a shared vocabulary for communicating mechanical information. It is language-agnostic while being a non-neutral name, which is appropriate: the name is a meta-label, not a system component. Deckpack remains valid for potential physical editions or commercial derivatives.</p>
+<p><strong>Decision:</strong> the system is named DECK#. <strong>Alternative considered:</strong> Deckpack. <strong>Rationale:</strong> DECK# reflects the nature of the system — a shared vocabulary for communicating mechanical information. It is language-agnostic while being a non-neutral name, which is appropriate: the name is a meta-label, not a system component. Deckpack remains valid for potential physical editions or commercial derivatives.</p>
 <hr>
 </section>
 <section id="dc-02-base-deck-size-52-2-jokers" class="level2">
@@ -437,28 +475,28 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="dc-07-back-exception-for-quadrant-markers" class="level2">
 <h2 class="anchored" data-anchor-id="dc-07-back-exception-for-quadrant-markers">DC-07 — Back: exception for quadrant markers</h2>
-<p><strong>Original decision (v0.1–v0.5):</strong> back excluded from annotation. <strong>Updated decision (v0.6):</strong> the back of the 52 standard cards receives only quadrant markers. Two variants allowed: minimal (four short segments at midpoints) or extended (full <code>+</code> cross). The choice is left to the annotator. Jokers do not receive quadrant markers on the back. <strong>Rationale for exception:</strong> quadrant markers are identical on all 52 standard cards — they reveal no differential information. The original rationale (preserving anonymity for fog of war) does not apply to uniform markers. The benefit is eliminating the coexistence of quadrant markers and the primary glyph in S zone (DA-01 / DC-21, now superseded).</p>
+<p><strong>Original decision (v0.1–v0.5):</strong> back excluded from annotation. <strong>Current decision (DC-11).</strong> All 54 backs carry the same quadrant marks. Moving the marks to the back keeps the primary glyph clear.</p>
 <hr>
 </section>
 <section id="dc-08-north-pole-convention" class="level2">
 <h2 class="anchored" data-anchor-id="dc-08-north-pole-convention">DC-08 — North pole convention</h2>
-<p><strong>Decision:</strong> north pole = side with index in canonical position (NW at top left). Dot in SE as orientation marker. <strong>Problem:</strong> cards have vertical symmetry for ergonomic reasons. With spatial elements, this must be explicitly broken. <strong>Rationale:</strong> the SE dot is the least invasive solution — it covers nothing, is asymmetric, requires one stroke. A fixed arrow would have introduced spatial semantics even for games without orientation.</p>
+<p><strong>Decision:</strong> north pole = side with index in canonical position (NW at top left). Dot in SE as orientation marker. <strong>Problem:</strong> cards have vertical symmetry for ergonomic reasons. With spatial elements, this must be explicitly broken. One dot suffices. If the printed index occupies the corner, move the dot inward.</p>
 <hr>
 </section>
 <section id="dc-09-symmetrical-placement-in-hand-mode" class="level2">
 <h2 class="anchored" data-anchor-id="dc-09-symmetrical-placement-in-hand-mode">DC-09 — Symmetrical placement in hand mode</h2>
-<p><strong>Decision:</strong> annotations in two mirror positions — primary glyph in S zone with mirror in N; modifier in NE corner with mirror in SW. See DC-18 for specific zones. <strong>Source:</strong> cardpack-spec v0.2.0 (zones updated in DC-18). <strong>Rationale:</strong> standard ergonomic convention for card decks — indices are already duplicated and rotated for the same reason. Guarantees fan readability without additional rules.</p>
+<p><strong>Decision:</strong> annotations in two mirror positions — primary glyph in S zone with mirror in N; modifier in NE corner with mirror in SW. See DC-18 for specific zones. <strong>Source:</strong> cardpack-spec v0.2.0 (zones updated in DC-18). Rotation preserves the reading order. Visibility depends on the spread of the hand.</p>
 <hr>
 </section>
 <section id="dc-10-quadrant-markers" class="level2">
 <h2 class="anchored" data-anchor-id="dc-10-quadrant-markers">DC-10 — Quadrant markers</h2>
-<p><strong>Decision:</strong> present on the <strong>back</strong> of the 52 standard cards (migrated from front face in v0.6, see DC-07 rev.). Two variants: minimal (four short segments) or extended (<code>+</code> cross). Absent on Jokers. <strong>Source:</strong> cardpack-spec v0.2.0 (universality established in DC-17; migration to back in DC-07 rev. v0.6). <strong>Rationale:</strong> on the front face, short segments were necessary to avoid covering pips. On the back, the extended variant (full cross) becomes viable without interference.</p>
+<p><strong>Decision:</strong> present on the <strong>back</strong> of the 52 standard cards (migrated from front face in v0.6, see DC-07 rev.). Two variants: minimal (four short segments) or extended (<code>+</code> cross). Including both Jokers on the same terms. <strong>Source:</strong> cardpack-spec v0.2.0 (universality established in DC-17; migration to back in DC-07 rev. v0.6). <strong>Rationale:</strong> on the front face, short segments were necessary to avoid covering pips. On the back, the extended variant (full cross) becomes viable without interference.</p>
 <p><strong>Revision v0.7.1 (2026-05-13):</strong> extended to Jokers on the back as well. See DC-11 rev. for rationale.</p>
 <hr>
 </section>
 <section id="dc-11-jokers-as-uninstantiated-variables" class="level2">
 <h2 class="anchored" data-anchor-id="dc-11-jokers-as-uninstantiated-variables">DC-11 — Jokers as uninstantiated variables</h2>
-<p><strong>Decision:</strong> Jokers receive only the SE dot (north pole). No primary glyph, no modifier, no connectivity markers, no quadrant markers. <strong>Discarded alternative:</strong> fixed asterisk in cardpack-spec v0.2.0. <strong>Rationale:</strong> the asterisk assigns Jokers a specific functional role before any game uses them. An open system leaves Jokers as neutral surfaces. Their absence from the inherited axes is already sufficient to distinguish them.</p>
+<p><strong>Decision:</strong> Jokers carry only the SE dot on the face and the common quadrant marks on the back. <strong>Discarded alternative:</strong> fixed asterisk in cardpack-spec v0.2.0. <strong>Rationale:</strong> the asterisk assigns Jokers a specific functional role before any game uses them. An open system leaves Jokers as neutral surfaces. Their absence from the inherited axes is already sufficient to distinguish them.</p>
 <p><strong>Revision v0.7.1 (2026-05-13):</strong> Jokers receive quadrant markers on the back. The original rationale (Joker neutrality as a blank surface) applies to the front face, not the back: quadrant markers are uniform on all cards and convey no differential information. Their absence on Joker backs made them recognizable when face-down, compromising fog of war. The neutrality principle remains intact: the Joker is still free of pre-assigned semantics on the front face.</p>
 <hr>
 </section>
@@ -484,22 +522,22 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="dc-16-three-structural-dimensions-per-card" class="level2">
 <h2 class="anchored" data-anchor-id="dc-16-three-structural-dimensions-per-card">DC-16 — Three structural dimensions per card</h2>
-<p><strong>Decision:</strong> each card is defined by three dimensions: Connectivity (open edge patterns across 15 configurations), Primary (glyph in S zone), Modifier (glyph in NE corner). Positional hierarchy, not semantic: identical Primary + Modifier (e.g., ×/×) are legitimate combinations. <strong>Rationale:</strong> three independent dimensions create a combinatorial space (15 × 7 × 7 = 735 theoretical configurations) far richer than the 52 slots needed, guaranteeing design freedom in distribution.</p>
+<p><strong>Decision:</strong> each card is defined by three dimensions: Connectivity (open edge patterns across 15 configurations), Primary (glyph in S zone), Modifier (glyph in NE corner). Positional hierarchy, not semantic: identical Primary + Modifier (e.g., ×/×) are legitimate combinations. <strong>Rationale:</strong> three dimensions create a combinatorial space (15 × 7 × 7 = 735 theoretical configurations) far richer than the 52 slots needed, guaranteeing design freedom in distribution.</p>
 <hr>
 </section>
 <section id="dc-17-universal-quadrant-markers" class="level2">
 <h2 class="anchored" data-anchor-id="dc-17-universal-quadrant-markers">DC-17 — Universal quadrant markers</h2>
-<p><strong>Decision:</strong> quadrant markers are present on all 52 standard cards. Absent on Jokers. <strong>Discarded alternative:</strong> variable presence as a matrix dimension. <strong>Rationale:</strong> uniform spatial capability simplifies annotation and shifts capacity management to the game, which can ignore it, use it partially, or exploit it fully.</p>
+<p><strong>Decision:</strong> quadrant markers are present on all 54 cards, including both Jokers. <strong>Discarded alternative:</strong> variable presence as a matrix dimension. <strong>Rationale:</strong> uniform spatial capability simplifies annotation and shifts capacity management to the game, which can ignore it, use it partially, or exploit it fully.</p>
 <hr>
 </section>
 <section id="dc-18-zones-primary-in-s-modifier-in-ne" class="level2">
 <h2 class="anchored" data-anchor-id="dc-18-zones-primary-in-s-modifier-in-ne">DC-18 — Zones: Primary in S, Modifier in NE</h2>
-<p><strong>Decision:</strong> primary glyph in S zone (internal, lower middle edge) with mirror in N; modifier in NE corner with mirror in SW. Center not occupied by DECK# annotations. <strong>Discarded alternative:</strong> primary at center (blocked by pips on number cards). <strong>Rationale:</strong> S zone is visible when cards are held in a fan; it is clean and separated from pips for all cards. NE is the second most visible corner. The center remains readable for pips and available as a neutral visual space.</p>
+<p><strong>Decision:</strong> primary glyph in S zone (internal, lower middle edge) with mirror in N; modifier in NE corner with mirror in SW. Center not occupied by DECK# annotations. <strong>Discarded alternative:</strong> primary at center (blocked by pips on number cards). Rotation preserves the reading order. Visibility depends on the spread of the hand.</p>
 <hr>
 </section>
 <section id="dc-19-annotation-matrix-as-design-artifact" class="level2">
 <h2 class="anchored" data-anchor-id="dc-19-annotation-matrix-as-design-artifact">DC-19 — Annotation matrix as design artifact</h2>
-<p><strong>Decision:</strong> the distribution of connectivity and glyphs across 52 cards is an authored artifact, orthogonal to rank/suit/color by deliberate construction. No algorithmic formula connects substrate properties to structural annotation. <strong>Rationale:</strong> formula-based orthogonality would require using rank/suit as an index, implicitly re-encoding them. Design-based orthogonality is more robust: no systematic correlation, controlled topological variety.</p>
+<p>The CSV fixes all 52 assignments. Frequencies are controlled across the deck. Suit, rank, openings and glyphs can be correlated. See the design guide, §2.</p>
 <hr>
 </section>
 <section id="dc-20-pre-session-annotation-as-absolute-standard" class="level2">
@@ -522,47 +560,84 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>DA-01 — CLOSED</strong> (DC-16, DC-18): coexistence of multiple glyphs in the same zone is not an issue — each zone holds at most one DECK# glyph.</p>
 <p><strong>DA-02 — Deck subset notation:</strong> standard system for documenting which subset is used (e.g., <code>DECK#/♠A–6</code>).</p>
 <p><strong>DA-03 — CLOSED:</strong> compatibility with non-standard decks is out of scope by definition. DECK#’s prerequisite is a standard French/poker deck (52 + 2 Jokers). Spanish, German, and tarot decks do not satisfy the inherited substrate of section 3.</p>
-<p><strong>DA-04 — CLOSED (rejected):</strong> quadrant markers on the back would be useful in tile mode with a face-down card, but the back pattern varies from deck to deck in unpredictable ways — on decks with dense patterns the markers would be illegible or hidden. DC-07 (back not annotatable) remains valid without exceptions.</p>
+<p><strong>DA-04 — Superseded by DC-07 and DC-11.</strong> Use identical back inserts if the pattern obscures the marks.</p>
 <hr>
 <p>DECK#</p>
 <p>© 2026 Roberto Bisceglie</p>
-<p>This work is licensed under Creative Commons Attribution-ShareAlike 4.0 International. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/4.0/</p>
+<p>Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>.</p>
 
 
 </section>
 
 </main> <!-- /main -->
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-  var sidebar = document.getElementById("quarto-margin-sidebar");
-  var formats = document.querySelector(".quarto-alternate-formats");
-  if (sidebar && formats) {
-    sidebar.insertBefore(formats, sidebar.firstChild);
-  }
-
-  // Rename "Typst" label to "PDF"
-  document.querySelectorAll(".quarto-alternate-formats a").forEach(function (a) {
-    a.childNodes.forEach(function (node) {
-      if (node.nodeType === Node.TEXT_NODE && node.textContent.trim() === "Typst") {
-        node.textContent = "PDF";
-      }
-    });
+document.addEventListener("DOMContentLoaded", () => {
+  const formats = document.querySelector(".quarto-alternate-formats");
+  const title = document.querySelector("main #title-block-header");
+  if (!formats || !title) return;
+  const it = document.documentElement.lang.startsWith("it");
+  const bar = document.createElement("nav");
+  bar.className = "ds-download";
+  bar.setAttribute("aria-label", it ? "Scarica" : "Downloads");
+  formats.querySelectorAll("a[href]").forEach(link => {
+    const ext = link.pathname.split(".").pop().toUpperCase();
+    link.textContent = ext === "MD" ? "Markdown" : ext;
+    bar.append(link);
   });
+  if (bar.childElementCount) {
+    title.after(bar);
+    formats.remove();
+  }
 });
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -641,7 +716,8 @@ document.addEventListener("DOMContentLoaded", function () {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -650,8 +726,69 @@ document.addEventListener("DOMContentLoaded", function () {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -665,6 +802,7 @@ document.addEventListener("DOMContentLoaded", function () {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -827,44 +965,54 @@ document.addEventListener("DOMContentLoaded", function () {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -962,6 +1110,9 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <footer class="footer">

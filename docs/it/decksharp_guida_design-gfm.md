@@ -1,8 +1,8 @@
 # Guida al Design DECK#
 Roberto Bisceglie
-2026-07-01
+2026-12-30
 
-version: 0.1.0 · status: draft
+version: 0.8.0 · status: draft
 
 ## 1. Natura di questo documento
 
@@ -14,64 +14,60 @@ riconoscere e sfruttare deliberatamente.
 DECK# è un substrato. Il designer è l’autore. Questo documento è uno
 strumento di orientamento, non un vincolo.
 
-## 2. La matematica del mazzo
+## 2. Leggere la matrice
 
-Prima di assegnare qualsiasi significato, vale la pena capire la
-struttura che si eredita. Il mazzo DECK# annotato porta con sé proprietà
-che non sono ovvie ma che hanno implicazioni profonde sul design.
+### 2.1 Frequenze e combinazioni
 
-### 2.1 Il bilanciamento dei glifi
+In ciascuna colonna •, — e + compaiono otto volte ciascuno, gli altri
+quattro glifi sette. Le coppie ordinate distinte sono 32. La più
+frequente, • con △, compare quattro volte. Delle 49 coppie possibili, 17
+sono assenti. Prima di assegnare un costo a una combinazione, verificane
+la frequenza.
 
-I sette glifi primari (—, •, +, ×, △, ○, □) compaiono ciascuno 7 o 8
-volte sulle 52 carte regolari. Lo stesso vale per i modificatori.
+### 2.2 Aperture per seme
 
-Implicazione pratica: **qualunque semantica tu assegni a un glifo,
-quella semantica sarà distribuita uniformemente nel mazzo**. Se il
-cerchio ○ significa “carta evento”, ci saranno 7–8 eventi nel mazzo, né
-troppo rari né dominanti. Il bilanciamento è una garanzia di sistema,
-non una responsabilità del designer.
+Ogni direzione è aperta su 28 delle 52 carte ordinarie. Sono presenti
+tutte le 15 configurazioni con almeno un’apertura. Le colonne contano le
+carte con uno, due, tre o quattro lati aperti.
 
-Questo vale anche per le coppie primario+modificatore: esistono 32
-coppie distinte su 52 carte. La varietà è alta; nessuna combinazione
-domina.
+| Seme       |      1 |      2 |      3 |     4 |
+|------------|-------:|-------:|-------:|------:|
+| ♥          |      4 |      7 |      2 |     0 |
+| ♦          |      3 |      5 |      2 |     3 |
+| ♣          |      3 |      3 |      7 |     0 |
+| ♠          |      6 |      1 |      5 |     1 |
+| **Totale** | **16** | **16** | **16** | **4** |
 
-### 2.2 La struttura della connettività
+### 2.3 Media dei lati aperti per valore
 
-I bordi aperti per carta si distribuiscono in tre fasce precise:
+| Valore     | Media |
+|------------|------:|
+| A          |  1,25 |
+| 2, 5, 6, J |  1,50 |
+| 4, 7       |  2,25 |
+| 3, 9, 10   |  2,50 |
+| Q          |  2,75 |
+| 8, K       |  3,00 |
 
-Bordi aperti \| Numero di carte \|
+### 2.4 Quando una carta lascia il mazzo
 
-\|\|\| \| 1 \| 16 \| \| 2 \| 16 \| \| 3 \| 16 \| \| 4 (tutti) \| 4 \|
+Supponi che un ○ primario attivi un evento. Sei delle sette carte che lo
+portano hanno almeno tre aperture. Nessuna è di cuori. Se piazzi il 3♦ e
+la Q♦ sulla mappa prima di mescolare, la probabilità di un evento alla
+prima pesca scende da 7/52 a 5/50. Entrambe le carte hanno quattro
+uscite. Mappa ed eventi attingono alle stesse risorse.
 
-Una simmetria quasi musicale: tre fasce da 16, più quattro carte con
-connettività massima. Se stai costruendo un gioco con elementi spaziali,
-questa distribuzione è la tua palette topologica: un terzo del mazzo
-crea vicoli, un terzo corridoi, un terzo incroci, quattro carte nodi.
+Prova a offrire la scelta tra spendere il 3♦ per risolvere una
+difficoltà e piazzarlo per collegare due stanze. Gioca prima a nord
+fisso, poi consenti rotazioni di 180°. Conta le carte inutilizzabili e
+le stanze raggiungibili nei due casi. Su una griglia rettangolare un
+quarto di giro cambia l’ingombro della carta. Decidi come gestirlo prima
+di consentirlo.
 
-### 2.3 La texture del valore ordinale
-
-La connettività non è distribuita in modo perfettamente uniforme
-rispetto al valore della carta — e questo non è un difetto, è una
-texture che i giochi possono sfruttare.
-
-Fascia di valore \| Bordi aperti medi \|
-
-\|\|\| \| A, J (basso) \| 1.25 – 1.50 \| \| 2, 5, 6 (medio-basso) \|
-1.50 \| \| 3, 7, 10 (medio-alto) \| 2.25 – 2.50 \| \| 8, K (alto) \|
-3.00 \| \| Q \| 2.75 \|
-
-Se mappi il valore ordinale a “rango” o “potere”, le carte alte tendono
-a essere anche più connesse spazialmente. Questo può essere una
-risonanza interessante — o una tensione da spezzare deliberatamente.
-Entrambe sono scelte di design valide, ma devono essere scelte
-consapevoli.
-
-### 2.4 Cosa non è garantito
-
-La connettività è ortogonale a seme e colore per costruzione deliberata
-— nessun seme domina un’altra dimensione dell’annotazione. Il valore
-ordinale, invece, presenta la texture descritta sopra. Tenerla a mente
-evita sorprese durante il playtesting.
+Inizia con due informazioni per decisione. Prova mani di tre, cinque,
+sette e nove carte aperte nei due sensi. Conta quante volte i giocatori
+devono riordinare le carte o consultare la legenda. Introduci un’altra
+informazione solo se modifica una scelta.
 
 ## 3. I tre assi ereditati
 
@@ -297,9 +293,8 @@ modificatore), più i tre assi ereditati. È possibile costruire giochi
 con meccaniche di drafting, combo, o narrativa emergente senza mai
 posare una carta sul tavolo in modalità tile.
 
-**Tensione produttiva:** il bilanciamento dei glifi garantisce equità di
-distribuzione. Un gioco di carte che sfrutta questo avrà meno problemi
-di “mazzo rotto” rispetto a un sistema custom.
+Prova a far segnare punti a una coppia invece che a un singolo glifo.
+Controlla quante volte può comparire.
 
 ### 7.2 Griglia tattica e dungeon crawler
 
@@ -343,14 +338,121 @@ il colore (rosso/nero) è l’asse più naturale per differenziare fazioni.
 Il seme può aggiungere un secondo livello di differenziazione
 intra-fazione.
 
-**Attenzione:** in un gioco asimmetrico, la distribuzione bilanciata dei
-glifi è una risorsa equa per tutti i giocatori. Se un giocatore ha
-accesso solo a un sottoinsieme del mazzo (per seme o colore), la
-distribuzione dei glifi in quel sottoinsieme non è più garantita uguale.
-Vale la pena verificare le distribuzioni parziali durante la
-progettazione.
+Conta le carte che ogni fazione può effettivamente pescare. I cuori non
+hanno ○ primari e i quadri comprendono tre delle quattro carte
+completamente aperte.
 
-## 8. Checklist del designer
+## 8. Proprietà emergenti del mazzo
+
+Hai in mano il 3♦ e l’A♠. Entrambi possono prolungare un passaggio che
+entra da nord. L’asso lo chiude. Il tre apre altre tre strade, ma porta
+anche un ○. Se quel cerchio fa scattare una complicazione, quale carta
+giochi?
+
+Le prove che seguono isolano tre decisioni di chi progetta il gioco.
+Dove si può piazzare una carta? Quanta scelta ha chi gioca? Quando si
+attiva un simbolo? Per ogni prova il simulatore ha mescolato 100.000
+volte le 52 carte ordinarie, pescando senza reinserimento e reintegrando
+la mano dopo ogni giocata. Un passaggio richiede che entrambi i lati a
+contatto siano aperti.
+
+### 8.1 Fin dove si arriva?
+
+Riempi una griglia 4 × 4 per righe, partendo dall’alto a sinistra.
+Scegli la mossa che crea più collegamenti con le carte già in gioco. La
+tabella riporta le medie. La colonna Ingresso conta la carta iniziale e
+tutte quelle raggiungibili da lì. La colonna Massima conta le carte
+della più grande area connessa, ovunque si trovi.
+
+| Mano | Rotazione | Passaggi | Ingresso | Massima |
+|------|----------:|---------:|---------:|--------:|
+| 1    |        0° |     6,95 |     2,31 |    4,79 |
+| 1    |      180° |     8,46 |     3,24 |    5,68 |
+| 5    |        0° |    11,01 |     5,71 |    8,33 |
+| 5    |      180° |    10,99 |     5,33 |    8,17 |
+
+Con cinque carte e nord fisso, meno di una mappa su cento collegava
+tutti e sedici i luoghi. Funziona per un gioco in cui si ricostruiscono
+strade. Se ogni stanza deve essere raggiungibile, cambia la regola di
+piazzamento.
+
+### 8.2 Espandere la mappa
+
+Parti da una carta casuale. Scegli un’uscita libera e piazza nella
+casella adiacente una carta con l’apertura corrispondente. Gli altri
+lati a contatto possono essere chiusi. Fermati a sedici carte o quando
+esaurisci le mosse legali. Non puoi scartare. La percentuale indica
+quante prove raggiungono sedici carte, inclusa quella iniziale.
+
+La scelta casuale sorteggia una combinazione valida di uscita, carta e
+orientamento. L’alternativa privilegia la carta che offre più aperture
+verso caselle vuote. Risolvi le parità a sorte.
+
+| Mano |     Scelta |   Rotazione | Arriva a 16 |
+|------|-----------:|------------:|------------:|
+| 1    |    Casuale |          0° |      12,20% |
+| 1    |    Casuale |        180° |      31,36% |
+| 5    |    Casuale |          0° |      73,80% |
+| 5    |    Casuale |        180° |      69,70% |
+| 5    |    Casuale | Se bloccati |      77,66% |
+| 5    | Più uscite |          0° |      90,70% |
+| 5    | Più uscite |        180° |      95,38% |
+
+Permettere il mezzo giro cambia le mosse che entrano nel sorteggio. Per
+questo la scelta casuale può dare risultati peggiori quando aumentano le
+opzioni. Chi gioca può comunque ignorare le mosse aggiuntive. Prova a
+consentire la rotazione solo quando nessuna carta si incastra nel verso
+originale.
+
+### 8.3 Quante carte in mano?
+
+Mantieni il mezzo giro e privilegia le aperture verso spazi liberi.
+Quante mappe arrivano a otto carte? Quante a sedici?
+
+| Carte in mano | Almeno 8 | Tutte e 16 |
+|---------------|---------:|-----------:|
+| 2             |   76,24% |     62,00% |
+| 3             |   89,22% |     79,37% |
+| 4             |   95,48% |     89,66% |
+| 5             |   98,28% |     95,38% |
+
+Prova a partire da tre carte. Se la partita si blocca prima della prima
+scelta significativa, aggiungine una quarta. Annota il motivo
+dell’arresto. Una mappa senza uscite e una mano senza carte compatibili
+richiedono rimedi diversi. Ripescare aiuta solo nel secondo caso.
+
+### 8.4 Chi controlla gli eventi?
+
+Metti da parte la mappa. Gioca dodici carte da una mano di cinque. Ogni
+○ primario attiva un evento quando giochi la carta. Sei dei sette cerchi
+hanno almeno tre lati aperti. Confronta la scelta casuale con quella
+della carta più aperta o più chiusa.
+
+| Scelta        | Eventi medi | Nessun evento |
+|---------------|------------:|--------------:|
+| Casuale       |        1,61 |        13,89% |
+| Più aperture  |        1,92 |         8,45% |
+| Meno aperture |        0,86 |        37,60% |
+
+Dopo dodici giocate e dodici reintegri, a parità di ordine del mazzo,
+ogni strategia ha visto le stesse diciassette carte. Cambiano le cinque
+rimaste in mano. Attiva gli eventi alla giocata per consentire di
+rimandarli, alla pesca per togliere questa possibilità.
+
+### 8.5 Come leggere i risultati
+
+Le cifre descrivono queste procedure. Non prevedono il comportamento
+delle persone al tavolo. Per ogni percentuale il margine di errore
+dovuto al campionamento è al massimo di circa 0,31 punti percentuali al
+95%. Un test di permutazione tra glifo primario e numero di aperture ha
+dato p = 0,130. Questo dato non dimostra l’indipendenza. Conta le
+combinazioni che il tuo gioco usa davvero.
+
+[Simulatore, metodo e
+risultati](https://github.com/zeruhur/decksharp/tree/main/analysis) ·
+DECK# 0.8.0 · seed 20261230.
+
+## 9. Checklist del designer
 
 Ogni gioco costruito su DECK# richiede che il designer specifichi
 esplicitamente i seguenti elementi. Questa checklist estende la sezione
@@ -401,6 +503,9 @@ esplicitamente i seguenti elementi. Questa checklist estende la sezione
 - [ ] Se il gioco usa un sottoinsieme del mazzo (per seme, colore o
   valore), la distribuzione dei glifi in quel sottoinsieme è stata
   verificata?
+- [ ] Cosa succede se la mappa esaurisce le uscite? E se è bloccata solo
+  la mano?
+- [ ] Gli eventi si attivano alla pesca o alla giocata?
 
 ------------------------------------------------------------------------
 
@@ -408,6 +513,6 @@ DECK#
 
 © 2026 Roberto Bisceglie
 
-This work is licensed under Creative Commons Attribution-ShareAlike 4.0
-International. To view a copy of this license, visit
-https://creativecommons.org/licenses/by-sa/4.0/
+Opera distribuita con licenza [Creative Commons Attribuzione 4.0
+Internazionale (CC BY
+4.0)](https://creativecommons.org/licenses/by/4.0/deed.it).

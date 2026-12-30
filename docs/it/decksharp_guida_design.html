@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="it" xml:lang="it"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -13,10 +13,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -37,18 +40,19 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../docs/assets/logo.svg" rel="icon" type="image/svg+xml">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-421f92b7efeafb8936a62dbbb3c9442a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-1afb3e959ab81541f25277dd6a6313c8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-421f92b7efeafb8936a62dbbb3c9442a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-3912cff4292e0279916a8aa7e1c6234d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-0dad887ad2ba88be73516e85ac76d93a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-3912cff4292e0279916a8aa7e1c6234d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -81,9 +85,19 @@ ul.task-list li input[type="checkbox"] {
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&amp;family=Montserrat:wght@400;600;700;900&amp;display=swap" rel="stylesheet">
 
 
+<meta property="og:title" content="Guida al Design DECK# – DECK#">
+<meta property="og:description" content="Complemento alla specifica DECK# v0.8.0">
+<meta property="og:image" content="https://zeruhur.github.io/decksharp/assets/decksharp.png">
+<meta property="og:site_name" content="DECK#">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta name="twitter:title" content="Guida al Design DECK# – DECK#">
+<meta name="twitter:description" content="Complemento alla specifica DECK# v0.8.0">
+<meta name="twitter:image" content="https://zeruhur.github.io/decksharp/assets/decksharp.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Vai al contenuto principale</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -106,6 +120,7 @@ ul.task-list li input[type="checkbox"] {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -135,13 +150,19 @@ ul.task-list li input[type="checkbox"] {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -235,6 +256,7 @@ ul.task-list li input[type="checkbox"] {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -249,15 +271,18 @@ ul.task-list li input[type="checkbox"] {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Sito web">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../docs/assets/logo.svg" alt="" class="navbar-logo light-content">
+    <img src="../../docs/assets/logo.svg" alt="" class="navbar-logo dark-content">
+    </a>
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">DECK#</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Ricerca"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Attiva/disattiva la navigazione" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Attiva/disattiva la navigazione" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -265,6 +290,10 @@ ul.task-list li input[type="checkbox"] {
   <li class="nav-item">
     <a class="nav-link" href="../../index.html"> 
 <span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../games.html"> 
+<span class="menu-text">Games</span></a>
   </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-english" role="link" data-bs-toggle="dropdown" aria-expanded="false">
@@ -294,6 +323,14 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">Italiano</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-italiano">    
+        <li>
+    <a class="dropdown-item" href="../../italiano.html">
+ <span class="dropdown-text">DECK# in italiano</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../giochi.html">
+ <span class="dropdown-text">Giochi</span></a>
+  </li>  
         <li>
     <a class="dropdown-item" href="../../docs/it/decksharp_specs.html">
  <span class="dropdown-text">Specifiche</span></a>
@@ -326,8 +363,9 @@ ul.task-list li input[type="checkbox"] {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Attiva/disattiva la modalità oscura"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Attiva/disattiva la modalità oscura" aria-label="Attiva/disattiva la modalità oscura"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Ricerca"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -336,17 +374,17 @@ ul.task-list li input[type="checkbox"] {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">In questa pagina</h2>
    
   <ul>
   <li><a href="#natura-di-questo-documento" id="toc-natura-di-questo-documento" class="nav-link active" data-scroll-target="#natura-di-questo-documento">1. Natura di questo documento</a></li>
-  <li><a href="#la-matematica-del-mazzo" id="toc-la-matematica-del-mazzo" class="nav-link" data-scroll-target="#la-matematica-del-mazzo">2. La matematica del mazzo</a>
+  <li><a href="#leggere-la-matrice" id="toc-leggere-la-matrice" class="nav-link" data-scroll-target="#leggere-la-matrice">2. Leggere la matrice</a>
   <ul class="collapse">
-  <li><a href="#il-bilanciamento-dei-glifi" id="toc-il-bilanciamento-dei-glifi" class="nav-link" data-scroll-target="#il-bilanciamento-dei-glifi">2.1 Il bilanciamento dei glifi</a></li>
-  <li><a href="#la-struttura-della-connettività" id="toc-la-struttura-della-connettività" class="nav-link" data-scroll-target="#la-struttura-della-connettività">2.2 La struttura della connettività</a></li>
-  <li><a href="#la-texture-del-valore-ordinale" id="toc-la-texture-del-valore-ordinale" class="nav-link" data-scroll-target="#la-texture-del-valore-ordinale">2.3 La texture del valore ordinale</a></li>
-  <li><a href="#cosa-non-è-garantito" id="toc-cosa-non-è-garantito" class="nav-link" data-scroll-target="#cosa-non-è-garantito">2.4 Cosa non è garantito</a></li>
+  <li><a href="#frequenze-e-combinazioni" id="toc-frequenze-e-combinazioni" class="nav-link" data-scroll-target="#frequenze-e-combinazioni">2.1 Frequenze e combinazioni</a></li>
+  <li><a href="#aperture-per-seme" id="toc-aperture-per-seme" class="nav-link" data-scroll-target="#aperture-per-seme">2.2 Aperture per seme</a></li>
+  <li><a href="#media-dei-lati-aperti-per-valore" id="toc-media-dei-lati-aperti-per-valore" class="nav-link" data-scroll-target="#media-dei-lati-aperti-per-valore">2.3 Media dei lati aperti per valore</a></li>
+  <li><a href="#quando-una-carta-lascia-il-mazzo" id="toc-quando-una-carta-lascia-il-mazzo" class="nav-link" data-scroll-target="#quando-una-carta-lascia-il-mazzo">2.4 Quando una carta lascia il mazzo</a></li>
   </ul></li>
   <li><a href="#i-tre-assi-ereditati" id="toc-i-tre-assi-ereditati" class="nav-link" data-scroll-target="#i-tre-assi-ereditati">3. I tre assi ereditati</a>
   <ul class="collapse">
@@ -379,7 +417,15 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#gioco-solitario-e-cooperativo" id="toc-gioco-solitario-e-cooperativo" class="nav-link" data-scroll-target="#gioco-solitario-e-cooperativo">7.3 Gioco solitario e cooperativo</a></li>
   <li><a href="#multiplayer-asimmetrico" id="toc-multiplayer-asimmetrico" class="nav-link" data-scroll-target="#multiplayer-asimmetrico">7.4 Multiplayer asimmetrico</a></li>
   </ul></li>
-  <li><a href="#checklist-del-designer" id="toc-checklist-del-designer" class="nav-link" data-scroll-target="#checklist-del-designer">8. Checklist del designer</a>
+  <li><a href="#proprietà-emergenti-del-mazzo" id="toc-proprietà-emergenti-del-mazzo" class="nav-link" data-scroll-target="#proprietà-emergenti-del-mazzo">8. Proprietà emergenti del mazzo</a>
+  <ul class="collapse">
+  <li><a href="#fin-dove-si-arriva" id="toc-fin-dove-si-arriva" class="nav-link" data-scroll-target="#fin-dove-si-arriva">8.1 Fin dove si arriva?</a></li>
+  <li><a href="#espandere-la-mappa" id="toc-espandere-la-mappa" class="nav-link" data-scroll-target="#espandere-la-mappa">8.2 Espandere la mappa</a></li>
+  <li><a href="#quante-carte-in-mano" id="toc-quante-carte-in-mano" class="nav-link" data-scroll-target="#quante-carte-in-mano">8.3 Quante carte in mano?</a></li>
+  <li><a href="#chi-controlla-gli-eventi" id="toc-chi-controlla-gli-eventi" class="nav-link" data-scroll-target="#chi-controlla-gli-eventi">8.4 Chi controlla gli eventi?</a></li>
+  <li><a href="#come-leggere-i-risultati" id="toc-come-leggere-i-risultati" class="nav-link" data-scroll-target="#come-leggere-i-risultati">8.5 Come leggere i risultati</a></li>
+  </ul></li>
+  <li><a href="#checklist-del-designer" id="toc-checklist-del-designer" class="nav-link" data-scroll-target="#checklist-del-designer">9. Checklist del designer</a>
   <ul class="collapse">
   <li><a href="#assi-ereditati" id="toc-assi-ereditati" class="nav-link" data-scroll-target="#assi-ereditati">Assi ereditati</a></li>
   <li><a href="#vocabolario-grafico" id="toc-vocabolario-grafico" class="nav-link" data-scroll-target="#vocabolario-grafico">Vocabolario grafico</a></li>
@@ -388,16 +434,16 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#giocabilità" id="toc-giocabilità" class="nav-link" data-scroll-target="#giocabilità">Giocabilità</a></li>
   </ul></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/zeruhur/decksharp/issues/new" class="toc-action"><i class="bi bi-github"></i>Segnala un problema</a></li></ul></div><div class="quarto-alternate-formats"><h2>Altri Formati</h2><ul><li><a href="decksharp_guida_design.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="decksharp_guida_design.odt"><i class="bi bi-file"></i>OpenOffice</a></li><li><a href="decksharp_guida_design.epub"><i class="bi bi-file"></i>ePub</a></li><li><a href="decksharp_guida_design-gfm.md"><i class="bi bi-file-code"></i>Github (GFM)</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/zeruhur/decksharp/issues/new" class="toc-action"><i class="bi bi-github"></i>Segnala un problema</a></li></ul></div><div class="quarto-alternate-formats"><h2>Altri Formati</h2><ul><li><a href="decksharp_guida_design.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="decksharp_guida_design.docx"><i class="bi bi-file-word"></i>MS Word</a></li><li><a href="decksharp_guida_design.odt"><i class="bi bi-file"></i>OpenOffice</a></li><li><a href="decksharp_guida_design.epub"><i class="bi bi-file"></i>ePub</a></li><li><a href="decksharp_guida_design-gfm.md"><i class="bi bi-file-code"></i>Github (GFM)</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Guida al Design DECK#</h1>
-<p class="subtitle lead">Complemento alla specifica DECK# v0.7.0</p>
+<p class="subtitle lead">Complemento alla specifica DECK# v0.8.0</p>
 </div>
 
 
@@ -414,7 +460,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Data di Pubblicazione</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">1 luglio 2026</p>
+      <p class="date">30 dicembre 2026</p>
     </div>
   </div>
   
@@ -426,38 +472,112 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>version: 0.1.0 · status: draft</p>
+<p>version: 0.8.0 · status: draft</p>
 <section id="natura-di-questo-documento" class="level2">
 <h2 class="anchored" data-anchor-id="natura-di-questo-documento">1. Natura di questo documento</h2>
 <p>Questa guida non prescrive come costruire un gioco su DECK#. Mostra cosa offre il sistema — le sue proprietà matematiche, le sue tensioni produttive, i suoi spazi di possibilità — perché il designer li possa riconoscere e sfruttare deliberatamente.</p>
 <p>DECK# è un substrato. Il designer è l’autore. Questo documento è uno strumento di orientamento, non un vincolo.</p>
 </section>
-<section id="la-matematica-del-mazzo" class="level2">
-<h2 class="anchored" data-anchor-id="la-matematica-del-mazzo">2. La matematica del mazzo</h2>
-<p>Prima di assegnare qualsiasi significato, vale la pena capire la struttura che si eredita. Il mazzo DECK# annotato porta con sé proprietà che non sono ovvie ma che hanno implicazioni profonde sul design.</p>
-<section id="il-bilanciamento-dei-glifi" class="level3">
-<h3 class="anchored" data-anchor-id="il-bilanciamento-dei-glifi">2.1 Il bilanciamento dei glifi</h3>
-<p>I sette glifi primari (—, •, +, ×, △, ○, □) compaiono ciascuno 7 o 8 volte sulle 52 carte regolari. Lo stesso vale per i modificatori.</p>
-<p>Implicazione pratica: <strong>qualunque semantica tu assegni a un glifo, quella semantica sarà distribuita uniformemente nel mazzo</strong>. Se il cerchio ○ significa “carta evento”, ci saranno 7–8 eventi nel mazzo, né troppo rari né dominanti. Il bilanciamento è una garanzia di sistema, non una responsabilità del designer.</p>
-<p>Questo vale anche per le coppie primario+modificatore: esistono 32 coppie distinte su 52 carte. La varietà è alta; nessuna combinazione domina.</p>
+<section id="leggere-la-matrice" class="level2">
+<h2 class="anchored" data-anchor-id="leggere-la-matrice">2. Leggere la matrice</h2>
+<section id="frequenze-e-combinazioni" class="level3">
+<h3 class="anchored" data-anchor-id="frequenze-e-combinazioni">2.1 Frequenze e combinazioni</h3>
+<p>In ciascuna colonna •, — e + compaiono otto volte ciascuno, gli altri quattro glifi sette. Le coppie ordinate distinte sono 32. La più frequente, • con △, compare quattro volte. Delle 49 coppie possibili, 17 sono assenti. Prima di assegnare un costo a una combinazione, verificane la frequenza.</p>
 </section>
-<section id="la-struttura-della-connettività" class="level3">
-<h3 class="anchored" data-anchor-id="la-struttura-della-connettività">2.2 La struttura della connettività</h3>
-<p>I bordi aperti per carta si distribuiscono in tre fasce precise:</p>
-<div class="line-block">Bordi aperti | Numero di carte |</div>
-<p>||| | 1 | 16 | | 2 | 16 | | 3 | 16 | | 4 (tutti) | 4 |</p>
-<p>Una simmetria quasi musicale: tre fasce da 16, più quattro carte con connettività massima. Se stai costruendo un gioco con elementi spaziali, questa distribuzione è la tua palette topologica: un terzo del mazzo crea vicoli, un terzo corridoi, un terzo incroci, quattro carte nodi.</p>
+<section id="aperture-per-seme" class="level3">
+<h3 class="anchored" data-anchor-id="aperture-per-seme">2.2 Aperture per seme</h3>
+<p>Ogni direzione è aperta su 28 delle 52 carte ordinarie. Sono presenti tutte le 15 configurazioni con almeno un’apertura. Le colonne contano le carte con uno, due, tre o quattro lati aperti.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Seme</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>♥</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>♦</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td>♣</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>♠</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td><strong>Totale</strong></td>
+<td style="text-align: right;"><strong>16</strong></td>
+<td style="text-align: right;"><strong>16</strong></td>
+<td style="text-align: right;"><strong>16</strong></td>
+<td style="text-align: right;"><strong>4</strong></td>
+</tr>
+</tbody>
+</table>
 </section>
-<section id="la-texture-del-valore-ordinale" class="level3">
-<h3 class="anchored" data-anchor-id="la-texture-del-valore-ordinale">2.3 La texture del valore ordinale</h3>
-<p>La connettività non è distribuita in modo perfettamente uniforme rispetto al valore della carta — e questo non è un difetto, è una texture che i giochi possono sfruttare.</p>
-<div class="line-block">Fascia di valore | Bordi aperti medi |</div>
-<p>||| | A, J (basso) | 1.25 – 1.50 | | 2, 5, 6 (medio-basso) | 1.50 | | 3, 7, 10 (medio-alto) | 2.25 – 2.50 | | 8, K (alto) | 3.00 | | Q | 2.75 |</p>
-<p>Se mappi il valore ordinale a “rango” o “potere”, le carte alte tendono a essere anche più connesse spazialmente. Questo può essere una risonanza interessante — o una tensione da spezzare deliberatamente. Entrambe sono scelte di design valide, ma devono essere scelte consapevoli.</p>
+<section id="media-dei-lati-aperti-per-valore" class="level3">
+<h3 class="anchored" data-anchor-id="media-dei-lati-aperti-per-valore">2.3 Media dei lati aperti per valore</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Valore</th>
+<th style="text-align: right;">Media</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td style="text-align: right;">1,25</td>
+</tr>
+<tr class="even">
+<td>2, 5, 6, J</td>
+<td style="text-align: right;">1,50</td>
+</tr>
+<tr class="odd">
+<td>4, 7</td>
+<td style="text-align: right;">2,25</td>
+</tr>
+<tr class="even">
+<td>3, 9, 10</td>
+<td style="text-align: right;">2,50</td>
+</tr>
+<tr class="odd">
+<td>Q</td>
+<td style="text-align: right;">2,75</td>
+</tr>
+<tr class="even">
+<td>8, K</td>
+<td style="text-align: right;">3,00</td>
+</tr>
+</tbody>
+</table>
 </section>
-<section id="cosa-non-è-garantito" class="level3">
-<h3 class="anchored" data-anchor-id="cosa-non-è-garantito">2.4 Cosa non è garantito</h3>
-<p>La connettività è ortogonale a seme e colore per costruzione deliberata — nessun seme domina un’altra dimensione dell’annotazione. Il valore ordinale, invece, presenta la texture descritta sopra. Tenerla a mente evita sorprese durante il playtesting.</p>
+<section id="quando-una-carta-lascia-il-mazzo" class="level3">
+<h3 class="anchored" data-anchor-id="quando-una-carta-lascia-il-mazzo">2.4 Quando una carta lascia il mazzo</h3>
+<p>Supponi che un ○ primario attivi un evento. Sei delle sette carte che lo portano hanno almeno tre aperture. Nessuna è di cuori. Se piazzi il 3♦ e la Q♦ sulla mappa prima di mescolare, la probabilità di un evento alla prima pesca scende da 7/52 a 5/50. Entrambe le carte hanno quattro uscite. Mappa ed eventi attingono alle stesse risorse.</p>
+<p>Prova a offrire la scelta tra spendere il 3♦ per risolvere una difficoltà e piazzarlo per collegare due stanze. Gioca prima a nord fisso, poi consenti rotazioni di 180°. Conta le carte inutilizzabili e le stanze raggiungibili nei due casi. Su una griglia rettangolare un quarto di giro cambia l’ingombro della carta. Decidi come gestirlo prima di consentirlo.</p>
+<p>Inizia con due informazioni per decisione. Prova mani di tre, cinque, sette e nove carte aperte nei due sensi. Conta quante volte i giocatori devono riordinare le carte o consultare la legenda. Introduci un’altra informazione solo se modifica una scelta.</p>
 </section>
 </section>
 <section id="i-tre-assi-ereditati" class="level2">
@@ -570,7 +690,7 @@ ul.task-list li input[type="checkbox"] {
 <h3 class="anchored" data-anchor-id="gioco-di-carte-puro">7.1 Gioco di carte puro</h3>
 <p><strong>Profilo Base.</strong> Le carte restano in mano o vengono posate come azione (non come griglia). Il sistema spaziale è inattivo o marginale. Il nucleo del gioco è la gestione della mano e la risoluzione delle carte giocate.</p>
 <p>DECK# aggiunge: due livelli semantici per carta (primario + modificatore), più i tre assi ereditati. È possibile costruire giochi con meccaniche di drafting, combo, o narrativa emergente senza mai posare una carta sul tavolo in modalità tile.</p>
-<p><strong>Tensione produttiva:</strong> il bilanciamento dei glifi garantisce equità di distribuzione. Un gioco di carte che sfrutta questo avrà meno problemi di “mazzo rotto” rispetto a un sistema custom.</p>
+<p>Prova a far segnare punti a una coppia invece che a un singolo glifo. Controlla quante volte può comparire.</p>
 </section>
 <section id="griglia-tattica-e-dungeon-crawler" class="level3">
 <h3 class="anchored" data-anchor-id="griglia-tattica-e-dungeon-crawler">7.2 Griglia tattica e dungeon crawler</h3>
@@ -592,11 +712,194 @@ ul.task-list li input[type="checkbox"] {
 <section id="multiplayer-asimmetrico" class="level3">
 <h3 class="anchored" data-anchor-id="multiplayer-asimmetrico">7.4 Multiplayer asimmetrico</h3>
 <p><strong>Profilo Base o Esteso.</strong> Giocatori con ruoli, risorse o capacità diverse. DECK# supporta l’asimmetria attraverso la mappatura degli assi: il colore (rosso/nero) è l’asse più naturale per differenziare fazioni. Il seme può aggiungere un secondo livello di differenziazione intra-fazione.</p>
-<p><strong>Attenzione:</strong> in un gioco asimmetrico, la distribuzione bilanciata dei glifi è una risorsa equa per tutti i giocatori. Se un giocatore ha accesso solo a un sottoinsieme del mazzo (per seme o colore), la distribuzione dei glifi in quel sottoinsieme non è più garantita uguale. Vale la pena verificare le distribuzioni parziali durante la progettazione.</p>
+<p>Conta le carte che ogni fazione può effettivamente pescare. I cuori non hanno ○ primari e i quadri comprendono tre delle quattro carte completamente aperte.</p>
+</section>
+</section>
+<section id="proprietà-emergenti-del-mazzo" class="level2">
+<h2 class="anchored" data-anchor-id="proprietà-emergenti-del-mazzo">8. Proprietà emergenti del mazzo</h2>
+<p>Hai in mano il 3♦ e l’A♠. Entrambi possono prolungare un passaggio che entra da nord. L’asso lo chiude. Il tre apre altre tre strade, ma porta anche un ○. Se quel cerchio fa scattare una complicazione, quale carta giochi?</p>
+<p>Le prove che seguono isolano tre decisioni di chi progetta il gioco. Dove si può piazzare una carta? Quanta scelta ha chi gioca? Quando si attiva un simbolo? Per ogni prova il simulatore ha mescolato 100.000 volte le 52 carte ordinarie, pescando senza reinserimento e reintegrando la mano dopo ogni giocata. Un passaggio richiede che entrambi i lati a contatto siano aperti.</p>
+<section id="fin-dove-si-arriva" class="level3">
+<h3 class="anchored" data-anchor-id="fin-dove-si-arriva">8.1 Fin dove si arriva?</h3>
+<p>Riempi una griglia 4 × 4 per righe, partendo dall’alto a sinistra. Scegli la mossa che crea più collegamenti con le carte già in gioco. La tabella riporta le medie. La colonna Ingresso conta la carta iniziale e tutte quelle raggiungibili da lì. La colonna Massima conta le carte della più grande area connessa, ovunque si trovi.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Mano</th>
+<th style="text-align: right;">Rotazione</th>
+<th style="text-align: right;">Passaggi</th>
+<th style="text-align: right;">Ingresso</th>
+<th style="text-align: right;">Massima</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td style="text-align: right;">0°</td>
+<td style="text-align: right;">6,95</td>
+<td style="text-align: right;">2,31</td>
+<td style="text-align: right;">4,79</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td style="text-align: right;">180°</td>
+<td style="text-align: right;">8,46</td>
+<td style="text-align: right;">3,24</td>
+<td style="text-align: right;">5,68</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td style="text-align: right;">0°</td>
+<td style="text-align: right;">11,01</td>
+<td style="text-align: right;">5,71</td>
+<td style="text-align: right;">8,33</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td style="text-align: right;">180°</td>
+<td style="text-align: right;">10,99</td>
+<td style="text-align: right;">5,33</td>
+<td style="text-align: right;">8,17</td>
+</tr>
+</tbody>
+</table>
+<p>Con cinque carte e nord fisso, meno di una mappa su cento collegava tutti e sedici i luoghi. Funziona per un gioco in cui si ricostruiscono strade. Se ogni stanza deve essere raggiungibile, cambia la regola di piazzamento.</p>
+</section>
+<section id="espandere-la-mappa" class="level3">
+<h3 class="anchored" data-anchor-id="espandere-la-mappa">8.2 Espandere la mappa</h3>
+<p>Parti da una carta casuale. Scegli un’uscita libera e piazza nella casella adiacente una carta con l’apertura corrispondente. Gli altri lati a contatto possono essere chiusi. Fermati a sedici carte o quando esaurisci le mosse legali. Non puoi scartare. La percentuale indica quante prove raggiungono sedici carte, inclusa quella iniziale.</p>
+<p>La scelta casuale sorteggia una combinazione valida di uscita, carta e orientamento. L’alternativa privilegia la carta che offre più aperture verso caselle vuote. Risolvi le parità a sorte.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Mano</th>
+<th style="text-align: right;">Scelta</th>
+<th style="text-align: right;">Rotazione</th>
+<th style="text-align: right;">Arriva a 16</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td style="text-align: right;">Casuale</td>
+<td style="text-align: right;">0°</td>
+<td style="text-align: right;">12,20%</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td style="text-align: right;">Casuale</td>
+<td style="text-align: right;">180°</td>
+<td style="text-align: right;">31,36%</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td style="text-align: right;">Casuale</td>
+<td style="text-align: right;">0°</td>
+<td style="text-align: right;">73,80%</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td style="text-align: right;">Casuale</td>
+<td style="text-align: right;">180°</td>
+<td style="text-align: right;">69,70%</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td style="text-align: right;">Casuale</td>
+<td style="text-align: right;">Se bloccati</td>
+<td style="text-align: right;">77,66%</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td style="text-align: right;">Più uscite</td>
+<td style="text-align: right;">0°</td>
+<td style="text-align: right;">90,70%</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td style="text-align: right;">Più uscite</td>
+<td style="text-align: right;">180°</td>
+<td style="text-align: right;">95,38%</td>
+</tr>
+</tbody>
+</table>
+<p>Permettere il mezzo giro cambia le mosse che entrano nel sorteggio. Per questo la scelta casuale può dare risultati peggiori quando aumentano le opzioni. Chi gioca può comunque ignorare le mosse aggiuntive. Prova a consentire la rotazione solo quando nessuna carta si incastra nel verso originale.</p>
+</section>
+<section id="quante-carte-in-mano" class="level3">
+<h3 class="anchored" data-anchor-id="quante-carte-in-mano">8.3 Quante carte in mano?</h3>
+<p>Mantieni il mezzo giro e privilegia le aperture verso spazi liberi. Quante mappe arrivano a otto carte? Quante a sedici?</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Carte in mano</th>
+<th style="text-align: right;">Almeno 8</th>
+<th style="text-align: right;">Tutte e 16</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2</td>
+<td style="text-align: right;">76,24%</td>
+<td style="text-align: right;">62,00%</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td style="text-align: right;">89,22%</td>
+<td style="text-align: right;">79,37%</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td style="text-align: right;">95,48%</td>
+<td style="text-align: right;">89,66%</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td style="text-align: right;">98,28%</td>
+<td style="text-align: right;">95,38%</td>
+</tr>
+</tbody>
+</table>
+<p>Prova a partire da tre carte. Se la partita si blocca prima della prima scelta significativa, aggiungine una quarta. Annota il motivo dell’arresto. Una mappa senza uscite e una mano senza carte compatibili richiedono rimedi diversi. Ripescare aiuta solo nel secondo caso.</p>
+</section>
+<section id="chi-controlla-gli-eventi" class="level3">
+<h3 class="anchored" data-anchor-id="chi-controlla-gli-eventi">8.4 Chi controlla gli eventi?</h3>
+<p>Metti da parte la mappa. Gioca dodici carte da una mano di cinque. Ogni ○ primario attiva un evento quando giochi la carta. Sei dei sette cerchi hanno almeno tre lati aperti. Confronta la scelta casuale con quella della carta più aperta o più chiusa.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Scelta</th>
+<th style="text-align: right;">Eventi medi</th>
+<th style="text-align: right;">Nessun evento</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Casuale</td>
+<td style="text-align: right;">1,61</td>
+<td style="text-align: right;">13,89%</td>
+</tr>
+<tr class="even">
+<td>Più aperture</td>
+<td style="text-align: right;">1,92</td>
+<td style="text-align: right;">8,45%</td>
+</tr>
+<tr class="odd">
+<td>Meno aperture</td>
+<td style="text-align: right;">0,86</td>
+<td style="text-align: right;">37,60%</td>
+</tr>
+</tbody>
+</table>
+<p>Dopo dodici giocate e dodici reintegri, a parità di ordine del mazzo, ogni strategia ha visto le stesse diciassette carte. Cambiano le cinque rimaste in mano. Attiva gli eventi alla giocata per consentire di rimandarli, alla pesca per togliere questa possibilità.</p>
+</section>
+<section id="come-leggere-i-risultati" class="level3">
+<h3 class="anchored" data-anchor-id="come-leggere-i-risultati">8.5 Come leggere i risultati</h3>
+<p>Le cifre descrivono queste procedure. Non prevedono il comportamento delle persone al tavolo. Per ogni percentuale il margine di errore dovuto al campionamento è al massimo di circa 0,31 punti percentuali al 95%. Un test di permutazione tra glifo primario e numero di aperture ha dato p = 0,130. Questo dato non dimostra l’indipendenza. Conta le combinazioni che il tuo gioco usa davvero.</p>
+<p><a href="https://github.com/zeruhur/decksharp/tree/main/analysis">Simulatore, metodo e risultati</a> · DECK# 0.8.0 · seed 20261230.</p>
 </section>
 </section>
 <section id="checklist-del-designer" class="level2">
-<h2 class="anchored" data-anchor-id="checklist-del-designer">8. Checklist del designer</h2>
+<h2 class="anchored" data-anchor-id="checklist-del-designer">9. Checklist del designer</h2>
 <p>Ogni gioco costruito su DECK# richiede che il designer specifichi esplicitamente i seguenti elementi. Questa checklist estende la sezione 11 della specifica con domande orientate al design.</p>
 <section id="assi-ereditati" class="level3">
 <h3 class="anchored" data-anchor-id="assi-ereditati">Assi ereditati</h3>
@@ -637,11 +940,13 @@ ul.task-list li input[type="checkbox"] {
 <li><label><input type="checkbox">Quante dimensioni informative deve decodificare il giocatore per leggere una carta? Questo carico è sostenibile?</label></li>
 <li><label><input type="checkbox">La distribuzione bilanciata dei glifi è un asset per il gioco o crea un problema da gestire?</label></li>
 <li><label><input type="checkbox">Se il gioco usa un sottoinsieme del mazzo (per seme, colore o valore), la distribuzione dei glifi in quel sottoinsieme è stata verificata?</label></li>
+<li><label><input type="checkbox">Cosa succede se la mappa esaurisce le uscite? E se è bloccata solo la mano?</label></li>
+<li><label><input type="checkbox">Gli eventi si attivano alla pesca o alla giocata?</label></li>
 </ul>
 <hr>
 <p>DECK#</p>
 <p>© 2026 Roberto Bisceglie</p>
-<p>This work is licensed under Creative Commons Attribution-ShareAlike 4.0 International. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/4.0/</p>
+<p>Opera distribuita con licenza <a href="https://creativecommons.org/licenses/by/4.0/deed.it">Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0)</a>.</p>
 
 
 </section>
@@ -649,36 +954,73 @@ ul.task-list li input[type="checkbox"] {
 
 </main> <!-- /main -->
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-  var sidebar = document.getElementById("quarto-margin-sidebar");
-  var formats = document.querySelector(".quarto-alternate-formats");
-  if (sidebar && formats) {
-    sidebar.insertBefore(formats, sidebar.firstChild);
-  }
-
-  // Rename "Typst" label to "PDF"
-  document.querySelectorAll(".quarto-alternate-formats a").forEach(function (a) {
-    a.childNodes.forEach(function (node) {
-      if (node.nodeType === Node.TEXT_NODE && node.textContent.trim() === "Typst") {
-        node.textContent = "PDF";
-      }
-    });
+document.addEventListener("DOMContentLoaded", () => {
+  const formats = document.querySelector(".quarto-alternate-formats");
+  const title = document.querySelector("main #title-block-header");
+  if (!formats || !title) return;
+  const it = document.documentElement.lang.startsWith("it");
+  const bar = document.createElement("nav");
+  bar.className = "ds-download";
+  bar.setAttribute("aria-label", it ? "Scarica" : "Downloads");
+  formats.querySelectorAll("a[href]").forEach(link => {
+    const ext = link.pathname.split(".").pop().toUpperCase();
+    link.textContent = ext === "MD" ? "Markdown" : ext;
+    bar.append(link);
   });
+  if (bar.childElementCount) {
+    title.after(bar);
+    formats.remove();
+  }
 });
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Attiva/disattiva la modalità oscura");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Attiva/disattiva la modalità oscura");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -757,7 +1099,8 @@ document.addEventListener("DOMContentLoaded", function () {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -766,8 +1109,69 @@ document.addEventListener("DOMContentLoaded", function () {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -781,6 +1185,7 @@ document.addEventListener("DOMContentLoaded", function () {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -943,44 +1348,54 @@ document.addEventListener("DOMContentLoaded", function () {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1078,6 +1493,9 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Codice scorrevole","output":"Uscita scorrevole"};
   </script>
 </div> <!-- /content -->
 <footer class="footer">

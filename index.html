@@ -2,21 +2,24 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="An open-source standardized annotation system for regular playing cards">
+<meta name="description" content="Turn a standard deck into a game design kit with two markers. Explore all 54 cards or print your own deck.">
 
-<title>DECK# — Layered Card Annotation System – DECK#</title>
+<title>An open system for playing cards – DECK#</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -37,18 +40,19 @@ ul.task-list li input[type="checkbox"] {
 <link href="./docs/assets/logo.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-421f92b7efeafb8936a62dbbb3c9442a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-1afb3e959ab81541f25277dd6a6313c8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-421f92b7efeafb8936a62dbbb3c9442a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-3912cff4292e0279916a8aa7e1c6234d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-0dad887ad2ba88be73516e85ac76d93a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-3912cff4292e0279916a8aa7e1c6234d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -81,9 +85,19 @@ ul.task-list li input[type="checkbox"] {
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&amp;family=Montserrat:wght@400;600;700;900&amp;display=swap" rel="stylesheet">
 
 
+<meta property="og:title" content="An open system for playing cards">
+<meta property="og:description" content="Turn a standard deck into a game design kit with two markers. Explore all 54 cards or print your own deck.">
+<meta property="og:image" content="https://zeruhur.github.io/decksharp/assets/decksharp.png">
+<meta property="og:site_name" content="DECK#">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta name="twitter:title" content="An open system for playing cards">
+<meta name="twitter:description" content="Turn a standard deck into a game design kit with two markers. Explore all 54 cards or print your own deck.">
+<meta name="twitter:image" content="https://zeruhur.github.io/decksharp/assets/decksharp.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -106,6 +120,7 @@ ul.task-list li input[type="checkbox"] {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -135,13 +150,19 @@ ul.task-list li input[type="checkbox"] {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -235,6 +256,7 @@ ul.task-list li input[type="checkbox"] {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -249,15 +271,18 @@ ul.task-list li input[type="checkbox"] {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./docs/assets/logo.svg" alt="" class="navbar-logo light-content">
+    <img src="./docs/assets/logo.svg" alt="" class="navbar-logo dark-content">
+    </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">DECK#</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -265,6 +290,10 @@ ul.task-list li input[type="checkbox"] {
   <li class="nav-item">
     <a class="nav-link active" href="./index.html" aria-current="page"> 
 <span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./games.html"> 
+<span class="menu-text">Games</span></a>
   </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-english" role="link" data-bs-toggle="dropdown" aria-expanded="false">
@@ -294,6 +323,14 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">Italiano</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-italiano">    
+        <li>
+    <a class="dropdown-item" href="./italiano.html">
+ <span class="dropdown-text">DECK# in italiano</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./giochi.html">
+ <span class="dropdown-text">Giochi</span></a>
+  </li>  
         <li>
     <a class="dropdown-item" href="./docs/it/decksharp_specs.html">
  <span class="dropdown-text">Specifiche</span></a>
@@ -326,8 +363,9 @@ ul.task-list li input[type="checkbox"] {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -337,101 +375,137 @@ ul.task-list li input[type="checkbox"] {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content column-page" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content page-columns page-full column-page" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">DECK<span>#</span></h1></header>
 
 
 
 
 
-<div class="text-center py-5">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="docs/assets/logo.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="DECK# Logo" width="120"></p>
-</figure>
+<div class="ds page-columns page-full" lang="en">
+<div class="ds-top"><span>v0.8.0 &nbsp; / &nbsp; Draft</span>
+<a lang="it" href="italiano.html">Italiano ↗</a></div>
+<div class="ds-hero">
+<div class="ds-copy">
+
+<h2 class="anchored">One deck. Two markers.<br>Your rules.</h2>
+<p>Add seven simple symbols and a few lines to ordinary playing cards. Play them from your hand or lay them down to build a map. You decide what the symbols mean.</p>
+<div class="ds-actions"><a href="Decksharp-A4.pdf">↓ &nbsp; Print the deck · A4 PDF</a>
+<a href="docs/en/decksharp_annotation_guide.html">Mark it by hand →</a></div>
+<small>A4 · 100% · Duplex on the long edge · 6 sheets</small>
+<p class="ds-files"><a href="Decksharp-Faces.pdf">Faces only</a> · <a href="Decksharp-Back.pdf">Backs × 6</a> · <a href="decksharp_matrix.csv" download="">Matrix CSV</a></p>
 </div>
-<section id="deck" class="level1">
-<h1><span style="color: var(--bs-body-color); font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 4rem;">DECK#</span></h1>
-<p><strong>A layered annotation protocol for standard playing card decks</strong> <em>Un protocollo di annotazione stratificata per mazzi di carte standard</em></p>
-<p><code>version 0.7.0 · draft · CC BY 4.0</code></p>
-<p><a href="decksharp_nandeck.pdf" class="btn btn-outline-primary mt-3">Download Print Deck (PDF)</a></p>
+<section class="ds-table" aria-label="Card viewer">
+<div class="ds-controls" hidden="">
+<button id="prev-card" aria-label="Previous card">←</button>
+<select id="choose-card" aria-label="Choose a card"></select>
+<button id="next-card" aria-label="Next card">→</button>
+</div>
+<div id="ds-face" aria-hidden="true"></div>
+<div id="ds-caption" aria-live="polite">The five of hearts has three open edges. The black line on the left marks a wall.</div>
+<div class="ds-tip">A black line marks a wall. The bottom-right dot shows which way is up.</div>
+<script id="ds-data" type="application/json">[["A","♥","N+W","—","•"],["2","♥","S","□","+"],["3","♥","S+W","×","△"],["4","♥","W","△","+"],["5","♥","N+S+E","□","△"],["6","♥","N+S","—","•"],["7","♥","E+W","+","—"],["8","♥","E+W","•","—"],["9","♥","S+W","×","○"],["10","♥","N+S+W","•","+"],["J","♥","N","+","□"],["Q","♥","W","•","△"],["K","♥","N+E","△","•"],["A","♦","E","+","○"],["2","♦","N+E","×","×"],["3","♦","N+S+E+W","○","+"],["4","♦","N+S+W","○","□"],["5","♦","N","□","•"],["6","♦","E+W","×","×"],["7","♦","S","+","—"],["8","♦","N+S+E+W","—","×"],["9","♦","S+E","□","—"],["10","♦","N+S","—","×"],["J","♦","N+S","△","•"],["Q","♦","N+S+E+W","○","—"],["K","♦","S+E+W","•","□"],["A","♣","S","△","•"],["2","♣","E+W","□","•"],["3","♣","N+S+E","•","△"],["4","♣","S+E","—","×"],["5","♣","N","□","+"],["6","♣","E","+","○"],["7","♣","N+E+W","+","○"],["8","♣","N+E+W","□","+"],["9","♣","S+E+W","○","□"],["10","♣","S+E+W","—","○"],["J","♣","N+W","•","□"],["Q","♣","N+E+W","△","—"],["K","♣","N+S+E","×","+"],["A","♠","N","—","—"],["2","♠","W","×","+"],["3","♠","E","○","□"],["4","♠","N+S+W","+","×"],["5","♠","S","×","□"],["6","♠","E","•","△"],["7","♠","N+S+E","○","×"],["8","♠","N+E+W","•","△"],["9","♠","S+E+W","△","○"],["10","♠","N+S","△","—"],["J","♠","W","+","•"],["Q","♠","N+S+W","○","○"],["K","♠","N+S+E+W","—","△"],["Joker","—","—","—","—"],["Joker","—","—","—","—"]]</script>
+<script src="assets/deck.js" defer=""></script>
 </section>
 </div>
-<hr>
-<div class="grid gap-4 py-4">
-<div class="g-col-12 g-col-md-6">
-<section id="english" class="level3 card p-4 h-100 shadow-sm">
-<h3 class="anchored" data-anchor-id="english">English</h3>
-<p>A standardized open-source system for annotating a standard 52+2 deck with two permanent markers, enabling complex board games from materials available anywhere.</p>
-<p><a href="docs/en/decksharp_specs.html" class="btn btn-primary mt-2 me-2">Specification</a> <a href="docs/en/decksharp_annotation_guide.html" class="btn btn-outline-secondary mt-2 me-2">Annotation Guide</a> <a href="docs/en/decksharp_design_guide.html" class="btn btn-outline-secondary mt-2 me-2">Design Guide</a> <a href="docs/en/decksharp_notes.html" class="btn btn-outline-secondary mt-2">Design Notes</a></p>
-</section>
+<aside class="ds-play">
+<small>01 — 06 &nbsp; / &nbsp; Playtest 0.1</small>
+<h2 class="anchored">Six games for one deck</h2>
+<p>Start with a blackout in Night Shift, tell a story together or challenge the table to a game of Sevenfold.</p>
+<div class="ds-actions"><a href="games.html">Explore all six games →</a><a href="Night-Shift.pdf">Night Shift · PDF ↓</a></div>
+</aside>
+<h2 class="ds-heading anchored">Using DECK#</h2>
+<div class="ds-links">
+<a href="docs/en/decksharp_annotation_guide.html">
+<small>01 &nbsp; / &nbsp; Annotation guide</small>
+<strong>Mark your deck ↗</strong>
+<span>Work through the cards in batches, one marker at a time.</span></a>
+<a href="docs/en/decksharp_specs.html">
+<small>02 &nbsp; / &nbsp; Specification</small>
+<strong>Check a symbol ↗</strong>
+<span>Look up the seven glyphs, card zones and full matrix in §13.</span></a>
+<a href="docs/en/decksharp_design_guide.html">
+<small>03 &nbsp; / &nbsp; Design guide</small>
+<strong>Invent a game ↗</strong>
+<span>Decide what each mark means in your game and when a card becomes a tile.</span></a>
+<a href="docs/en/decksharp_notes.html">
+<small>04 &nbsp; / &nbsp; Design notes</small>
+<strong>Explore the choices ↗</strong>
+<span>Trace the decisions behind the current draft.</span></a>
 </div>
-<div class="g-col-12 g-col-md-6">
-<section id="italiano" class="level3 card p-4 h-100 shadow-sm">
-<h3 class="anchored" data-anchor-id="italiano">Italiano</h3>
-<p>Un sistema open source standardizzato per annotare un mazzo standard 52+2 con due pennarelli permanenti, per costruire giochi da tavolo complessi con materiali reperibili ovunque.</p>
-<p><a href="docs/it/decksharp_specs.html" class="btn btn-primary mt-2 me-2">Specifiche</a> <a href="docs/it/decksharp_guida_annotazione.html" class="btn btn-outline-secondary mt-2 me-2">Guida all’Annotazione</a> <a href="docs/it/decksharp_guida_design.html" class="btn btn-outline-secondary mt-2 me-2">Guida al Design</a> <a href="docs/it/decksharp_notes.html" class="btn btn-outline-secondary mt-2">Note di Design</a></p>
-</section>
-</div>
-</div>
-<hr>
-<section id="what-is-deck" class="level2">
-<h2 class="anchored" data-anchor-id="what-is-deck">What is DECK#?</h2>
-<p>DECK# is a layered annotation protocol for a standard playing card deck (52 + 2 Jokers). Its purpose is to allow anyone to build and play complex board games using materials available anywhere, at minimal cost: a standard French-suited deck and two permanent markers.</p>
-<p>Inspired by <strong>Piecepack</strong> (James Kyle, 2000), DECK# is an open system that defines a shared graphic vocabulary — 7 geometric glyphs, spatial zones, and connectivity markers — without prescribing game mechanics or semantics. Games built on DECK# assign their own meanings to this vocabulary.</p>
-<p>DECK# is <strong>language-agnostic</strong>: the entire graphic vocabulary consists of geometric glyphs and Arabic numerals. No text is necessary or permitted in annotations.</p>
-<div class="grid gap-3 mt-3">
-<div class="g-col-12 g-col-md-4">
-<div class="card p-3 shadow-sm">
-<p><strong>7 primary glyphs</strong> <code>—  •  +  ×  △  ○  □</code> Fixed vocabulary, open semantics.</p>
-</div>
-</div>
-<div class="g-col-12 g-col-md-4">
-<div class="card p-3 shadow-sm">
-<p><strong>2 markers only</strong> Black and red permanent ink. Color is derived, never a free choice.</p>
-</div>
-</div>
-<div class="g-col-12 g-col-md-4">
-<div class="card p-3 shadow-sm">
-<p><strong>Two profiles</strong> Base (hand-held cards) and Extended (grid/tactical tiles).</p>
-</div>
-</div>
+<p class="ds-end">Inspired by Piecepack, DECK# gives game designers a shared set of components. Mark the deck once and reuse it across games. <a href="docs/about.html">About the project →</a></p>
 </div>
 
 
-</section>
 
 </main> <!-- /main -->
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-  var sidebar = document.getElementById("quarto-margin-sidebar");
-  var formats = document.querySelector(".quarto-alternate-formats");
-  if (sidebar && formats) {
-    sidebar.insertBefore(formats, sidebar.firstChild);
-  }
-
-  // Rename "Typst" label to "PDF"
-  document.querySelectorAll(".quarto-alternate-formats a").forEach(function (a) {
-    a.childNodes.forEach(function (node) {
-      if (node.nodeType === Node.TEXT_NODE && node.textContent.trim() === "Typst") {
-        node.textContent = "PDF";
-      }
-    });
+document.addEventListener("DOMContentLoaded", () => {
+  const formats = document.querySelector(".quarto-alternate-formats");
+  const title = document.querySelector("main #title-block-header");
+  if (!formats || !title) return;
+  const it = document.documentElement.lang.startsWith("it");
+  const bar = document.createElement("nav");
+  bar.className = "ds-download";
+  bar.setAttribute("aria-label", it ? "Scarica" : "Downloads");
+  formats.querySelectorAll("a[href]").forEach(link => {
+    const ext = link.pathname.split(".").pop().toUpperCase();
+    link.textContent = ext === "MD" ? "Markdown" : ext;
+    bar.append(link);
   });
+  if (bar.childElementCount) {
+    title.after(bar);
+    formats.remove();
+  }
 });
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -510,7 +584,8 @@ document.addEventListener("DOMContentLoaded", function () {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -519,8 +594,69 @@ document.addEventListener("DOMContentLoaded", function () {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -534,6 +670,7 @@ document.addEventListener("DOMContentLoaded", function () {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -696,44 +833,54 @@ document.addEventListener("DOMContentLoaded", function () {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -831,6 +978,9 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <footer class="footer">

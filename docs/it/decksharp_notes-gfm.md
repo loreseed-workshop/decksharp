@@ -1,20 +1,20 @@
 # Note di Design DECK#
 Roberto Bisceglie
-2026-07-01
+2026-12-30
 
-version: 0.7.0 · documento interno
+version: 0.8.0 · documento interno
 
 ------------------------------------------------------------------------
 
 ## DC-01 — Nome del sistema: DECK
 
 **Decisione:** il sistema si chiama DECK#. **Alternativa considerata:**
-Deckpack. **Motivazione:** DECK# (dal greco: lingua, vocabolario)
-riflette la natura del sistema — un vocabolario condiviso per comunicare
-informazioni meccaniche. È agnostico alla lingua pur essendo un nome non
-neutro, il che è appropriato: il nome è un’etichetta meta, non un
-componente del sistema. Deckpack resta valido per eventuali edizioni
-fisiche o derivati commerciali.
+Deckpack. **Motivazione:** DECK# riflette la natura del sistema — un
+vocabolario condiviso per comunicare informazioni meccaniche. È
+agnostico alla lingua pur essendo un nome non neutro, il che è
+appropriato: il nome è un’etichetta meta, non un componente del sistema.
+Deckpack resta valido per eventuali edizioni fisiche o derivati
+commerciali.
 
 ------------------------------------------------------------------------
 
@@ -82,16 +82,8 @@ nella matrice.
 ## DC-07 — Dorso: eccezione per marcatori di quadrante
 
 **Decisione originale (v0.1–v0.5):** dorso escluso dall’annotazione.
-**Decisione aggiornata (v0.6):** il dorso delle 52 carte regolari riceve
-esclusivamente i marcatori di quadrante. Due varianti ammesse: minima
-(quattro segmenti corti ai punti medi) o estesa (croce completa `+`). La
-scelta è lasciata a chi annota. I Jolly non ricevono marcatori di
-quadrante nemmeno sul dorso. **Motivazione dell’eccezione:** i marcatori
-di quadrante sono identici su tutte le 52 carte regolari — non rivelano
-nessuna informazione differenziale. La motivazione originale (preservare
-l’anonimità per fog-of-war) non si applica a marcatori uniformi. Il
-beneficio è eliminare la coesistenza con il glifo primario in zona S
-(DA-01 / DC-21, ora superate).
+**Decisione attuale (DC-11).** Tutti i 54 dorsi portano gli stessi
+marcatori. Lo spostamento sul dorso lascia libero il glifo primario.
 
 ------------------------------------------------------------------------
 
@@ -100,10 +92,8 @@ beneficio è eliminare la coesistenza con il glifo primario in zona S
 **Decisione:** polo nord = lato con indice NW canonico. Punto in SE come
 marcatore di orientamento. **Problema:** le carte hanno simmetria
 verticale per motivi ergonomici. Con elementi spaziali, va rotta
-esplicitamente. **Motivazione:** il punto in SE è la soluzione meno
-invasiva — non copre nulla, è asimmetrico, richiede un tratto. Una
-freccia fissa avrebbe introdotto semantica spaziale anche per giochi
-senza orientamento.
+esplicitamente. Un punto è sufficiente. Se l’indice occupa l’angolo,
+sposta il punto verso l’interno.
 
 ------------------------------------------------------------------------
 
@@ -112,10 +102,8 @@ senza orientamento.
 **Decisione:** annotazioni in due posizioni speculari — glifo primario
 in zona S con speculare in N; modificatore in angolo NE con speculare in
 SW. Vedi DC-18 per le zone specifiche. **Fonte:** cardpack-spec v0.2.0
-(zone aggiornate in DC-18). **Motivazione:** convenzione ergonomica
-standard dei mazzi — gli indici sono già duplicati e ruotati per la
-stessa ragione. Garantisce leggibilità a ventaglio senza regole
-aggiuntive.
+(zone aggiornate in DC-18). La rotazione conserva l’ordine di lettura.
+La visibilità dipende dall’apertura del ventaglio.
 
 ------------------------------------------------------------------------
 
@@ -123,11 +111,11 @@ aggiuntive.
 
 **Decisione:** presenti sul **dorso** delle 52 carte regolari
 (migrazione dal recto in v0.6, vedi DC-07 rev.). Due varianti: minima
-(quattro segmenti corti) o estesa (croce `+`). Assenti sui Jolly.
-**Fonte:** cardpack-spec v0.2.0 (universalità stabilita in DC-17;
-migrazione al dorso in DC-07 rev. v0.6). **Motivazione:** sul recto i
-segmenti corti erano necessari per evitare di coprire i pip. Sul dorso
-la variante estesa (croce completa) diventa praticabile senza
+(quattro segmenti corti) o estesa (croce `+`). La regola vale anche per
+i due Jolly. **Fonte:** cardpack-spec v0.2.0 (universalità stabilita in
+DC-17; migrazione al dorso in DC-07 rev. v0.6). **Motivazione:** sul
+recto i segmenti corti erano necessari per evitare di coprire i pip. Sul
+dorso la variante estesa (croce completa) diventa praticabile senza
 interferenze.
 
 **Revisione v0.7.1 (2026-05-13):** estesi anche ai Jolly sul dorso. Vedi
@@ -137,11 +125,10 @@ DC-11 rev. per la motivazione.
 
 ## DC-11 — Jolly come variabili non istanziate
 
-**Decisione:** i Jolly ricevono solo il punto SE (polo nord). Nessun
-glifo primario, nessun modificatore, nessun marcatore di connettività,
-nessun marcatore di quadrante. **Alternativa scartata:** asterisco fisso
-in cardpack-spec v0.2.0. **Motivazione:** l’asterisco trasforma i Jolly
-in un ruolo funzionale specifico prima che un gioco li usi. Un sistema
+**Decisione:** i Jolly portano solo il punto SE sul recto e i quadranti
+comuni sul dorso. **Alternativa scartata:** asterisco fisso in
+cardpack-spec v0.2.0. **Motivazione:** l’asterisco trasforma i Jolly in
+un ruolo funzionale specifico prima che un gioco li usi. Un sistema
 aperto lascia i Jolly come superfici neutre. La loro assenza dagli assi
 ereditati è già sufficiente a distinguerli.
 
@@ -205,21 +192,20 @@ annotazione. La semantica è un’operazione di lettura, non di scrittura.
 (pattern di bordi aperti tra 15 configurazioni), Primario (glifo in zona
 S), Modificatore (glifo in angolo NE). Gerarchia posizionale, non
 semantica: Primario + Modificatore identici (es. ×/×) sono combinazioni
-legittime. **Motivazione:** tre dimensioni indipendenti creano uno
-spazio combinatorio (15 × 7 × 7 = 735 configurazioni teoriche) molto più
-ricco dei 52 slot necessari, garantendo libertà di design nella
-distribuzione.
+legittime. **Motivazione:** tre dimensioni creano uno spazio
+combinatorio (15 × 7 × 7 = 735 configurazioni teoriche) molto più ricco
+dei 52 slot necessari, garantendo libertà di design nella distribuzione.
 
 ------------------------------------------------------------------------
 
 ## DC-17 — Marcatori di quadrante universali
 
 **Decisione:** i marcatori di quadrante sono presenti su tutte le 52
-carte regolari. Assenti sui Jolly. **Alternativa scartata:** presenza
-variabile come dimensione della matrice. **Motivazione:** la capacità
-spaziale uniforme semplifica l’annotazione e sposta la gestione della
-capacità al gioco, che può ignorarla, usarla parzialmente o sfruttarla
-integralmente.
+carte regolari. La regola vale anche per i due Jolly. **Alternativa
+scartata:** presenza variabile come dimensione della matrice.
+**Motivazione:** la capacità spaziale uniforme semplifica l’annotazione
+e sposta la gestione della capacità al gioco, che può ignorarla, usarla
+parzialmente o sfruttarla integralmente.
 
 ------------------------------------------------------------------------
 
@@ -228,23 +214,17 @@ integralmente.
 **Decisione:** glifo primario in zona S (interno, bordo medio inferiore)
 con speculare in N; modificatore in angolo NE con speculare in SW.
 Centro non occupato da annotazioni DECK#. **Alternativa scartata:**
-primario al centro (bloccato dai pip sulle carte numerali).
-**Motivazione:** zona S è visibile quando le carte sono tenute a
-ventaglio; è pulita e separata dai pip per tutte le carte. NE è il
-secondo angolo più visibile. Il centro resta leggibile per i pip e
-disponibile come spazio visivo neutro.
+primario al centro (bloccato dai pip sulle carte numerali). La rotazione
+conserva l’ordine di lettura. La visibilità dipende dall’apertura del
+ventaglio.
 
 ------------------------------------------------------------------------
 
 ## DC-19 — Matrice di annotazione come artefatto di design
 
-**Decisione:** la distribuzione di connettività e glifi sulle 52 carte è
-un artefatto authored, ortogonale a valore/seme/colore per costruzione
-deliberata. Non esiste formula algoritmica che colleghi proprietà del
-substrato all’annotazione strutturale. **Motivazione:** l’ortogonalità
-per formula richiederebbe di usare valore/seme come indice,
-re-encodandoli implicitamente. L’ortogonalità per design è più robusta:
-nessuna correlazione sistematica, varietà topologica controllata.
+Il CSV fissa le 52 assegnazioni. Le frequenze sono controllate sul mazzo
+completo. Seme, valore, aperture e glifi possono essere correlati. Vedi
+la guida al design, §2.
 
 ------------------------------------------------------------------------
 
@@ -295,11 +275,8 @@ definizione. Il prerequisito di DECK# è un mazzo francese/poker standard
 (52 + 2 Jolly). Mazzi spagnoli, tedeschi, tarocchi non soddisfano il
 substrato ereditato della sezione 3.
 
-**DA-04 — CHIUSA (rigettata):** i marcatori di quadrante sul dorso
-sarebbero utili in tile mode con carta coperta, ma il pattern del dorso
-varia da mazzo a mazzo in modo imprevedibile — su dorsi con motivi fitti
-i marcatori sarebbero illeggibili o nascosti. DC-07 (dorso non
-annotabile) rimane valido senza eccezioni.
+**DA-04 — Superata da DC-07 e DC-11.** Se il motivo copre i segni usa
+inserti identici per i dorsi.
 
 ------------------------------------------------------------------------
 
@@ -307,6 +284,6 @@ DECK#
 
 © 2026 Roberto Bisceglie
 
-This work is licensed under Creative Commons Attribution-ShareAlike 4.0
-International. To view a copy of this license, visit
-https://creativecommons.org/licenses/by-sa/4.0/
+Opera distribuita con licenza [Creative Commons Attribuzione 4.0
+Internazionale (CC BY
+4.0)](https://creativecommons.org/licenses/by/4.0/deed.it).

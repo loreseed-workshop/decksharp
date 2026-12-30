@@ -1,8 +1,8 @@
 # DECK# Annotation Guide
 Roberto Bisceglie
-2026-07-01
+2026-12-30
 
-version: 0.1.0 · status: draft
+version: 0.8.0 · status: draft
 
 ------------------------------------------------------------------------
 
@@ -14,7 +14,15 @@ version: 0.1.0 · status: draft
 - The annotation matrix (section 13 of the specification, or the
   `decksharp_matrix.csv` file)
 
-Estimated time: 15–20 minutes.
+Try the 5♥ on a paper insert first. Draw a wall only on the left. Add
+black squares at S and N and a black triangle at NE pointing up. Rotate
+the triangle 180° at SW. Add the SE dot. Check the printed indices and
+spread a hand of five before marking the whole deck.
+
+For the A4 edition print at 100%, duplex on the long edge. Check the 50
+mm line on the first sheet and hold it to the light to check
+registration. Cut along the outer crop marks. With separate files, print
+six copies of the back sheet.
 
 ------------------------------------------------------------------------
 
@@ -81,7 +89,8 @@ each edge toward the center, without crossing it:
       ————+————
           |
 
-Allow the ink to dry before flipping the cards.
+Let the ink dry. Shuffle face down. If you can identify a card, use
+identical printed back inserts in matching sleeves on all 54 cards.
 
 ------------------------------------------------------------------------
 
@@ -106,10 +115,8 @@ Allow a few seconds of drying time between cards before stacking them.
 
 **Tool:** black marker.
 
-Draw a small dot `•` in the far lower right corner of each card — the
-**SE** zone of the front face. This dot breaks the vertical symmetry of
-standard cards and indicates the north pole: the side with the
-pre-printed index at top left (NW).
+Place a black dot near the bottom right corner (SE), clear of the index
+and walls. With the dot at bottom right, north is up.
 
 The dot goes on all 52 standard cards and both Jokers.
 
@@ -127,8 +134,8 @@ Consult the annotation matrix. For each card, annotate:
 - **Modifier glyph** in the **NE** corner (upper right corner) and its
   rotated mirror in the **SW** zone (lower left corner).
 
-The mirror positions (N and SW) make the card readable in a fan,
-regardless of orientation in hand.
+Point triangles up at S and NE and down at N and SW. Widen your fan if
+cards overlap the symbols.
 
 The DECK# vocabulary comprises seven glyphs:
 
@@ -186,6 +193,5 @@ DECK#
 
 © 2026 Roberto Bisceglie
 
-This work is licensed under Creative Commons Attribution-ShareAlike 4.0
-International. To view a copy of this license, visit
-https://creativecommons.org/licenses/by-sa/4.0/
+Licensed under [Creative Commons Attribution 4.0 International (CC BY
+4.0)](https://creativecommons.org/licenses/by/4.0/).
