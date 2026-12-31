@@ -1,9 +1,9 @@
 ---
 title: "DECK# Game Design Guide"
-subtitle: "Companion to DECK# specification v0.7.0"
+subtitle: "Companion to DECK# specification v0.8.0"
 author: Roberto Bisceglie
 date: last-modified
-version: 1.0
+version: "0.8.0"
 lang: en
 cover-logo: ../assets/logo.svg
 format:
@@ -28,7 +28,7 @@ format:
 ---
 
 
-version: 0.1.0 · status: draft
+version: 0.8.0 · status: draft
 
 ## 1. Nature of this document
 
@@ -36,48 +36,42 @@ This guide does not prescribe how to build a game on DECK#. It shows what the sy
 
 DECK# is a substrate. The designer is the author. This document is an orientation tool, not a constraint.
 
-## 2. The mathematics of the deck
+## 2. Reading the matrix
 
-Before assigning any meaning, it is worth understanding the structure you inherit. The annotated DECK# deck carries properties that are not obvious but have deep implications for design.
+### 2.1 Frequencies and combinations
 
-### 2.1 Glyph balance
+In each column •, — and + occur eight times each, the other four glyphs seven times each. There are 32 distinct ordered pairs. The most frequent, • with △, appears four times. Of the 49 possible pairs, 17 never appear. Check your trigger before assigning it a cost.
 
-The seven primary glyphs (—, •, +, ×, △, ○, □) each appear 7 or 8 times across the 52 standard cards. The same holds for modifiers.
+### 2.2 Open edges by suit
 
-Practical implication: **whatever semantics you assign to a glyph, that semantics will be uniformly distributed throughout the deck**. If the circle ○ means "event card," there will be 7–8 events in the deck — neither too rare nor dominant. Balance is a system guarantee, not a designer responsibility.
+Each direction is open on 28 of the 52 ordinary cards. All 15 nonempty patterns occur. The columns count cards with one to four open edges.
 
-This also holds for primary+modifier pairs: there are 32 distinct pairs across 52 cards. Variety is high; no combination dominates.
+| Suit | 1 | 2 | 3 | 4 |
+|---|---:|---:|---:|---:|
+| ♥ | 4 | 7 | 2 | 0 |
+| ♦ | 3 | 5 | 2 | 3 |
+| ♣ | 3 | 3 | 7 | 0 |
+| ♠ | 6 | 1 | 5 | 1 |
+| **Total** | **16** | **16** | **16** | **4** |
 
-### 2.2 Connectivity structure
+### 2.3 Mean open edges per rank
 
-Open edges per card are distributed across three precise tiers:
-
-| Open edges | Number of cards |
-|||
-| 1 | 16 |
-| 2 | 16 |
-| 3 | 16 |
-| 4 (all) | 4 |
-
-An almost musical symmetry: three tiers of 16, plus four cards with maximum connectivity. If you are building a game with spatial elements, this distribution is your topological palette: one third of the deck creates dead ends, one third corridors, one third intersections, and four cards are nodes.
-
-### 2.3 The texture of ordinal rank
-
-Connectivity is not distributed perfectly uniformly relative to card rank — and this is not a flaw; it is a texture that games can exploit.
-
-| Rank range | Average open edges |
-|||
-| A, J (low) | 1.25 – 1.50 |
-| 2, 5, 6 (low-mid) | 1.50 |
-| 3, 7, 10 (high-mid) | 2.25 – 2.50 |
-| 8, K (high) | 3.00 |
+| Rank | Mean |
+|---|---:|
+| A | 1.25 |
+| 2, 5, 6, J | 1.50 |
+| 4, 7 | 2.25 |
+| 3, 9, 10 | 2.50 |
 | Q | 2.75 |
+| 8, K | 3.00 |
 
-If you map ordinal rank to "rank" or "power," high cards tend to be more spatially connected as well. This can be an interesting resonance — or a tension to deliberately break. Both are valid design choices, but they must be conscious choices.
+### 2.4 When a card leaves the deck
 
-### 2.4 What is not guaranteed
+Suppose a primary ○ triggers an event. Six of its seven cards have at least three openings. None are hearts. If you deliberately place 3♦ and Q♦ on the map before shuffling, the chance of an event on the first draw falls from 7/52 to 5/50. Both cards also have four exits. The map and the event economy compete for the same cards.
 
-Connectivity is orthogonal to suit and color by deliberate construction — no suit dominates another dimension of annotation. Ordinal rank, however, exhibits the texture described above. Keeping this in mind avoids surprises during playtesting.
+Test a choice between spending 3♦ to resolve a challenge and placing it to connect rooms. First play with fixed north, then allow half turns. Record stranded cards and reachable rooms in both trials. On a rectangular grid a quarter turn changes the footprint. Decide how to handle that before allowing it.
+
+Start with two cues per decision. Try hands of three, five, seven and nine in both directions. Count how often players have to rearrange cards or consult the key. Introduce another cue only if it changes a choice.
 
 ## 3. The three inherited axes
 
@@ -206,7 +200,7 @@ These are not templates. They are recurring configurations that emerge from how 
 
 DECK# adds: two semantic levels per card (primary + modifier), plus the three inherited axes. Games with drafting, combo, or emergent narrative mechanics are possible without ever placing a card in tile mode.
 
-**Productive tension:** glyph balance guarantees distribution equity. A card game that exploits this will have fewer "broken deck" problems than a custom system.
+Try scoring a pair instead of a single glyph. Check how often that pair can occur.
 
 ### 7.2 Tactical grid and dungeon crawler
 
@@ -232,9 +226,77 @@ DECK# provides sufficient multidimensional semantic space to build rich oracle s
 
 **Base or Extended Profile.** Players with different roles, resources, or capabilities. DECK# supports asymmetry through axis mapping: color (red/black) is the most natural axis for differentiating factions. Suit can add a second level of intra-faction differentiation.
 
-**Caution:** in an asymmetric game, balanced glyph distribution is a fair resource for all players. If a player has access only to a subset of the deck (by suit or color), glyph distribution in that subset is no longer guaranteed equal. It is worth verifying partial distributions during design.
+Count the cards each faction can actually draw. Hearts have no primary ○ and diamonds hold three of the four fully open cards.
 
-## 8. Designer checklist
+## 8. Emergent properties of the deck
+
+Give a player the 3♦ and the A♠. Both can extend a passage that enters from the north. The ace ends the passage. The three opens three more ways out, but it also carries a ○. If that calls for a complication, which card would you play?
+
+The following experiments separate three decisions a designer can make. Where may a card go? How much choice does the player have? When does a symbol take effect? Each experiment used 100,000 shuffles of the 52 ordinary cards, drawing without replacement and refilling the hand after each play. A passage requires both touching edges to be open.
+
+### 8.1 Can you get there from here?
+
+Fill a 4 × 4 grid from the top left, one row at a time. Choose the play that joins the most neighbours already in place. The table gives mean counts. Start includes the starting card and every card reachable from it. Largest counts the biggest connected region anywhere on the map.
+
+| Hand | Rotation | Links | Start | Largest |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 0° | 6.95 | 2.31 | 4.79 |
+| 1 | 180° | 8.46 | 3.24 | 5.68 |
+| 5 | 0° | 11.01 | 5.71 | 8.33 |
+| 5 | 180° | 10.99 | 5.33 | 8.17 |
+
+With five cards and fixed north, fewer than one map in a hundred connected all sixteen locations. That suits a game about rebuilding roads. If every room must be accessible, change the placement rule.
+
+### 8.2 Build outwards
+
+Start with one random card. Pick an exposed exit, then place a matching card in the empty space beyond it. Other touching sides may be closed. Stop at sixteen cards or when no legal move remains. No discards. The percentage is the share of trials reaching sixteen, including the first card.
+
+A random move picks among legal combinations of exit, card and orientation. The alternative favours the new card with the most openings towards empty spaces. Break ties at random.
+
+| Hand | Choice | Rotation | Reaches 16 |
+| --- | ---: | ---: | ---: |
+| 1 | Random | 0° | 12.20% |
+| 1 | Random | 180° | 31.36% |
+| 5 | Random | 0° | 73.80% |
+| 5 | Random | 180° | 69.70% |
+| 5 | Random | If stuck | 77.66% |
+| 5 | Most exits | 0° | 90.70% |
+| 5 | Most exits | 180° | 95.38% |
+
+Allowing half turns changes which moves enter the draw. Random play can therefore do worse with more options. A player can still ignore the extra moves. Try allowing rotation only when no unrotated play works.
+
+### 8.3 How many cards in hand?
+
+Keep half turns and favour exits into empty spaces. How often does the map reach eight cards? How often does it reach sixteen?
+
+| Cards in hand | At least 8 | All 16 |
+| --- | ---: | ---: |
+| 2 | 76.24% | 62.00% |
+| 3 | 89.22% | 79.37% |
+| 4 | 95.48% | 89.66% |
+| 5 | 98.28% | 95.38% |
+
+Try three cards first. If play stalls before the first meaningful decision, add a fourth. Record why the last move failed. An empty frontier and a hand that matches no exit call for different remedies. A redraw can help only in the second case.
+
+### 8.4 Who controls the events?
+
+Set the map aside. Play twelve cards from a hand of five. Each primary ○ triggers an event when played. Six of the seven circles have at least three open sides. Compare choosing at random with always playing the most or least open card.
+
+| Play | Mean events | No event |
+| --- | ---: | ---: |
+| Random | 1.61 | 13.89% |
+| Most openings | 1.92 | 8.45% |
+| Fewest openings | 0.86 | 37.60% |
+
+After twelve plays and twelve refills, every strategy has seen the same seventeen cards from a given shuffle. What changes is which five stay in hand. Trigger events on play to let players defer them, or on draw to take that choice away.
+
+### 8.5 Reading the results
+
+The figures describe these procedures. They do not predict how people will play. The approximate 95% margin from sampling alone is at most 0.31 percentage points per proportion. A permutation test of primary glyph against number of openings gave p = 0.130. This does not establish independence. Count the combinations your game actually uses.
+
+[Simulation code, methods and results](https://github.com/zeruhur/decksharp/tree/main/analysis) · DECK# 0.8.0 · seed 20261230.
+
+## 9. Designer checklist
 
 Every game built on DECK# requires the designer to explicitly specify the following elements. This checklist extends section 11 of the specification with design-oriented questions.
 
@@ -268,6 +330,8 @@ Every game built on DECK# requires the designer to explicitly specify the follow
 - [ ] How many information dimensions must the player decode to read a card? Is this load sustainable?
 - [ ] Is balanced glyph distribution an asset for the game or does it create a problem to manage?
 - [ ] If the game uses a deck subset (by suit, color, or rank), has glyph distribution in that subset been verified?
+- [ ] Can play stall with no exits? What happens if only the hand is blocked?
+- [ ] Do events trigger when drawn or when played?
 
 ---
 
@@ -275,4 +339,4 @@ DECK#
 
 © 2026 Roberto Bisceglie
 
-This work is licensed under Creative Commons Attribution-ShareAlike 4.0 International. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/4.0/
+Licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).

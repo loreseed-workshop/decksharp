@@ -1,8 +1,12 @@
 project:
   type: website
   output-dir: _site
+  pre-render: python3 print/build.py
   render:
     - index.qmd
+    - italiano.qmd
+    - games.qmd
+    - giochi.qmd
     - docs/about.qmd
     - docs/en/decksharp_specs.md
     - docs/en/decksharp_annotation_guide.md
@@ -13,7 +17,27 @@ project:
     - docs/it/decksharp_guida_design.md
     - docs/it/decksharp_notes.md
   resources:
+    - Thin-Red-Line.pdf
+    - Linea-rossa.pdf
+    - Things-Left-Behind.pdf
+    - Le-cose-lasciate.pdf
+    - Contraband.pdf
+    - Contrabbando.pdf
+    - Sevenfold.pdf
+    - Sette-segni.pdf
+    - Silent-Running.pdf
+    - Rotta-silenziosa.pdf
+    - Decksharp-Games-EN.zip
+    - Decksharp-Games-IT.zip
+    - Night-Shift.pdf
+    - Turno-di-notte.pdf
+    - Decksharp-A4.pdf
+    - Decksharp-Faces.pdf
+    - Decksharp-Back.pdf
+    - decksharp_matrix.csv
     - decksharp_nandeck.pdf
+    - assets/deck.js
+    - assets/decksharp.png
 
 website:
   title: "DECK#"
@@ -22,10 +46,18 @@ website:
   repo-url: "https://github.com/loreseed-workshop/decksharp"
   repo-actions: [issue]
 
+  image: assets/decksharp.png
+  open-graph: true
+  twitter-card:
+    card-style: summary_large_image
+
   navbar:
+    logo: docs/assets/logo.svg
     left:
       - text: "Home"
         href: index.html
+      - text: "Games"
+        href: games.html
       - text: "English"
         menu:
           - text: "Specification"
@@ -38,6 +70,10 @@ website:
             href: docs/en/decksharp_notes.html
       - text: "Italiano"
         menu:
+          - text: "DECK# in italiano"
+            href: italiano.html
+          - text: "Giochi"
+            href: giochi.html
           - text: "Specifiche"
             href: docs/it/decksharp_specs.html
           - text: "Guida all'Annotazione"
@@ -62,6 +98,7 @@ brand: _brand.yml
 
 filters:
   - _extensions/gfm-callout.lua
+  - _extensions/typst-cover.lua
   - _extensions/typst-pagebreak-h1.lua
 
 format:
@@ -77,6 +114,7 @@ format:
       - format: typst
         text: PDF
         icon: file-pdf
+      - docx
       - odt
       - epub
       - gfm

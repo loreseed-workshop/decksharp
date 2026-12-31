@@ -1,0 +1,73 @@
+{
+  "id": "04",
+  "players": "2–4",
+  "profile": "Base",
+  "it": {
+    "title": "Contrabbando",
+    "pages": [
+      {
+        "intro": "È l’ultima notte prima che chiuda il porto. Sul molo il doganiere solleva un lembo del telone. «Posso controllare il sigillo o leggere il registro. Da dove cominciamo?»",
+        "left": [
+          "#01   Al porto",
+          "Togli i Jolly. Mescola e distribuisci *sei carte coperte a testa*. Sono i carichi privati di ciascuno. Le altre carte formano il mazzo dei permessi.",
+          "Comincia chi ha distribuito. A ogni turno sei il mercante e chi siede alla tua sinistra è il doganiere. Poi il ruolo di mercante passa a sinistra. Dopo sei giri tutti avranno spedito sei carichi e svolto sei controlli potenziali.",
+          "#02   Il permesso",
+          "Scopri un nuovo permesso. Scegli un carico dalla mano e posalo coperto. Dichiara ad alta voce *un seme e un glifo primario*. Almeno uno dei due dati dichiarati deve coincidere con il corrispondente sul permesso. Puoi mentire su uno o entrambi i dati del carico.",
+          "Il primario si legge al centro del bordo corto. Ignora il colore dell’inchiostro. Una dichiarazione che non rispetta il permesso va corretta prima del controllo."
+        ],
+        "right": [
+          "#03   Un solo controllo",
+          "Il doganiere sceglie prima di vedere la carta. Poi scoprite il carico per tutti.",
+          "*Lascia passare.* Il mercante incassa il carico. Scartate il permesso.",
+          "*Controlla il seme oppure il primario.* Se il dato scelto è falso, il doganiere confisca il carico e incassa anche il permesso. Se è vero, il mercante incassa entrambi. Una bugia sull’altro dato resta impunita.",
+          "#04   La clausola",
+          "Se il *modificatore* del permesso (in alto a destra col punto in basso a destra) coincide col primario dichiarato, il doganiere può scegliere un controllo doppio al posto del singolo. Basta una bugia per confiscare. Due dati veri fanno incassare entrambe le carte al mercante.",
+          "Conservate gli incassi scoperti e separati dalla mano. Nessuno pesca altri carichi. Gli scarti restano visibili."
+        ],
+        "cards": [
+          20,
+          18,
+          40
+        ],
+        "caption": "IL SIGILLO SBAGLIATO",
+        "example": "Permesso 8♦, primario — e modificatore ×. Dichiari «quadri, ×». Col 6♦ dici il vero. Col 2♠ menti sul seme. Se controllano solo il primario, incassi comunque entrambe le carte. Un doppio controllo ti costa tutto. Prova invece a dichiarare «quadri, —» sul 6♦. Solo il controllo del primario ti incastra.",
+        "end": "05   Chiusura del porto",
+        "close": "Ogni carta incassata vale *1 punto* se è un asso o un valore da 2 a 6, *2 punti* da 7 a 10, *3 punti* per J, Q, K. Vince il totale più alto. A parità prevale chi ha meno carte negli incassi. Se il pareggio persiste condividete la vittoria."
+      }
+    ]
+  },
+  "en": {
+    "title": "Contraband",
+    "pages": [
+      {
+        "intro": "The harbour shuts at dawn. The customs officer lifts a corner of the tarpaulin. “I can break the seal or I can check the register. Where shall we start?”",
+        "left": [
+          "#01   On the quay",
+          "Remove both Jokers. Shuffle and deal *six private cards to each player*. These are your cargoes. The remaining cards form the permit deck.",
+          "The dealer starts as merchant. The player on the merchant’s left is the customs officer. After each shipment the next player clockwise becomes merchant. Over six circuits everyone ships six cargoes and gets six opportunities to inspect.",
+          "#02   The permit",
+          "Reveal a fresh permit. Choose a cargo from your hand and lay it face down. Announce *one suit and one primary glyph*. At least one declared field must match the corresponding field on the permit. You may lie about either or both fields on the cargo.",
+          "Read the primary in the middle of the short edge. Ignore ink colour. Correct any declaration that fails the permit requirement before inspection."
+        ],
+        "right": [
+          "#03   One inspection",
+          "The officer decides before seeing the card. Then reveal the cargo to everyone.",
+          "*Wave through.* The merchant banks the cargo. Discard the permit.",
+          "*Inspect either suit or primary.* If the chosen field is false, the officer seizes and banks both cards. If true, the merchant banks both. A lie about the other field goes unpunished.",
+          "#04   The special clause",
+          "Read the permit’s *modifier* at top right with the dot at bottom right. If it matches the declared primary, the officer may inspect both fields instead of one. A single lie is enough to seize both cards. Two true fields give both cards to the merchant.",
+          "Keep banked cards face up, separate from your hand. Nobody draws new cargoes. Leave discards visible."
+        ],
+        "cards": [
+          20,
+          18,
+          40
+        ],
+        "caption": "THE WRONG SEAL",
+        "example": "The 8♦ permit has primary — and modifier ×. Declare “diamonds, ×”. The 6♦ is truthful. With the 2♠ you lie about the suit. A primary inspection still earns you both cards. A double inspection costs you everything. Try declaring “diamonds, —” on the 6♦ instead. Only a primary inspection catches you.",
+        "end": "05   Closing time",
+        "close": "Each banked card scores *1 point* for A–6, *2 points* for 7–10 or *3 points* for J, Q, K. Highest total wins. Break ties in favour of fewer banked cards. If still tied, share the win."
+      }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "id": "03",
+  "players": "1–4",
+  "profile": "Base",
+  "it": {
+    "title": "Le cose che abbiamo lasciato",
+    "pages": [
+      {
+        "intro": "La chiave gira ancora. Dentro, sul pavimento, una fila di scarpe disposte per misura. Nessuno ricorda chi le abbia messe in ordine. Siete tornati per prendere una cosa sola.",
+        "left": [
+          "#01   Il ritorno",
+          "Usate il mazzo DECK# senza Jolly. Lasciate spazio per tre righe di tre carte. Decidete che luogo avete abbandonato e da quanto tempo. Lasciate aperta la ragione della partenza.",
+          "Mescolate. Ognuno pesca due carte private. Inizia chi ha traslocato più di recente. Proseguite in senso orario per *nove turni complessivi*. In solitaria interpretate a turno chi è tornato e chi viveva qui.",
+          "#02   Una stanza per turno",
+          "Scegli una carta dalla mano e posala scoperta in una casella libera. La prima occupa il centro. Le altre devono toccare almeno un lato di una carta già posata. Puoi ruotarle di 180°. La posizione resta fissa.",
+          "Nomina la stanza e un oggetto che vi è rimasto. Il seme suggerisce un ambito della memoria.",
+          "*♥ Affetti    ♦ Possesso*",
+          "*♣ Lavoro    ♠ Perdita*",
+          "Mostra una traccia concreta sull’oggetto. Un manico riparato due volte dice già qualcosa di chi lo usava."
+        ],
+        "right": [
+          "#03   Due domande",
+          "Leggi prima il primario al centro del bordo corto, poi il modificatore in alto a destra col punto in basso a destra. Rispondi alla prima domanda con un breve ricordo. Chi segue risponde alla seconda da un altro punto di vista. Se il segno si ripete, cambiate la persona di cui parlate.",
+          "*•*   Chi lo aveva con sé?",
+          "*—*   Che cosa divideva?",
+          "*+*   Chi teneva insieme?",
+          "*×*   Che cosa impediva?",
+          "*△*   Dove avrebbe dovuto condurre?",
+          "*○*   Che cosa si ripeteva?",
+          "*□*   Che cosa custodiva?",
+          "#04   Attraverso il muro",
+          "Ogni coppia di lati a contatto senza muri crea un passaggio. Per ciascun nuovo passaggio riprendi un dettaglio della stanza vicina. Se non ne apri nessuno, racconta qualcosa che gli altri ignoravano.",
+          "Le versioni possono divergere. Nessuno cancella un ricordo altrui. Si può sempre cambiare un oggetto o saltare una domanda scomoda. Pesca una carta e passa il turno."
+        ],
+        "cards": [
+          3,
+          0
+        ],
+        "caption": "LA PORTA E IL CAPOTTO",
+        "example": "L’A♥ è al centro, il 4♥ alla sua sinistra, ruotato di mezzo giro. Le due aperture si incontrano. «Dove avrebbe dovuto condurre?» Alla stazione, con quel cappotto nuovo. «Chi teneva insieme?» Nella tasca c’erano due biglietti. Nella stanza dell’asso era rimasta una valigia aperta.",
+        "end": "05   Una cosa sola",
+        "close": "Dopo la nona stanza, ciascuno propone una ragione per la partenza legando due oggetti. Potete conservare spiegazioni diverse. Scegliete insieme l’unico oggetto da portare via. Se non trovate un accordo, lasciateli tutti. Chi ha giocato per ultimo descrive ciò che si vede dalla soglia prima di chiudere. In solitaria scegli tu e racconta quale altra cosa hai quasi preso."
+      }
+    ]
+  },
+  "en": {
+    "title": "The Things We Left Behind",
+    "pages": [
+      {
+        "intro": "The key still turns. Inside, someone has lined up the shoes by size. Nobody remembers doing it. You have come back for just one thing.",
+        "left": [
+          "#01   Coming home",
+          "Use a DECK# deck without Jokers. Leave room for three rows of three cards. Agree on a place you left and how long you have been away. Leave the reason undecided.",
+          "Shuffle. Each player takes two private cards. Whoever moved house most recently starts. Play clockwise for *nine turns in total*. Alone, alternate between the voice of someone returning and someone who lived here.",
+          "#02   One room per turn",
+          "Choose a card from your hand. Place it face up in an empty space. The first card goes in the centre. Each later card must touch at least one existing card along an edge. You may turn it 180° before placing it. It stays there.",
+          "Name the room and an object left behind. The suit suggests what kind of memory it holds.",
+          "*♥ Affection    ♦ Ownership*",
+          "*♣ Work    ♠ Loss*",
+          "Describe one physical trace on the object. A handle mended twice already tells us something about its owner."
+        ],
+        "right": [
+          "#03   Two questions",
+          "Read the primary at the middle of the short edge, then the modifier at top right with the dot at bottom right. Answer the first question with a brief memory. The next player answers the second from another point of view. If the glyph repeats, change who the question is about.",
+          "*•*   Who carried it?",
+          "*—*   What did it divide?",
+          "*+*   Who did it hold together?",
+          "*×*   What did it prevent?",
+          "*△*   Where was it meant to lead?",
+          "*○*   What kept happening?",
+          "*□*   What did it keep safe?",
+          "#04   Through the wall",
+          "Each pair of touching edges without a wall makes a passage. For each new passage, bring back one detail from the adjoining room. If you open none, tell us something the others never knew.",
+          "Accounts can disagree. Nobody erases someone else’s memory. Anyone may change an object or skip an uncomfortable question. Draw one card and pass play clockwise."
+        ],
+        "cards": [
+          3,
+          0
+        ],
+        "caption": "THE DOOR AND THE COAT",
+        "example": "The A♥ is in the centre. Turn the 4♥ halfway round and place it on the left. Their open edges meet. “Where was it meant to lead?” To the station, wearing that new coat. “Who did it hold together?” There were two tickets in the pocket. In the ace’s room a suitcase lay open.",
+        "end": "05   One thing only",
+        "close": "After room nine, each person suggests why you left, linking two objects. Different explanations may stand. Agree on one object to take. If you cannot agree, leave everything behind. Whoever played last describes the view from the threshold before closing the door. Alone, choose one object and describe what you almost took instead."
+      }
+    ]
+  }
+}

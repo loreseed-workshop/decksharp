@@ -1,0 +1,75 @@
+---
+pagetitle: "Giochi"
+description: "Sei giochi gratuiti per lo stesso mazzo DECK#. Solitari, narrazione, bluff, prese e tattica."
+lang: it
+page-layout: full
+toc: false
+format-links: false
+---
+
+```{=html}
+<div class="ds ds-catalog" lang="it">
+<div class="ds-top"><span>DECK# &nbsp; / &nbsp; Playtest 0.1</span><a lang="en" href="games.html">English ↗</a></div>
+<h1>Giochi<span>.</span></h1>
+<p>Sei giochi per lo stesso mazzo. Per i quattro giochi Base bastano le carte. Per i due giochi Extended aggiungi dadi comuni e segnalini.</p>
+<div class="ds-actions"><a href="Decksharp-Games-IT.zip">Sei giochi e mazzo · ZIP ↓</a><a href="Decksharp-A4.pdf">Stampa il mazzo · PDF ↓</a></div>
+<p class="ds-files">Stampa su A4 al 100%. Per il mazzo usa il fronte-retro sul lato lungo. <a href="docs/it/decksharp_guida_annotazione.html">Annota un mazzo a mano →</a></p>
+<div class="ds-shelf">
+<article id="night-shift" class="ds-game">
+<small>01 &nbsp; / &nbsp; Rete elettrica</small>
+<h2>Turno di notte</h2>
+<div class="ds-meta">1 giocatore · Base · Solo mazzo</div>
+<p>Riporta la corrente a quattro rifugi. Ogni cavo ti costa una carta che avresti potuto mettere sulla mappa.</p>
+<div class="ds-actions"><a href="Turno-di-notte.pdf">Regole ↓ &nbsp; 1 pagina · PDF</a>
+<a href="Night-Shift.pdf" lang="en">English ↓</a></div>
+<details><summary>Nota di design</summary><p>Un cavo può combaciare per colore o per glifo. Prova a conservare un incrocio a quattro uscite per la mappa. Quando sei costretto a spenderlo come cavo?</p></details>
+</article>
+<article id="thin-red-line" class="ds-game">
+<small>02 &nbsp; / &nbsp; Duello tattico</small>
+<h2>Linea rossa</h2>
+<div class="ds-meta">2 giocatori · Extended · Mazzo, 2d6, 12 segnalini</div>
+<p>Contendi la linea del tram per otto round. Spendi il tuo ordine migliore per muovere una squadra o posalo per aprire un fianco.</p>
+<div class="ds-actions"><a href="Linea-rossa.pdf">Regole ↓ &nbsp; 2 pagine · PDF</a>
+<a href="Thin-Red-Line.pdf" lang="en">English ↓</a></div>
+<details><summary>Nota di design</summary><p>Un fianco aperto cambia i percorsi di entrambi. Il suo modificatore può favorire il tiro di chi ti contende la posizione. Quanto vale muovere adesso rispetto ad aprire una strada per dopo?</p></details>
+</article>
+<article id="things-we-left" class="ds-game">
+<small>03 &nbsp; / &nbsp; Narrazione condivisa</small>
+<h2>Le cose che abbiamo lasciato</h2>
+<div class="ds-meta">1–4 giocatori · Base · Solo mazzo</div>
+<p>Torna in nove stanze dopo un’evacuazione. Segui gli oggetti e i legami fra le persone per scoprire perché siete partiti.</p>
+<div class="ds-actions"><a href="Le-cose-lasciate.pdf">Regole ↓ &nbsp; 1 pagina · PDF</a>
+<a href="Things-Left-Behind.pdf" lang="en">English ↓</a></div>
+<details><summary>Nota di design</summary><p>I due glifi danno voce a due testimoni. Un muro lascia un ricordo isolato. Un varco ti chiede di riprendere un dettaglio già emerso. Lasciate aperta la ragione dell’evacuazione fino all’ultima stanza.</p></details>
+</article>
+<article id="contraband" class="ds-game">
+<small>04 &nbsp; / &nbsp; Bluff e deduzione</small>
+<h2>Contrabbando</h2>
+<div class="ds-meta">2–4 giocatori · Base · Solo mazzo</div>
+<p>Dichiara il tuo carico e decidi quale dettaglio della dichiarazione altrui controllare prima che chiuda il porto.</p>
+<div class="ds-actions"><a href="Contrabbando.pdf">Regole ↓ &nbsp; 1 pagina · PDF</a>
+<a href="Contraband.pdf" lang="en">English ↓</a></div>
+<details><summary>Nota di design</summary><p>Di solito chi ispeziona sceglie un solo dato. Un sigillo autentico può proteggere una dichiarazione falsa sul seme. Osserva come il modificatore del permesso cambia ciò che sei disposto a dichiarare.</p></details>
+</article>
+<article id="sevenfold" class="ds-game">
+<small>05 &nbsp; / &nbsp; Gioco di prese</small>
+<h2>Sette segni</h2>
+<div class="ds-meta">2–4 giocatori · Base · Solo mazzo</div>
+<p>Rispondi al seme, ma osserva l’angolo della prima carta. La briscola cambia a ogni presa.</p>
+<div class="ds-actions"><a href="Sette-segni.pdf">Regole ↓ &nbsp; 1 pagina · PDF</a>
+<a href="Sevenfold.pdf" lang="en">English ↓</a></div>
+<details><summary>Nota di design</summary><p>Il modificatore sceglie una briscola effimera. Il primario può vincere la presa e dare punti nella collezione. A volte conviene tenere la carta che hai appena battuto.</p></details>
+</article>
+<article id="silent-running" class="ds-game">
+<small>06 &nbsp; / &nbsp; Esplorazione cooperativa</small>
+<h2>Rotta silenziosa</h2>
+<div class="ds-meta">1–2 giocatori · Extended · Mazzo, 4d6, 5 segnalini</div>
+<p>Recupera due registratori di volo e torna alla chiusa. Ogni portello sconosciuto rischia di allertare la pattuglia.</p>
+<div class="ds-actions"><a href="Rotta-silenziosa.pdf">Regole ↓ &nbsp; 2 pagine · PDF</a>
+<a href="Silent-Running.pdf" lang="en">English ↓</a></div>
+<details><summary>Nota di design</summary><p>Il dorso ti dà una posizione prima di conoscere i muri. La scansione costa un’azione ma ti permette di orientare la stanza. Prova a entrare al buio e osserva quanto ossigeno costa un portello chiuso.</p></details>
+</article>
+</div>
+<p class="ds-end">Vuoi creare un gioco? <a href="docs/it/decksharp_guida_design.html">Leggi la guida al design →</a></p>
+</div>
+```

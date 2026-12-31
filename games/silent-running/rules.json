@@ -1,0 +1,133 @@
+{
+  "id": "06",
+  "players": "1–2",
+  "profile": "Extended",
+  "it": {
+    "title": "Rotta silenziosa",
+    "pages": [
+      {
+        "intro": "La stazione ha smesso di trasmettere. I due registratori di volo continuano a mandare un impulso ogni trenta secondi. Anche le pattuglie ricevono il segnale.",
+        "left": [
+          "#01   Equipaggio",
+          "Usate un mazzo DECK#, quattro d6 e segnalini di quattro tipi. Servono due astronauti distinguibili, due registratori identici e una pattuglia. Distinguete gli astronauti usando due tipi diversi. In solitaria controlli entrambi. In due ne avete uno a testa e potete discutere liberamente.",
+          "Mettete i due Jolly accanto alla mappa. Associate un astronauta a ciascuno, rosso o nero. Il Jolly è la sua scheda personale. Se i Jolly sono uguali assegnate il rosso a quello di sinistra.",
+          "#02   Nove moduli",
+          "Posate l’8♦ scoperto in basso al centro di una griglia 3 × 3. È la chiusa. Mescolate le altre 51 carte. Riempite gli otto spazi rimasti con carte coperte, senza guardarle. Mettete via il resto.",
+          "Mettete un registratore su ciascun modulo negli angoli superiori. Appoggiatelo sul bordo esterno. La pattuglia parte sul modulo in alto al centro. Un segnalino sul bordo non occupa un quadrante."
+        ],
+        "right": [
+          "#03   Preparativi",
+          "Mettete i due astronauti nei due quadranti inferiori della chiusa. Anche sul recto immaginate la croce del dorso. Un quadrante può ospitare entrambi gli astronauti.",
+          "Impostate due dadi su 6 e 3 per *nove unità di ossigeno* condivise. Per la prima partita potete partire con due 6. Consumate prima un dado e poi l’altro. Rimuovete un dado quando scende a zero. Un terzo dado a 1 indica il rumore. Tenete il quarto per le prove.",
+          "#04   Un round",
+          "Attivate entrambi gli astronauti una volta, nell’ordine che preferite. Ciascuno compie *due azioni*, anche uguali, prima che agisca l’altro. Potete rinunciare ad azioni. Poi muovete la pattuglia e consumate un ossigeno.",
+          "#05   Muoversi • 1 azione",
+          "Avanzate di massimo *tre passi*, ciascuno verso un quadrante adiacente in orizzontale o verticale. Tra carte passate al quadrante di fronte. Se i due moduli sono scoperti, entrambi i lati devono essere aperti. Per tentare un ingresso al buio seguite il punto 06."
+        ],
+        "cards": [
+          20,
+          5,
+          45
+        ],
+        "caption": "IL PRIMO PORTELLO",
+        "example": "Dalla metà alta dell’8♦ tenti di entrare nel modulo centrale. Riveli il 6♥ col punto in basso a destra. Il suo bordo sud è aperto e passi. Se a destra del 6♥ trovi il 7♠, il muro est del 6♥ impedisce il passaggio anche se ruoti il 7♠.",
+        "end": "06   Entrare al buio",
+        "close": "Prima di attraversare un bordo verso una carta coperta, rivelala. Tieni il punto in basso a destra rispetto alla griglia. Riposiziona eventuali segnalini. Applica l’effetto di rivelazione a pagina 2. Se uno dei bordi è chiuso resti nel quadrante di partenza e l’azione finisce. Se il passaggio è aperto, entra e usa i passi rimasti."
+      },
+      {
+        "intro": "Il rumore viaggia anche dove l’aria non arriva. La pattuglia scorre su rotaie all’esterno. Le porte chiuse non la rallentano.",
+        "left": [
+          "#07   Altre azioni",
+          "*Scansiona.* Rivela un modulo coperto adiacente per lato al tuo. Scegli il verso fra 0° e 180° prima degli effetti. Non serve un passaggio aperto. Una carta rivelata resta fissa.",
+          "*Forza.* Sali di 1 rumore. Attraversa un solo bordo fra due moduli scoperti dal quadrante a contatto a quello di fronte. Ignora i muri per questo passo soltanto.",
+          "*Recupera.* Se sei in un modulo con registratore e non ne trasporti uno, spostalo sul tuo Jolly. Nessun trasferimento. Ogni astronauta deve recuperarne uno.",
+          "*Silenzio.* Riduci il rumore di 1, minimo 1.",
+          "#08   Rivelazione",
+          "Con primario ○ aggiungi 1 rumore. Con primario + riducilo di 1, mai sotto 1. Gli altri primari non hanno effetto. Poi, se il modificatore è ×, tira un dado. Con 1–3 aggiungi 1 rumore. I glifi della chiusa non si attivano.",
+          "Ogni volta che il rumore raggiunge *6*, consumate subito un ossigeno e riportatelo a 3. Applicate gli effetti uno alla volta."
+        ],
+        "right": [
+          "#09   La pattuglia",
+          "Dopo entrambe le attivazioni, muovi la pattuglia in senso orario sugli otto moduli esterni. A rumore 1–3 avanza di un modulo. A 4–5 avanza di due. Non rivela carte e non entra mai al centro.",
+          "Ogni volta che entra in un modulo occupato da uno o due astronauti, anche di passaggio, consumate un ossigeno in tutto. La chiusa è schermata. Entrare voi nel modulo della pattuglia non costa nulla. Il controllo avviene solo quando si muove lei.",
+          "#10   Il rientro",
+          "Vincete appena entrambi gli astronauti sono nella chiusa con un registratore ciascuno. Non occorre un’altra azione. Non risolvete il resto del round.",
+          "Se esaurite l’ossigeno prima di quel momento perdete subito, anche durante una prova. Un astronauta già rientrato può uscire di nuovo, scansionare o fare silenzio per aiutare l’altro."
+        ],
+        "cards": [
+          15,
+          18,
+          53
+        ],
+        "caption": "UNA SCANSIONE",
+        "example": "Con rumore 5 riveli il 3♦. Il ○ porta il rumore a 6. Perdi un ossigeno e torni a 3. Il + all’angolo è un modificatore e non riduce il rumore. Scansionando poi il 6♦, il suo × all’angolo impone una prova. Il Jolly tiene il registratore al sicuro.",
+        "end": "Promemoria di bordo",
+        "close": "Due azioni ciascuno, poi pattuglia, poi un ossigeno. I passi non si conservano. Il primario è al centro del bordo corto, il modificatore in alto a destra col punto in basso a destra. Tenete separati i dadi dell’ossigeno dal rumore e dal dado delle prove."
+      }
+    ]
+  },
+  "en": {
+    "title": "Silent Running",
+    "pages": [
+      {
+        "intro": "The station has gone silent. Its two flight recorders still send a pulse every thirty seconds. The patrol can hear them too.",
+        "left": [
+          "#01   Crew",
+          "Use a DECK# deck, four six-sided dice and four types of tokens. Take two distinguishable astronauts, two identical recorders and one patrol. Use a different type for each astronaut. Alone, control both astronauts. With two players, take one each and discuss plans freely.",
+          "Set both Jokers beside the map. Assign one astronaut to each Joker, red or black. It is their personal panel. If the Jokers look alike, call the left one red.",
+          "#02   Nine modules",
+          "Place the 8♦ face up at the bottom centre of a 3 × 3 grid. This is the airlock. Shuffle the remaining 51 cards. Fill the other eight spaces face down without looking. Put the rest away.",
+          "Place a recorder on each of the two upper corner modules, resting on the outer edge. The patrol starts on the top middle module. Edge markers occupy no quadrants."
+        ],
+        "right": [
+          "#03   Before departure",
+          "Put the astronauts in the two lower quadrants of the airlock. Imagine the same cross on the face as on the back. Both astronauts may share a quadrant.",
+          "Set two dice to 6 and 3 for *nine shared oxygen units*. For a first game, try two sixes. Spend one die before the other. Remove a die when it reaches zero. Set a third die to 1 for noise. Keep the last die for tests.",
+          "#04   One round",
+          "Activate each astronaut once in either order. Take *two actions* with one astronaut before activating the other. You may repeat or skip actions. Then move the patrol and spend one oxygen.",
+          "#05   Move • 1 action",
+          "Take up to *three steps*, each to a quadrant immediately above, below, left or right. Cross between cards to the facing quadrant. Between revealed modules both edges must be open. Use rule 06 to try a face-down edge."
+        ],
+        "cards": [
+          20,
+          5,
+          45
+        ],
+        "caption": "FIRST HATCH",
+        "example": "From the upper half of the 8♦ you try entering the centre. Reveal the 6♥ with its dot at bottom right. Its south edge is open and you cross. If the 7♠ lies to its right, the east wall of the 6♥ blocks passage even if you rotate the 7♠.",
+        "end": "06   Into the dark",
+        "close": "Before crossing to a face-down card, reveal it. Orient the dot to the grid’s bottom right. Restore any markers. Apply the reveal effects on page 2. If either edge is closed, stay in the quadrant you tried to leave and end the action. If open, cross and use any remaining steps."
+      },
+      {
+        "intro": "Sound travels where air cannot. The patrol runs on rails around the outside of the station. A closed hatch will not slow it down.",
+        "left": [
+          "#07   Other actions",
+          "*Scan.* Reveal a face-down module sharing a side with yours. Choose 0° or 180° before applying effects. You need no open passage. Revealed cards stay fixed.",
+          "*Force.* Add 1 noise. Cross one boundary between revealed modules from a quadrant touching the boundary to the facing quadrant. Ignore walls for this step only.",
+          "*Retrieve.* In a module with a recorder, move it onto your Joker if you carry none. No transfers. Each astronaut must recover one.",
+          "*Quiet.* Reduce noise by 1, minimum 1.",
+          "#08   On reveal",
+          "A primary ○ adds 1 noise. A primary + reduces it by 1, minimum 1. Other primaries do nothing. Then if the modifier is × roll one die. On 1–3 add 1 noise. Ignore the airlock glyphs.",
+          "Whenever noise reaches *6*, immediately spend one oxygen and reset noise to 3. Resolve effects one at a time."
+        ],
+        "right": [
+          "#09   Patrol",
+          "After both activations, move the patrol clockwise around the eight outer modules. At noise 1–3 move one module. At 4–5 move two. It never reveals cards or enters the centre.",
+          "Each time it enters a module containing either or both astronauts, even in transit, spend one oxygen in total. The airlock is shielded. Walking into the patrol costs nothing. Check only when it moves.",
+          "#10   Return",
+          "Win as soon as both astronauts are in the airlock carrying one recorder each. No extra action is needed. Skip the rest of the round.",
+          "If oxygen runs out before then, lose immediately, even during a test. An astronaut already home may leave again, scan or take quiet actions to help the other."
+        ],
+        "cards": [
+          15,
+          18,
+          53
+        ],
+        "caption": "A SCAN",
+        "example": "At noise 5 you reveal the 3♦. Its ○ brings noise to 6. Spend one oxygen and reset to 3. The corner + is a modifier and does not reduce noise. When you later scan the 6♦ its corner × calls for a test. The Joker keeps your recorder safe.",
+        "end": "Flight checklist",
+        "close": "Two actions each, then patrol, then one oxygen. Unused steps are lost. Read the primary at the middle of the short edge and the modifier at top right with the dot at bottom right. Keep the oxygen dice separate from noise and the test die."
+      }
+    ]
+  }
+}
