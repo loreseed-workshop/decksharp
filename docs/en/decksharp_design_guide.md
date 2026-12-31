@@ -294,7 +294,7 @@ After twelve plays and twelve refills, every strategy has seen the same seventee
 
 The figures describe these procedures. They do not predict how people will play. The approximate 95% margin from sampling alone is at most 0.31 percentage points per proportion. A permutation test of primary glyph against number of openings gave p = 0.130. This does not establish independence. Count the combinations your game actually uses.
 
-[Simulation code, methods and results](https://github.com/zeruhur/decksharp/tree/main/analysis) · DECK# 0.8.0 · seed 20261230.
+[Simulation code, methods and results](https://github.com/loreseed-workshop/decksharp/tree/main/analysis) · DECK# 0.8.0 · seed 20261230.
 
 ## 9. Designer checklist
 

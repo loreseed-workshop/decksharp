@@ -42,8 +42,8 @@ project:
 website:
   title: "DECK#"
   description: "A layered annotation protocol for standard playing card decks"
-  site-url: "https://zeruhur.github.io/decksharp/"
-  repo-url: "https://github.com/zeruhur/decksharp"
+  site-url: "https://loreseed.zotiquestgames.com/decksharp/"
+  repo-url: "https://github.com/loreseed-workshop/decksharp"
   repo-actions: [issue]
 
   image: assets/decksharp.png
@@ -86,7 +86,7 @@ website:
         href: docs/about.html
     right:
       - icon: github
-        href: https://github.com/zeruhur/decksharp
+        href: https://github.com/loreseed-workshop/decksharp
 
   favicon: docs/assets/logo.svg
 

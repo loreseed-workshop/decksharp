@@ -14,7 +14,7 @@ See chapter 8 of the [English](../docs/en/decksharp_design_guide.md) or [Italian
 
 ## Riprodurre le prove
 
-Fonte [decksharp_matrix.csv](https://github.com/zeruhur/decksharp/blob/4351f2cde59716bc0f09d91572c6100d8bb5e43a/decksharp_matrix.csv), Roberto Bisceglie, CC BY 4.0. La matrice di riferimento è quella nella radice del repository.
+Fonte [decksharp_matrix.csv](https://github.com/loreseed-workshop/decksharp/blob/4351f2cde59716bc0f09d91572c6100d8bb5e43a/decksharp_matrix.csv), Roberto Bisceglie, CC BY 4.0. La matrice di riferimento è quella nella radice del repository.
 
 Con Node.js 24 esegui `node analysis/monte.js 100000 20261230` dalla radice del repository. Rigenera analysis/results.json. Ogni replica usa la stessa permutazione per le diverse strategie. Jolly esclusi. La pesca avviene senza reinserimento. Le regole seguenti sono ipotesi sperimentali.
 
