@@ -1,1 +1,1 @@
-Sitemap: https://zeruhur.github.io/decksharp/sitemap.xml
+Sitemap: https://loreseed.zotiquestgames.com/decksharp/sitemap.xml

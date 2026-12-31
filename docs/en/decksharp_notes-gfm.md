@@ -1,6 +1,6 @@
 # DECK# Design Notes
 Roberto Bisceglie
-2026-12-30
+2026-12-31
 
 version: 0.8.0 · internal document
 

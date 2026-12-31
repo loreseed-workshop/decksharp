@@ -1,6 +1,6 @@
 # DECK# Game Design Guide
 Roberto Bisceglie
-2026-12-30
+2026-12-31
 
 version: 0.8.0 · status: draft
 
@@ -427,8 +427,8 @@ glyph against number of openings gave p = 0.130. This does not establish
 independence. Count the combinations your game actually uses.
 
 [Simulation code, methods and
-results](https://github.com/zeruhur/decksharp/tree/main/analysis) ·
-DECK# 0.8.0 · seed 20261230.
+results](https://github.com/loreseed-workshop/decksharp/tree/main/analysis)
+· DECK# 0.8.0 · seed 20261230.
 
 ## 9. Designer checklist
 
