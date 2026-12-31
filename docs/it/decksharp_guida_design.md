@@ -294,7 +294,7 @@ Dopo dodici giocate e dodici reintegri, a parità di ordine del mazzo, ogni stra
 
 Le cifre descrivono queste procedure. Non prevedono il comportamento delle persone al tavolo. Per ogni percentuale il margine di errore dovuto al campionamento è al massimo di circa 0,31 punti percentuali al 95%. Un test di permutazione tra glifo primario e numero di aperture ha dato p = 0,130. Questo dato non dimostra l’indipendenza. Conta le combinazioni che il tuo gioco usa davvero.
 
-[Simulatore, metodo e risultati](https://github.com/zeruhur/decksharp/tree/main/analysis) · DECK# 0.8.0 · seed 20261230.
+[Simulatore, metodo e risultati](https://github.com/loreseed-workshop/decksharp/tree/main/analysis) · DECK# 0.8.0 · seed 20261230.
 
 ## 9. Checklist del designer
 
